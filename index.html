@@ -1580,7 +1580,8 @@ img {
 /* =========================================
    SECTION 3: 4 TUTORIAL VIDEOS
 ========================================= */
-.videos-grid {
+.videos-grid,
+.tstm-strip {
   display: flex;
   gap: 24px;
   /* Horizontal scroll (RTL): cards flow right-to-left, native swipe/drag */
@@ -1595,17 +1596,21 @@ img {
   scrollbar-color: var(--core-blue) rgba(13, 137, 235, 0.12);
   -webkit-overflow-scrolling: touch;
 }
-.videos-grid:active {
+.videos-grid:active,
+.tstm-strip:active {
   cursor: grabbing;
 }
-.videos-grid::-webkit-scrollbar {
+.videos-grid::-webkit-scrollbar,
+.tstm-strip::-webkit-scrollbar {
   height: 8px;
 }
-.videos-grid::-webkit-scrollbar-track {
+.videos-grid::-webkit-scrollbar-track,
+.tstm-strip::-webkit-scrollbar-track {
   background: rgba(13, 137, 235, 0.1);
   border-radius: 999px;
 }
-.videos-grid::-webkit-scrollbar-thumb {
+.videos-grid::-webkit-scrollbar-thumb,
+.tstm-strip::-webkit-scrollbar-thumb {
   background: linear-gradient(90deg, var(--core-blue), var(--cyan));
   border-radius: 999px;
 }
@@ -1714,6 +1719,137 @@ img {
   font-size: 0.84rem;
   font-weight: 700;
   color: var(--core-blue);
+}
+
+/* =========================================
+   SECTION 3B: VIDEO TESTIMONIALS (REELS)
+========================================= */
+.tstm-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 clamp(250px, 70vw, 300px);
+  scroll-snap-align: start;
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.tstm-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(13, 137, 235, 0.13);
+  border-color: #9DD4FB;
+}
+.tstm-video {
+  position: relative;
+  /* Reel format (9:16) */
+  aspect-ratio: 9 / 16;
+  background: linear-gradient(165deg, #061221 0%, #0D2D52 55%, #0D4B82 100%);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.tstm-cover {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tstm-video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 18, 33, 0.55) 0%, rgba(6, 18, 33, 0) 28%, rgba(6, 18, 33, 0) 62%, rgba(6, 18, 33, 0.6) 100%);
+  z-index: 1;
+}
+.tstm-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(6, 18, 33, 0.78);
+  border: 1px solid rgba(118, 214, 250, 0.35);
+  color: var(--frost);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 5px 11px;
+  border-radius: 999px;
+  z-index: 2;
+}
+.tstm-dur {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  background: rgba(6, 18, 33, 0.84);
+  color: #FFFFFF;
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  z-index: 2;
+}
+.tstm-card:hover .play-circle {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 14px rgba(30, 198, 247, 0.24), 0 14px 30px rgba(0, 0, 0, 0.45);
+}
+.tstm-person {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 14px;
+  background: var(--white);
+}
+.tstm-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #9DD4FB;
+  flex-shrink: 0;
+}
+.tstm-name {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.45;
+}
+.tstm-name b {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.tstm-name span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.tstm-profit {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.35;
+  flex-shrink: 0;
+}
+.tstm-profit b {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--profit);
+}
+.tstm-profit span {
+  font-size: 0.72rem;
+  color: var(--profit);
+  opacity: 0.78;
+}
+.tstm-note {
+  margin-top: 18px;
+  text-align: center;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.7;
 }
 
 /* =========================================
@@ -2339,7 +2475,6 @@ img {
   grid-template-columns: 1.4fr 1fr 1fr;
   gap: 40px;
   padding-bottom: 36px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 .footer-brand p {
   font-size: 0.88rem;
@@ -2396,6 +2531,7 @@ img {
 }
 .footer-bottom {
   padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -3515,6 +3651,119 @@ img {
 </section>
 
 <!-- ===========================
+     SECTION 5B: CUSTOMER SATISFACTION (VIDEO TESTIMONIALS)
+=========================== -->
+<section class="section section-white" id="testimonials">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <div class="eyebrow"><span class="diamond"></span> رضایت مشتریان</div>
+      <h2 class="sec-title">رضایت مشتریان؛ در قالب ویدئو</h2>
+      <p class="sec-sub">
+        تجربه واقعی کاربران را از زبان خودشان ببینید: ویدئوهای کوتاه رضایت، همراه با نام، تصویر و میزان سود گزارش‌شده هر کاربر.
+      </p>
+    </div>
+
+    <div class="tstm-strip reveal">
+      <!-- Testimonial 1 -->
+      <article class="tstm-card">
+        <button type="button" class="tstm-video" onclick="openTstmModal(0)" aria-label="پخش ویدئو رضایت مریم حسینی">
+          <img class="tstm-cover" src="/assets/asset-8.webp" alt="ویدئو رضایت مریم حسینی از کپی‌ترید طلا">
+          <span class="tstm-tag">ویدئو رضایت</span>
+          <div class="play-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="tstm-dur mono">0:48</span>
+        </button>
+        <div class="tstm-person">
+          <img class="tstm-avatar" src="/assets/asset-16.webp" alt="مریم حسینی">
+          <div class="tstm-name">
+            <b>مریم حسینی</b>
+            <span>کاربر کپی‌ترید طلا</span>
+          </div>
+          <div class="tstm-profit">
+            <b class="mono" dir="ltr">+$540</b>
+            <span class="mono" dir="ltr">+9.5%</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonial 2 -->
+      <article class="tstm-card">
+        <button type="button" class="tstm-video" onclick="openTstmModal(1)" aria-label="پخش ویدئو رضایت آرش مرادی">
+          <img class="tstm-cover" src="/assets/asset-12.webp" alt="ویدئو رضایت آرش مرادی از کپی‌ترید طلا">
+          <span class="tstm-tag">ویدئو رضایت</span>
+          <div class="play-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="tstm-dur mono">1:05</span>
+        </button>
+        <div class="tstm-person">
+          <img class="tstm-avatar" src="/assets/asset-13.webp" alt="آرش مرادی">
+          <div class="tstm-name">
+            <b>آرش مرادی</b>
+            <span>کاربر کپی‌ترید طلا</span>
+          </div>
+          <div class="tstm-profit">
+            <b class="mono" dir="ltr">+$1,240</b>
+            <span class="mono" dir="ltr">+18.4%</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonial 3 -->
+      <article class="tstm-card">
+        <button type="button" class="tstm-video" onclick="openTstmModal(2)" aria-label="پخش ویدئو رضایت نیلوفر کریمی">
+          <img class="tstm-cover" src="/assets/asset-10.webp" alt="ویدئو رضایت نیلوفر کریمی از کپی‌ترید طلا">
+          <span class="tstm-tag">ویدئو رضایت</span>
+          <div class="play-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="tstm-dur mono">0:52</span>
+        </button>
+        <div class="tstm-person">
+          <img class="tstm-avatar" src="/assets/asset-14.webp" alt="نیلوفر کریمی">
+          <div class="tstm-name">
+            <b>نیلوفر کریمی</b>
+            <span>کاربر کپی‌ترید طلا</span>
+          </div>
+          <div class="tstm-profit">
+            <b class="mono" dir="ltr">+$860</b>
+            <span class="mono" dir="ltr">+12.7%</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Testimonial 4 -->
+      <article class="tstm-card">
+        <button type="button" class="tstm-video" onclick="openTstmModal(3)" aria-label="پخش ویدئو رضایت سینا کاظمی">
+          <img class="tstm-cover" src="/assets/asset-11.webp" alt="ویدئو رضایت سینا کاظمی از کپی‌ترید طلا">
+          <span class="tstm-tag">ویدئو رضایت</span>
+          <div class="play-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </div>
+          <span class="tstm-dur mono">1:12</span>
+        </button>
+        <div class="tstm-person">
+          <img class="tstm-avatar" src="/assets/asset-15.webp" alt="سینا کاظمی">
+          <div class="tstm-name">
+            <b>سینا کاظمی</b>
+            <span>کاربر کپی‌ترید طلا</span>
+          </div>
+          <div class="tstm-profit">
+            <b class="mono" dir="ltr">+$2,150</b>
+            <span class="mono" dir="ltr">+26.8%</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <p class="tstm-note">
+      اسامی، تصاویر و اعداد این بخش صرفاً نمونه نمایشی رابط کاربری هستند و تضمین سود محسوب نمی‌شوند؛ لینک پخش ویدئوهای واقعی پس از بارگذاری، در <span class="mono">SITE_CONFIG.testimonials</span> قابل تنظیم است.
+    </p>
+  </div>
+</section>
+
+<!-- ===========================
      SECTION 6: CONTACT US
 =========================== -->
 <section class="section section-ice" id="contact">
@@ -3779,7 +4028,7 @@ img {
 
     <div class="modal-player" id="vm-player"></div>
 
-    <div style="font-size:0.84rem;font-weight:800;color:var(--frost);">نکات کلیدی این آموزش:</div>
+    <div style="font-size:0.84rem;font-weight:800;color:var(--frost);" id="vm-list-label">نکات کلیدی این آموزش:</div>
     <ul class="modal-checklist" id="vm-list"></ul>
   </div>
 </div>
@@ -4041,6 +4290,52 @@ const SITE_CONFIG = {
         "تفاوت رمز تریدر و دسترسی مشاهده‌گر",
         "آموزش توقف آنی و قطع کامل اتصال"
       ]
+    }
+  ],
+  testimonials: [
+    {
+      name: "مریم حسینی",
+      role: "کاربر کپی‌ترید طلا",
+      avatar: "/assets/asset-16.webp",
+      cover: "/assets/asset-8.webp",
+      amount: "+$540",
+      pct: "+9.5%",
+      duration: "0:48",
+      quote: "بعد از سه ماه بالاخره سیستمی پیدا کردم که ضررها را هم شفاف نشان می‌دهد؛ توقف فوری دقیقاً همان چیزی بود که می‌خواستم.",
+      videoUrl: ""   // لینک MP4 یا embed ویدئوی رضایت (ریل ۹:۱۶)
+    },
+    {
+      name: "آرش مرادی",
+      role: "کاربر کپی‌ترید طلا",
+      avatar: "/assets/asset-13.webp",
+      cover: "/assets/asset-12.webp",
+      amount: "+$1,240",
+      pct: "+18.4%",
+      duration: "1:05",
+      quote: "اتصال حسابم ده دقیقه طول کشید؛ از آن روز فقط نظاره‌گرم و هر زمان که خواستم یک کلیک قطع کردم.",
+      videoUrl: ""
+    },
+    {
+      name: "نیلوفر کریمی",
+      role: "کاربر کپی‌ترید طلا",
+      avatar: "/assets/asset-14.webp",
+      cover: "/assets/asset-10.webp",
+      amount: "+$860",
+      pct: "+12.7%",
+      duration: "0:52",
+      quote: "سقف افت سرمایه را خودم روی ۱۰٪ گذاشتم و برای اولین بار بدون استرس وارد معاملات شدم.",
+      videoUrl: ""
+    },
+    {
+      name: "سینا کاظمی",
+      role: "کاربر کپی‌ترید طلا",
+      avatar: "/assets/asset-15.webp",
+      cover: "/assets/asset-11.webp",
+      amount: "+$2,150",
+      pct: "+26.8%",
+      duration: "1:12",
+      quote: "لایو تریدهای چهارشنبه کمک کرد ستاپ‌های طلا را یاد بگیرم؛ الان با اطمینان بیشتری دنبال می‌کنم.",
+      videoUrl: ""
     }
   ],
   recentLiveTrades: [
@@ -4604,6 +4899,7 @@ function openVideoModal(idx) {
   document.getElementById("vm-badge").textContent = `${v.badge} · ${v.duration}`;
   document.getElementById("vm-title").textContent = v.title;
   document.getElementById("vm-desc").textContent = v.desc;
+  document.getElementById("vm-list-label").textContent = "نکات کلیدی این آموزش:";
 
   const list = document.getElementById("vm-list");
   list.innerHTML = "";
@@ -4637,6 +4933,54 @@ function openVideoModal(idx) {
       <div style="font-weight:800;font-size:1rem;color:#FFFFFF;">جایگاه پخش ویدئو آماده بارگذاری است</div>
       <div style="font-size:0.82rem;color:#93B2CF;max-width:440px;line-height:1.7;">
         پس از آپلود فایل ویدئو در آپارات، یوتیوب یا سرور اختصاصی، کافی است لینک آن را در بخش <span class="mono" style="color:#76D6FA;">SITE_CONFIG.videos[${idx}].videoUrl</span> قرار دهید تا همین‌جا پخش شود.
+      </div>
+    `;
+  }
+
+  document.getElementById("video-modal").classList.add("open");
+}
+
+/* Customer satisfaction (testimonial reel) modal */
+function openTstmModal(idx) {
+  const t = (SITE_CONFIG.testimonials || [])[idx];
+  if (!t) return;
+  document.getElementById("vm-badge").textContent = `رضایت مشتری · ${t.duration}`;
+  document.getElementById("vm-title").textContent = t.name;
+  document.getElementById("vm-desc").textContent = `${t.role} · سود گزارش‌شده: ${t.amount} (${t.pct})`;
+  document.getElementById("vm-list-label").textContent = "تجربه این کاربر:";
+
+  const list = document.getElementById("vm-list");
+  list.innerHTML = "";
+  [`«${t.quote}»`, `میزان سود گزارش‌شده: ${t.amount} (${t.pct})`].forEach((pt) => {
+    const li = document.createElement("li");
+    li.textContent = `✓ ${pt}`;
+    list.appendChild(li);
+  });
+
+  const player = document.getElementById("vm-player");
+  player.innerHTML = "";
+  if (t.videoUrl) {
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(t.videoUrl)) {
+      const vid = document.createElement("video");
+      vid.src = t.videoUrl;
+      vid.controls = true;
+      vid.autoplay = true;
+      player.appendChild(vid);
+    } else {
+      const iframe = document.createElement("iframe");
+      iframe.src = t.videoUrl;
+      iframe.allowFullscreen = true;
+      iframe.allow = "autoplay; fullscreen; picture-in-picture";
+      player.appendChild(iframe);
+    }
+  } else {
+    player.innerHTML = `
+      <div style="width:68px;height:68px;border-radius:50%;background:rgba(30,198,247,0.16);border:1px solid rgba(118,214,250,0.45);display:flex;align-items:center;justify-content:center;color:#76D6FA;">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+      </div>
+      <div style="font-weight:800;font-size:1rem;color:#FFFFFF;">جایگاه پخش ویدئوی رضایت آماده بارگذاری است</div>
+      <div style="font-size:0.82rem;color:#93B2CF;max-width:440px;line-height:1.7;">
+        پس از بارگذاری ویدئوی رضایت (فرمت ریل ۹:۱۶) در آپارات، یوتیوب یا سرور اختصاصی، لینک آن را در <span class="mono" style="color:#76D6FA;">SITE_CONFIG.testimonials[${idx}].videoUrl</span> قرار دهید تا همین‌جا پخش شود.
       </div>
     `;
   }
@@ -4933,10 +5277,8 @@ if (prForm) {
   });
 }
 
-/* ---------- Horizontal drag-scroll for tutorial videos ---------- */
-(function () {
-  const grid = document.querySelector(".videos-grid");
-  if (!grid) return;
+/* ---------- Horizontal drag-scroll for video strips ---------- */
+document.querySelectorAll(".videos-grid, .tstm-strip").forEach((grid) => {
   const rtl = getComputedStyle(grid).direction === "rtl";
   let dragging = false;
   let moved = false;
@@ -4980,7 +5322,7 @@ if (prForm) {
     },
     true
   );
-})();
+});
 
 </script>
 </body>
