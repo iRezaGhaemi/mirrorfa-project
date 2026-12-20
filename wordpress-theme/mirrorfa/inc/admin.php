@@ -414,6 +414,10 @@ function mf_admin_schema() {
 				'risk'          => array( 'type' => 'textarea_html', 'label' => 'متن هشدار ریسک', 'rows' => 4 ),
 				'copy_year'     => array( 'type' => 'text', 'label' => 'سال کپی‌رایت' ),
 				'copyright'     => array( 'type' => 'text', 'label' => 'متن کپی‌رایت' ),
+				'seo_heading'   => array( 'type' => 'text', 'label' => 'عنوان (H2) متن سئو' ),
+				'seo_text'      => array( 'type' => 'textarea_html', 'label' => 'متن بلند سئو (بالای فوتر) — هر پاراگراف در <p>…</p>', 'rows' => 14, 'desc' => 'در صفحه اصلی فقط ۳ خط اول دیده می‌شود؛ با «مشاهده بیشتر» باز و با «بستن» بسته می‌شود' ),
+				'seo_more_label'=> array( 'type' => 'text', 'label' => 'متن دکمه «مشاهده بیشتر»' ),
+				'seo_less_label'=> array( 'type' => 'text', 'label' => 'متن دکمه «بستن»' ),
 			),
 		),
 
@@ -493,6 +497,7 @@ function mf_admin_groups() {
 		'footer' => array(
 			array( 'key' => 'brand', 'title' => 'برند و هشدار ریسک', 'fields' => array( 'brand_tagline', 'brand_text', 'risk' ) ),
 			array( 'key' => 'links', 'title' => 'لینک‌ها', 'fields' => array( 'quick_title', 'links', 'contact_title', 'contact_links' ) ),
+			array( 'key' => 'seo', 'title' => 'متن سئو (بالای فوتر)', 'fields' => array( 'seo_heading', 'seo_text', 'seo_more_label', 'seo_less_label' ) ),
 			array( 'key' => 'copyright', 'title' => 'کپی‌رایت', 'fields' => array( 'copy_year', 'copyright' ) ),
 		),
 

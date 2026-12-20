@@ -30,4 +30,7 @@ foreach ( $sections as $section ) {
 	get_template_part( 'template-parts/section', $section );
 }
 
+// SEO text block — fixed directly above the footer (not part of the reorder list).
+get_template_part( 'template-parts/section', 'seotext' );
+
 get_footer();

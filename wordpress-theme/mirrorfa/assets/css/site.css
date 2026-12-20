@@ -3054,3 +3054,39 @@ img {
   .nlb-pill-live, .nlb-pill-gold { font-size: 0.65rem; padding: 2px 8px; }
   .footer-risk { padding: 12px 14px; font-size: 0.76rem; }
 }
+/* ── SEO text block (above footer) ──────────────── */
+.seo-block { padding: 58px 0 62px; }
+.seo-inner { max-width: 940px; margin: 0 auto; }
+.seo-heading { margin-bottom: 16px; }
+.seo-text {
+  --seo-fs: 0.94rem;
+  --seo-lh: 2.05;
+  font-size: var(--seo-fs);
+  line-height: var(--seo-lh);
+  color: var(--body);
+  text-align: justify;
+}
+.seo-text p { margin: 0 0 12px; }
+.seo-text p:last-child { margin-bottom: 0; }
+.seo-text.is-clamped {
+  max-height: calc(3 * var(--seo-lh) * var(--seo-fs));
+  overflow: hidden;
+}
+.seo-toggle {
+  display: block;
+  margin: 18px auto 0;
+  padding: 9px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.seo-toggle:hover { border-color: var(--cyan); color: var(--core-blue); box-shadow: var(--shadow-soft); }
+@media (max-width: 560px) {
+  .seo-text { --seo-fs: 0.88rem; --seo-lh: 2; }
+}

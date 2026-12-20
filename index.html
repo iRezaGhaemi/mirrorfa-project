@@ -3066,6 +3066,43 @@ img {
   .nlb-pill-live, .nlb-pill-gold { font-size: 0.65rem; padding: 2px 8px; }
   .footer-risk { padding: 12px 14px; font-size: 0.76rem; }
 }
+
+/* ── SEO text block (above footer) ──────────────── */
+.seo-block { padding: 58px 0 62px; }
+.seo-inner { max-width: 940px; margin: 0 auto; }
+.seo-heading { margin-bottom: 16px; }
+.seo-text {
+  --seo-fs: 0.94rem;
+  --seo-lh: 2.05;
+  font-size: var(--seo-fs);
+  line-height: var(--seo-lh);
+  color: var(--body);
+  text-align: justify;
+}
+.seo-text p { margin: 0 0 12px; }
+.seo-text p:last-child { margin-bottom: 0; }
+.seo-text.is-clamped {
+  max-height: calc(3 * var(--seo-lh) * var(--seo-fs));
+  overflow: hidden;
+}
+.seo-toggle {
+  display: block;
+  margin: 18px auto 0;
+  padding: 9px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, box-shadow 0.15s;
+}
+.seo-toggle:hover { border-color: var(--cyan); color: var(--core-blue); box-shadow: var(--shadow-soft); }
+@media (max-width: 560px) {
+  .seo-text { --seo-fs: 0.88rem; --seo-lh: 2; }
+}
 </style>
 </head>
 <body>
@@ -3954,6 +3991,39 @@ img {
     </div>
   </div>
 </section>
+
+<!-- ===========================
+     SEO TEXT (ABOVE FOOTER)
+=========================== -->
+<section class="section section-ice seo-block" id="seo-text">
+  <div class="container">
+    <div class="seo-inner">
+      <h2 class="sec-title seo-heading">میرور فا (MIRRORFA)؛ کپی‌ترید شفاف و لایو ترید اختصاصی طلا</h2>
+      <div class="seo-text is-clamped" id="seo-text-body">
+        <p><strong>MIRRORFA (میرور فا)</strong> پلتفرم کپی‌تریدینگ و لایو ترید است که فعالیت خود را به‌صورت <strong>منحصراً روی بازار طلا (<span class="mono">XAUUSD</span>)</strong> متمرکز کرده است؛ بازاری با نقدینگی بالا و شفافیت قیمت که فرصت‌های تحلیلی منظمی برای معامله‌گران فراهم می‌کند. هدف ما بازتاب معاملات معامله‌گران باتجربه روی حساب شخصی شماست، به‌طوری که کنترل کامل سرمایه، ریسک و تصمیم نهایی همیشه در دست خودتان باقی بماند.</p>
+        <p>در مسیر شروع، ابتدا در <strong>بروکر همکار رسمی GTCFX (web.mygtc.app)</strong> ثبت‌نام و احراز هویت می‌کنید، سپس حساب معاملاتی خود را با تنظیم <strong>ضریب حجم و سقف توقف ضرر (Equity Stop)</strong> به سرویس کپی‌ترید میرور فا متصل می‌کنید. از این لحظه، ورود و خروج معاملات طلا به‌صورت همگام و متناسب با نسبت ریسک انتخابی شما روی حساب خودتان اجرا می‌شود؛ بدون آنکه هیچ‌گاه دسترسی واریز یا برداشت وجه به پلتفرم داده شود.</p>
+        <p>شفافیت، ستون اصلی MIRRORFA است: گزارش افت سرمایه (<span class="en">Drawdown</span>)، کارمزد، اسپرد و لغزش قیمت (<span class="en">Slippage</span>) به‌صورت شفاف قابل پیگیری است و هیچ دوره قفل‌شده یا جریمه لغو اشتراک وجود ندارد. هر زمان بخواهید می‌توانید بازتاب معاملات جدید را متوقف کنید، ضریب ریسک را تغییر دهید یا اتصال حساب را به‌طور کامل قطع کنید — تصمیم نهایی همواره با شماست.</p>
+        <p>برای یادگیری قدم‌به‌قدم، <strong>ویدئوهای آموزشی</strong> کوتاهی درباره ثبت‌نام، راه‌اندازی اتصال، مدیریت ریسک و دسترسی‌های حساب آماده کرده‌ایم و هر هفته نشست‌های <strong>لایو ترید</strong> را با تمرکز صرف روی طلا برگزار می‌کنیم تا تحلیل، ستاپ‌های ورود و مدیریت پوزیشن را به‌صورت زنده ببینید و پرسش‌های خود را مستقیم مطرح کنید.</p>
+        <p>مانند هر بازار مالی، معامله روی طلا و استفاده از کپی‌تریدینگ با <strong>ریسک از دست دادن بخشی یا کل سرمایه</strong> همراه است و عملکرد گذشته تضمینی برای نتایج آینده نیست. پیش از شروع، ویدئوهای آموزشی و بخش سلب مسئولیت را با دقت مطالعه کنید، تنها سرمایه‌ای را به معاملات اختصاص دهید که تحمل نوسان آن را دارید و همیشه از سقف توقف ضرر استفاده کنید. برای شروع می‌توانید از دکمه‌های «شروع کپی‌تریدینگ» و «پیش‌ثبت‌نام» در همین صفحه اقدام کنید یا از طریق بخش «ارتباط با ما» با تیم پشتیبانی در تماس باشید.</p>
+      </div>
+      <button type="button" class="seo-toggle" id="seo-toggle" aria-expanded="false" aria-controls="seo-text-body">مشاهده بیشتر <span aria-hidden="true">▾</span></button>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var body = document.getElementById('seo-text-body');
+  var btn = document.getElementById('seo-toggle');
+  if (!body || !btn) return;
+  btn.addEventListener('click', function () {
+    var clamped = body.classList.toggle('is-clamped');
+    var open = !clamped;
+    btn.innerHTML = open ? 'بستن <span aria-hidden="true">▴</span>' : 'مشاهده بیشتر <span aria-hidden="true">▾</span>';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (!open) { body.scrollIntoView({ block: 'nearest' }); }
+  });
+})();
+</script>
 
 <!-- ===========================
      SECTION 7: FOOTER
