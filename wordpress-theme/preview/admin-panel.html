@@ -174,20 +174,43 @@ body.rtl.wp-admin {
 							<h1>تنظیمات عمومی</h1>
 							<p>هویت سایت، لینک‌ها و تنظیمات اتصال</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="meta_title">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="identity"
+									        aria-selected="true">
+										هویت و ظاهر									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="copy"
+									        aria-selected="false">
+										کپی‌ترید									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="broker"
+									        aria-selected="false">
+										بروکر همکار									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="channels"
+									        aria-selected="false">
+										لایو و کانال‌ها									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="api"
+									        aria-selected="false">
+										اتصال / API									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="identity">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="meta_title">
 			<label class="mf-label" for="mf-meta_title">
 				عنوان صفحه (Title مرورگر)							</label>
 			<div class="mf-control">
 			<input id="mf-meta_title" name="mirrorfa[general][meta_title]" type="text" class="mf-input" value="MIRRORFA | بازتابی از معاملات هوشمند">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="meta_desc">
+																																																<div class="mf-field mf-field-textarea" data-field="meta_desc">
 			<label class="mf-label" for="mf-meta_desc">
 				توضیح متا (Meta Description)							</label>
 			<div class="mf-control">
 			<textarea id="mf-meta_desc" name="mirrorfa[general][meta_desc]" rows="2" class="mf-input mf-textarea">MIRRORFA — بازتابی از معاملات هوشمند. پلتفرم کپی‌تریدینگ و لایو ترید اختصاصی طلا (XAUUSD) با کنترل کامل کاربر.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-image" data-field="logo">
+																																																<div class="mf-field mf-field-image" data-field="logo">
 			<label class="mf-label" for="mf-logo">
 				لوگو / نشان سایت									<span class="mf-desc">از کتابخانه رسانه انتخاب کنید</span>
 							</label>
@@ -202,80 +225,88 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="favicon_ico">
+																																																<div class="mf-field mf-field-text" data-field="favicon_ico">
 			<label class="mf-label" for="mf-favicon_ico">
 				مسیر favicon.ico									<span class="mf-desc">مثلاً favicon.ico در ریشه سایت</span>
 							</label>
 			<div class="mf-control">
 			<input id="mf-favicon_ico" name="mirrorfa[general][favicon_ico]" type="text" class="mf-input" value="favicon.ico">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="favicon_png">
+																																																<div class="mf-field mf-field-text" data-field="favicon_png">
 			<label class="mf-label" for="mf-favicon_png">
 				مسیر favicon PNG (32px)							</label>
 			<div class="mf-control">
 			<input id="mf-favicon_png" name="mirrorfa[general][favicon_png]" type="text" class="mf-input" value="favicon-32.png">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="apple_icon">
+																																																<div class="mf-field mf-field-text" data-field="apple_icon">
 			<label class="mf-label" for="mf-apple_icon">
 				مسیر apple-touch-icon (180px)							</label>
 			<div class="mf-control">
 			<input id="mf-apple_icon" name="mirrorfa[general][apple_icon]" type="text" class="mf-input" value="apple-touch-icon.png">			</div>
 		</div>
-				<div class="mf-field mf-field-color" data-field="theme_color">
+																																																<div class="mf-field mf-field-color" data-field="theme_color">
 			<label class="mf-label" for="mf-theme_color">
 				رنگ تم مرورگر (theme-color)							</label>
 			<div class="mf-control">
 			<input id="mf-theme_color" name="mirrorfa[general][theme_color]" type="color" class="mf-input" value="#061221">			</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="copy_trade_url">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="copy" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-url" data-field="copy_trade_url">
 			<label class="mf-label" for="mf-copy_trade_url">
 				لینک شروع کپی‌ترید (ثبت‌نام بروکر)							</label>
 			<div class="mf-control">
 			<input id="mf-copy_trade_url" name="mirrorfa[general][copy_trade_url]" type="text" class="mf-input" value="https://web.mygtc.app/login/register?ref=D5ezbhUE">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="copy_user_pct">
+																																																<div class="mf-field mf-field-text" data-field="copy_user_pct">
 			<label class="mf-label" for="mf-copy_user_pct">
 				سهم کاربر از سود							</label>
 			<div class="mf-control">
 			<input id="mf-copy_user_pct" name="mirrorfa[general][copy_user_pct]" type="text" class="mf-input" value="۷۰٪">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="copy_fee_pct">
+																																																<div class="mf-field mf-field-text" data-field="copy_fee_pct">
 			<label class="mf-label" for="mf-copy_fee_pct">
 				کارمزد پلتفرم							</label>
 			<div class="mf-control">
 			<input id="mf-copy_fee_pct" name="mirrorfa[general][copy_fee_pct]" type="text" class="mf-input" value="۳۰٪">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="copy_risk">
+																																																<div class="mf-field mf-field-text" data-field="copy_risk">
 			<label class="mf-label" for="mf-copy_risk">
 				ریسک هدف هر معامله							</label>
 			<div class="mf-control">
 			<input id="mf-copy_risk" name="mirrorfa[general][copy_risk]" type="text" class="mf-input" value="۰٫۵٪ تا ۱٪">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="copy_dd">
+																																																<div class="mf-field mf-field-text" data-field="copy_dd">
 			<label class="mf-label" for="mf-copy_dd">
 				سقف افت مجاز							</label>
 			<div class="mf-control">
 			<input id="mf-copy_dd" name="mirrorfa[general][copy_dd]" type="text" class="mf-input" value="۱۰٪">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="broker_name">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="broker" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="broker_name">
 			<label class="mf-label" for="mf-broker_name">
 				نام بروکر همکار							</label>
 			<div class="mf-control">
 			<input id="mf-broker_name" name="mirrorfa[general][broker_name]" type="text" class="mf-input" value="GTCFX (جی‌تی‌سی‌اف‌ایکس)">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="broker_subtitle">
+																																																<div class="mf-field mf-field-text" data-field="broker_subtitle">
 			<label class="mf-label" for="mf-broker_subtitle">
 				زیرنویس بروکر							</label>
 			<div class="mf-control">
 			<input id="mf-broker_subtitle" name="mirrorfa[general][broker_subtitle]" type="text" class="mf-input" value="پورتال رسمی web.mygtc.app · تأسیس ۲۰۱۲">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="broker_initial">
+																																																<div class="mf-field mf-field-text" data-field="broker_initial">
 			<label class="mf-label" for="mf-broker_initial">
 				حروف اول لوگوی بروکر (تک‌حرفی)							</label>
 			<div class="mf-control">
 			<input id="mf-broker_initial" name="mirrorfa[general][broker_initial]" type="text" class="mf-input" value="G">			</div>
 		</div>
-				<div class="mf-field mf-field-image" data-field="broker_logo">
+																																																<div class="mf-field mf-field-image" data-field="broker_logo">
 			<label class="mf-label" for="mf-broker_logo">
 				لوگوی بروکر									<span class="mf-desc">از کتابخانه رسانه انتخاب کنید</span>
 							</label>
@@ -290,83 +321,92 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="broker_signup_url">
+																																																<div class="mf-field mf-field-url" data-field="broker_signup_url">
 			<label class="mf-label" for="mf-broker_signup_url">
 				لینک ثبت‌نام بروکر							</label>
 			<div class="mf-control">
 			<input id="mf-broker_signup_url" name="mirrorfa[general][broker_signup_url]" type="text" class="mf-input" value="https://web.mygtc.app/login/register?ref=D5ezbhUE">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="broker_account_type">
+																																																<div class="mf-field mf-field-text" data-field="broker_account_type">
 			<label class="mf-label" for="mf-broker_account_type">
 				نوع حساب پیشنهادی							</label>
 			<div class="mf-control">
 			<input id="mf-broker_account_type" name="mirrorfa[general][broker_account_type]" type="text" class="mf-input" value="Standard / ECN">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="broker_min_deposit">
+																																																<div class="mf-field mf-field-text" data-field="broker_min_deposit">
 			<label class="mf-label" for="mf-broker_min_deposit">
 				پورتال/شارژ (نمایشی)							</label>
 			<div class="mf-control">
 			<input id="mf-broker_min_deposit" name="mirrorfa[general][broker_min_deposit]" type="text" class="mf-input" value="web.mygtc.app">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="live_schedule">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="channels" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="live_schedule">
 			<label class="mf-label" for="mf-live_schedule">
 				زمان‌بندی لایو ترید							</label>
 			<div class="mf-control">
 			<input id="mf-live_schedule" name="mirrorfa[general][live_schedule]" type="text" class="mf-input" value="چهارشنبه‌ها و شنبه‌ها · ساعت ۲۰:۰۰ (تهران)">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="telegram_handle">
+																																																<div class="mf-field mf-field-text" data-field="telegram_handle">
 			<label class="mf-label" for="mf-telegram_handle">
 				هندل تلگرام (نمایشی)							</label>
 			<div class="mf-control">
 			<input id="mf-telegram_handle" name="mirrorfa[general][telegram_handle]" type="text" class="mf-input" value="@mirrorfa_support">			</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="telegram_url">
+																																																<div class="mf-field mf-field-url" data-field="telegram_url">
 			<label class="mf-label" for="mf-telegram_url">
 				لینک کانال تلگرام							</label>
 			<div class="mf-control">
 			<input id="mf-telegram_url" name="mirrorfa[general][telegram_url]" type="text" class="mf-input" value="">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="instagram_handle">
+																																																<div class="mf-field mf-field-text" data-field="instagram_handle">
 			<label class="mf-label" for="mf-instagram_handle">
 				هندل اینستاگرام (نمایشی)							</label>
 			<div class="mf-control">
 			<input id="mf-instagram_handle" name="mirrorfa[general][instagram_handle]" type="text" class="mf-input" value="@mirrorfa.official">			</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="instagram_url">
+																																																<div class="mf-field mf-field-url" data-field="instagram_url">
 			<label class="mf-label" for="mf-instagram_url">
 				لینک پیج اینستاگرام							</label>
 			<div class="mf-control">
 			<input id="mf-instagram_url" name="mirrorfa[general][instagram_url]" type="text" class="mf-input" value="">			</div>
 		</div>
-				<div class="mf-field mf-field-email" data-field="email">
+																																																<div class="mf-field mf-field-email" data-field="email">
 			<label class="mf-label" for="mf-email">
 				ایمیل رسمی							</label>
 			<div class="mf-control">
 			<input id="mf-email" name="mirrorfa[general][email]" type="email" class="mf-input" value="hello@mirrorfa.io">			</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="form_endpoint">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="api" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-url" data-field="form_endpoint">
 			<label class="mf-label" for="mf-form_endpoint">
 				اندپوینت API فرم تماس									<span class="mf-desc">اختیاری — خالی = حالت دمو</span>
 							</label>
 			<div class="mf-control">
 			<input id="mf-form_endpoint" name="mirrorfa[general][form_endpoint]" type="text" class="mf-input" value="">			</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="prereg_endpoint">
+																																																<div class="mf-field mf-field-url" data-field="prereg_endpoint">
 			<label class="mf-label" for="mf-prereg_endpoint">
 				اندپوینت API پیش‌ثبت‌نام									<span class="mf-desc">اختیاری — خالی = حالت دمو</span>
 							</label>
 			<div class="mf-control">
 			<input id="mf-prereg_endpoint" name="mirrorfa[general][prereg_endpoint]" type="text" class="mf-input" value="">			</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="sections" style="display:none">
 						<header class="mf-tab-head">
 							<h1>ترتیب سکشن‌ها</h1>
 							<p>جایگاه سکشن‌ها را در صفحه اصلی بالا و پایین ببرید — اولین ردیف، بالاترین بخش صفحه است</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-order" data-field="order">
+																			<div class="mf-card">
+										<div class="mf-field mf-field-order" data-field="order">
 			<label class="mf-label" for="mf-order">
 				ترتیب نمایش سکشن‌ها									<span class="mf-desc">با دکمه‌های ▲ و ▼ جابه‌جا کنید؛ همه سکشن‌ها همیشه نمایش داده می‌شوند</span>
 							</label>
@@ -457,39 +497,54 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-								</div>
-					</section>
+									</div>
+											</section>
 														<section class="mf-panel" data-panel="nav" style="display:none">
 						<header class="mf-tab-head">
 							<h1>منو و ناوبری</h1>
 							<p>لینک‌ها و دکمه‌های نوار بالا و کشوی موبایل</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="nav_prereg">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="buttons"
+									        aria-selected="true">
+										دکمه‌ها									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="links"
+									        aria-selected="false">
+										لینک‌ها									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="buttons">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="nav_prereg">
 			<label class="mf-label" for="mf-nav_prereg">
 				متن دکمه «پیش‌ثبت‌نام» (بالا)							</label>
 			<div class="mf-control">
 			<input id="mf-nav_prereg" name="mirrorfa[nav][nav_prereg]" type="text" class="mf-input" value="پیش‌ثبت‌نام">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="nav_cta">
+																																																<div class="mf-field mf-field-text" data-field="nav_cta">
 			<label class="mf-label" for="mf-nav_cta">
 				متن دکمه اصلی (بالا)							</label>
 			<div class="mf-control">
 			<input id="mf-nav_cta" name="mirrorfa[nav][nav_cta]" type="text" class="mf-input" value="شروع کپی‌ترید">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="nav_prereg_drawer">
+																																																<div class="mf-field mf-field-text" data-field="nav_prereg_drawer">
 			<label class="mf-label" for="mf-nav_prereg_drawer">
 				متن دکمه پیش‌ثبت‌نام (کشوی موبایل)							</label>
 			<div class="mf-control">
 			<input id="mf-nav_prereg_drawer" name="mirrorfa[nav][nav_prereg_drawer]" type="text" class="mf-input" value="پیش‌ثبت‌نام رایگان">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="nav_cta_drawer">
+																																																<div class="mf-field mf-field-text" data-field="nav_cta_drawer">
 			<label class="mf-label" for="mf-nav_cta_drawer">
 				متن دکمه اصلی (کشوی موبایل)							</label>
 			<div class="mf-control">
 			<input id="mf-nav_cta_drawer" name="mirrorfa[nav][nav_cta_drawer]" type="text" class="mf-input" value="شروع کپی‌تریدینگ">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="nav_links">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="links" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-repeater" data-field="nav_links">
 			<label class="mf-label" for="mf-nav_links">
 				لینک‌های منوی دسکتاپ							</label>
 			<div class="mf-control">
@@ -642,7 +697,7 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="drawer_links">
+																																																<div class="mf-field mf-field-repeater" data-field="drawer_links">
 			<label class="mf-label" for="mf-drawer_links">
 				لینک‌های منوی موبایل (کشو)							</label>
 			<div class="mf-control">
@@ -795,81 +850,105 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="hero" style="display:none">
 						<header class="mf-tab-head">
 							<h1>سکشن هیرو (اصلی)</h1>
 							<p>تیتر، توضیح، دکمه‌ها و ترمینال نمایشی</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="kicker">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="heading"
+									        aria-selected="true">
+										تیتر و توضیح									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="cta"
+									        aria-selected="false">
+										دکمه‌ها و اعتماد									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="terminal"
+									        aria-selected="false">
+										ترمینال و آمار									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="notifs"
+									        aria-selected="false">
+										اعلان‌ها									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="heading">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="kicker">
 			<label class="mf-label" for="mf-kicker">
 				متن بالای تیتر (قبل از بخش طلایی)							</label>
 			<div class="mf-control">
 			<input id="mf-kicker" name="mirrorfa[hero][kicker]" type="text" class="mf-input" value="کپی‌تریدینگ شفاف ·">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="kicker_strong">
+																																																<div class="mf-field mf-field-text" data-field="kicker_strong">
 			<label class="mf-label" for="mf-kicker_strong">
 				بخش طلایی kicker							</label>
 			<div class="mf-control">
 			<input id="mf-kicker_strong" name="mirrorfa[hero][kicker_strong]" type="text" class="mf-input" value="فقط روی طلا (XAUUSD)">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="h1">
+																																																<div class="mf-field mf-field-text" data-field="h1">
 			<label class="mf-label" for="mf-h1">
 				تیتر اصلی — بخش اول							</label>
 			<div class="mf-control">
 			<input id="mf-h1" name="mirrorfa[hero][h1]" type="text" class="mf-input" value="با میرور فا">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="h1_accent">
+																																																<div class="mf-field mf-field-text" data-field="h1_accent">
 			<label class="mf-label" for="mf-h1_accent">
 				تیتر اصلی — بخش رنگی							</label>
 			<div class="mf-control">
 			<input id="mf-h1_accent" name="mirrorfa[hero][h1_accent]" type="text" class="mf-input" value="همگام معامله کن">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title_main">
+																																																<div class="mf-field mf-field-text" data-field="title_main">
 			<label class="mf-label" for="mf-title_main">
 				زیرتیتر — بخش اول							</label>
 			<div class="mf-control">
 			<input id="mf-title_main" name="mirrorfa[hero][title_main]" type="text" class="mf-input" value="بازتابی از">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title_accent">
+																																																<div class="mf-field mf-field-text" data-field="title_accent">
 			<label class="mf-label" for="mf-title_accent">
 				زیرتیتر — بخش رنگی							</label>
 			<div class="mf-control">
 			<input id="mf-title_accent" name="mirrorfa[hero][title_accent]" type="text" class="mf-input" value="معاملات هوشمند.">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="en_tag">
+																																																<div class="mf-field mf-field-text" data-field="en_tag">
 			<label class="mf-label" for="mf-en_tag">
 				تگ انگلیسی							</label>
 			<div class="mf-control">
 			<input id="mf-en_tag" name="mirrorfa[hero][en_tag]" type="text" class="mf-input" value="A Reflection of Smart Trading.">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="desc">
+																																																<div class="mf-field mf-field-textarea_html" data-field="desc">
 			<label class="mf-label" for="mf-desc">
 				توضیح هیرو							</label>
 			<div class="mf-control">
 			<textarea id="mf-desc" name="mirrorfa[hero][desc]" rows="4" class="mf-input mf-textarea" data-html="1">معاملات &lt;strong style=&quot;color:#FDE68A;&quot;&gt;منحصراً روی بازار طلا (&lt;span class=&quot;mono&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; با کنترل ریسک مشخص و بدون فیلتر کردن افت سرمایه یا کارمزد روی حساب واقعی شما بازتاب داده می‌شود — &lt;strong&gt;مدیریت کامل همیشه در دست شماست&lt;/strong&gt; و هر لحظه می‌توانید روند را متوقف کنید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="cta1_label">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="cta" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="cta1_label">
 			<label class="mf-label" for="mf-cta1_label">
 				متن دکمه «شروع کپی‌تریدینگ»							</label>
 			<div class="mf-control">
 			<input id="mf-cta1_label" name="mirrorfa[hero][cta1_label]" type="text" class="mf-input" value="شروع کپی‌تریدینگ">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="cta2_label">
+																																																<div class="mf-field mf-field-text" data-field="cta2_label">
 			<label class="mf-label" for="mf-cta2_label">
 				متن دکمه «مشاهده آموزش‌ها»							</label>
 			<div class="mf-control">
 			<input id="mf-cta2_label" name="mirrorfa[hero][cta2_label]" type="text" class="mf-input" value="مشاهده آموزش‌ها">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="prereg_label">
+																																																<div class="mf-field mf-field-text" data-field="prereg_label">
 			<label class="mf-label" for="mf-prereg_label">
 				متن دکمه «پیش‌ثبت‌نام» هیرو							</label>
 			<div class="mf-control">
 			<input id="mf-prereg_label" name="mirrorfa[hero][prereg_label]" type="text" class="mf-input" value="پیش‌ثبت‌نام">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="trust">
+																																																<div class="mf-field mf-field-repeater" data-field="trust">
 			<label class="mf-label" for="mf-trust">
 				آیتم‌های اعتماد (زیر دکمه‌ها)							</label>
 			<div class="mf-control">
@@ -946,25 +1025,29 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="term_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="terminal" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="term_title">
 			<label class="mf-label" for="mf-term_title">
 				عنوان ترمینال							</label>
 			<div class="mf-control">
 			<input id="mf-term_title" name="mirrorfa[hero][term_title]" type="text" class="mf-input" value="ترمینال بازتاب حساب‌ها">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="term_sub">
+																																																<div class="mf-field mf-field-text" data-field="term_sub">
 			<label class="mf-label" for="mf-term_sub">
 				زیرعنوان ترمینال							</label>
 			<div class="mf-control">
 			<input id="mf-term_sub" name="mirrorfa[hero][term_sub]" type="text" class="mf-input" value="XAUUSD · Copy Engine">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="term_live">
+																																																<div class="mf-field mf-field-text" data-field="term_live">
 			<label class="mf-label" for="mf-term_live">
 				بج «زنده» ترمینال							</label>
 			<div class="mf-control">
 			<input id="mf-term_live" name="mirrorfa[hero][term_live]" type="text" class="mf-input" value="شبیه‌سازی زنده">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="stats">
+																																																<div class="mf-field mf-field-repeater" data-field="stats">
 			<label class="mf-label" for="mf-stats">
 				چیپ‌های آماری (زیر ترمینال)									<span class="mf-desc">افزودن، حذف و ویرایش آزاد — رنگ ردیف اول سبز، دوم آبی، سوم قرمز است</span>
 							</label>
@@ -1058,25 +1141,29 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="notif_title">
-			<label class="mf-label" for="mf-notif_title">
-				عنوان باکس اعلان‌ها							</label>
-			<div class="mf-control">
-			<input id="mf-notif_title" name="mirrorfa[hero][notif_title]" type="text" class="mf-input" value="اعلان‌های بازتاب">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="notif_tag">
-			<label class="mf-label" for="mf-notif_tag">
-				بج اعلان‌ها							</label>
-			<div class="mf-control">
-			<input id="mf-notif_tag" name="mirrorfa[hero][notif_tag]" type="text" class="mf-input" value="شبیه‌سازی نمایشی">			</div>
-		</div>
-				<div class="mf-field mf-field-textarea" data-field="foot_note">
+																																																<div class="mf-field mf-field-textarea" data-field="foot_note">
 			<label class="mf-label" for="mf-foot_note">
 				یادداشت پایین ترمینال							</label>
 			<div class="mf-control">
 			<textarea id="mf-foot_note" name="mirrorfa[hero][foot_note]" rows="2" class="mf-input mf-textarea">چارت، نام‌ها، تصاویر و مبالغ اعلان‌ها صرفاً شبیه‌سازی نمایشی رابط کاربری هستند؛ گزارش واقعی کاربران یا تضمین سود نیستند.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="notifications">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="notifs" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="notif_title">
+			<label class="mf-label" for="mf-notif_title">
+				عنوان باکس اعلان‌ها							</label>
+			<div class="mf-control">
+			<input id="mf-notif_title" name="mirrorfa[hero][notif_title]" type="text" class="mf-input" value="اعلان‌های بازتاب">			</div>
+		</div>
+																																																<div class="mf-field mf-field-text" data-field="notif_tag">
+			<label class="mf-label" for="mf-notif_tag">
+				بج اعلان‌ها							</label>
+			<div class="mf-control">
+			<input id="mf-notif_tag" name="mirrorfa[hero][notif_tag]" type="text" class="mf-input" value="شبیه‌سازی نمایشی">			</div>
+		</div>
+																																																<div class="mf-field mf-field-repeater" data-field="notifications">
 			<label class="mf-label" for="mf-notifications">
 				اعلان‌های بازتاب (استریم نوتیفیکیشن)							</label>
 			<div class="mf-control">
@@ -1304,45 +1391,69 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="broker" style="display:none">
 						<header class="mf-tab-head">
 							<h1>سکشن بروکر همکار</h1>
 							<p>معرفی بروکر، مشخصات، مزایا و مراحل شروع</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="eyebrow">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="intro"
+									        aria-selected="true">
+										متن سکشن									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="card"
+									        aria-selected="false">
+										کارت و مشخصات									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="features"
+									        aria-selected="false">
+										مزایا									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="actions"
+									        aria-selected="false">
+										دکمه‌ها و مراحل									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="intro">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="eyebrow">
 			<label class="mf-label" for="mf-eyebrow">
 				ابرچسب (eyebrow)							</label>
 			<div class="mf-control">
 			<input id="mf-eyebrow" name="mirrorfa[broker][eyebrow]" type="text" class="mf-input" value="قدم اول · بروکر همکار">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title">
+																																																<div class="mf-field mf-field-text" data-field="title">
 			<label class="mf-label" for="mf-title">
 				عنوان سکشن							</label>
 			<div class="mf-control">
 			<input id="mf-title" name="mirrorfa[broker][title]" type="text" class="mf-input" value="ثبت‌نام در بروکر همکار رسمی">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="sub">
+																																																<div class="mf-field mf-field-textarea_html" data-field="sub">
 			<label class="mf-label" for="mf-sub">
 				توضیح سکشن							</label>
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[broker][sub]" rows="3" class="mf-input mf-textarea" data-html="1">برای اتصال امن حساب معاملاتی خود به سرویس کپی‌تریدینگ &lt;strong&gt;اختصاصی طلا (&lt;span class=&quot;mono&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; در &lt;span class=&quot;wm dark&quot; style=&quot;font-size:0.96em;&quot;&gt;MIRROR&lt;span class=&quot;fa-accent&quot;&gt;FA&lt;/span&gt;&lt;/span&gt;، ابتدا باید حساب خود را در بروکر همکار ایجاد و احراز هویت کنید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="brand_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="card" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="brand_title">
 			<label class="mf-label" for="mf-brand_title">
 				عنوان کارت بروکر							</label>
 			<div class="mf-control">
 			<input id="mf-brand_title" name="mirrorfa[broker][brand_title]" type="text" class="mf-input" value="زیرساخت اجرای سریع، اسپرد شفاف و دسترسی کنترل‌شده">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="brand_desc">
+																																																<div class="mf-field mf-field-textarea_html" data-field="brand_desc">
 			<label class="mf-label" for="mf-brand_desc">
 				توضیح کارت بروکر							</label>
 			<div class="mf-control">
 			<textarea id="mf-brand_desc" name="mirrorfa[broker][brand_desc]" rows="3" class="mf-input mf-textarea" data-html="1">حساب شما مستقیماً به نام خودتان در بروکر نگهداری می‌شود. &lt;span class=&quot;en&quot;&gt;MIRRORFA&lt;/span&gt; هیچ‌گاه وجه شما را دریافت نمی‌کند و صرفاً معاملات &lt;strong style=&quot;color:#FDE68A;&quot;&gt;طلا (&lt;span class=&quot;mono&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; را از طریق اتصال مجاز بازتاب می‌دهد.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="specs">
+																																																<div class="mf-field mf-field-repeater" data-field="specs">
 			<label class="mf-label" for="mf-specs">
 				مشخصات کارت بروکر									<span class="mf-desc">افزودن، حذف و ویرایش آزاد</span>
 							</label>
@@ -1456,13 +1567,17 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="feat_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="features" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="feat_title">
 			<label class="mf-label" for="mf-feat_title">
 				عنوان باکس مزایا							</label>
 			<div class="mf-control">
 			<input id="mf-feat_title" name="mirrorfa[broker][feat_title]" type="text" class="mf-input" value="چرا این بروکر برای شروع کپی‌ترید انتخاب شده است؟">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="features">
+																																																<div class="mf-field mf-field-repeater" data-field="features">
 			<label class="mf-label" for="mf-features">
 				مزایا (۴ کارت)							</label>
 			<div class="mf-control">
@@ -1575,25 +1690,29 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="cta_label">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="actions" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="cta_label">
 			<label class="mf-label" for="mf-cta_label">
 				متن دکمه ثبت‌نام							</label>
 			<div class="mf-control">
 			<input id="mf-cta_label" name="mirrorfa[broker][cta_label]" type="text" class="mf-input" value="ثبت‌نام در بروکر همکار">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="cta_video_label">
+																																																<div class="mf-field mf-field-text" data-field="cta_video_label">
 			<label class="mf-label" for="mf-cta_video_label">
 				متن دکمه ویدئو							</label>
 			<div class="mf-control">
 			<input id="mf-cta_video_label" name="mirrorfa[broker][cta_video_label]" type="text" class="mf-input" value="دیدن ویدئوی نحوه ثبت‌نام">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="cta_hint">
+																																																<div class="mf-field mf-field-textarea_html" data-field="cta_hint">
 			<label class="mf-label" for="mf-cta_hint">
 				متن راهنمای زیر دکمه							</label>
 			<div class="mf-control">
 			<textarea id="mf-cta_hint" name="mirrorfa[broker][cta_hint]" rows="2" class="mf-input mf-textarea" data-html="1">💡 لینک ثبت‌نام مستقیماً به پورتال جدید &lt;strong class=&quot;en&quot;&gt;GTCFX (web.mygtc.app)&lt;/strong&gt; متصل است. پیش از ثبت‌نام، ویدئوی «نحوه ثبت‌نام» را ببینید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="steps">
+																																																<div class="mf-field mf-field-repeater" data-field="steps">
 			<label class="mf-label" for="mf-steps">
 				مراحل شروع (استریپ)							</label>
 			<div class="mf-control">
@@ -1686,33 +1805,49 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="tutorials" style="display:none">
 						<header class="mf-tab-head">
 							<h1>ویدئوهای آموزشی</h1>
 							<p>کارت‌های ویدئو و مودال پخش</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="eyebrow">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="intro"
+									        aria-selected="true">
+										متن سکشن									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="videos"
+									        aria-selected="false">
+										ویدئوها									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="intro">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="eyebrow">
 			<label class="mf-label" for="mf-eyebrow">
 				ابرچسب							</label>
 			<div class="mf-control">
 			<input id="mf-eyebrow" name="mirrorfa[tutorials][eyebrow]" type="text" class="mf-input" value="آموزش قدم‌به‌قدم">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title">
+																																																<div class="mf-field mf-field-text" data-field="title">
 			<label class="mf-label" for="mf-title">
 				عنوان سکشن							</label>
 			<div class="mf-control">
 			<input id="mf-title" name="mirrorfa[tutorials][title]" type="text" class="mf-input" value="۴ ویدئوی آموزشی پیش از شروع">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="sub">
+																																																<div class="mf-field mf-field-textarea" data-field="sub">
 			<label class="mf-label" for="mf-sub">
 				توضیح سکشن							</label>
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[tutorials][sub]" rows="2" class="mf-input mf-textarea">تمام مراحل از ثبت‌نام تا مدیریت دسترسی‌ها و قوانین ریسک را کوتاه، شفاف و تصویری آماده کرده‌ایم. برای پخش هر آموزش روی کارت آن کلیک کنید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="videos">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="videos" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-repeater" data-field="videos">
 			<label class="mf-label" for="mf-videos">
 				ویدئوها							</label>
 			<div class="mf-control">
@@ -2027,39 +2162,63 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="control" style="display:none">
 						<header class="mf-tab-head">
 							<h1>کنترل و ریسک</h1>
 							<p>اصول کنترل کاربر، سلب مسئولیت و پیش‌نمایش توقف</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="eyebrow">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="intro"
+									        aria-selected="true">
+										متن سکشن									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="principles"
+									        aria-selected="false">
+										اصول کنترل									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="disclaimer"
+									        aria-selected="false">
+										سلب مسئولیت									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="sim"
+									        aria-selected="false">
+										پیش‌نمایش توقف									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="intro">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="eyebrow">
 			<label class="mf-label" for="mf-eyebrow">
 				ابرچسب							</label>
 			<div class="mf-control">
 			<input id="mf-eyebrow" name="mirrorfa[control][eyebrow]" type="text" class="mf-input" value="شفافیت و اختیار کاربر">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title">
+																																																<div class="mf-field mf-field-text" data-field="title">
 			<label class="mf-label" for="mf-title">
 				عنوان سکشن							</label>
 			<div class="mf-control">
 			<input id="mf-title" name="mirrorfa[control][title]" type="text" class="mf-input" value="مدیریت دست خودتان است؛ هر زمان خواستید متوقف کنید">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="sub">
+																																																<div class="mf-field mf-field-textarea" data-field="sub">
 			<label class="mf-label" for="mf-sub">
 				توضیح سکشن							</label>
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[control][sub]" rows="3" class="mf-input mf-textarea">در &lt;span class=&quot;wm dark&quot; style=&quot;font-size:0.96em;&quot;&gt;MIRROR&lt;span class=&quot;fa-accent&quot;&gt;FA&lt;/span&gt;&lt;/span&gt; هیچ دوره قفل‌شده، جریمه لغو یا محدودیت برداشت وجود ندارد. هم‌زمان، شفافیت درباره ریسک ذاتی بازار مالی بخش جدایی‌ناپذیر تعهد ماست.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="panel_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="principles" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="panel_title">
 			<label class="mf-label" for="mf-panel_title">
 				عنوان پنل اصول چهارگانه							</label>
 			<div class="mf-control">
 			<input id="mf-panel_title" name="mirrorfa[control][panel_title]" type="text" class="mf-input" value="۴ اصل کنترل کامل کاربر">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="principles">
+																																																<div class="mf-field mf-field-repeater" data-field="principles">
 			<label class="mf-label" for="mf-principles">
 				۴ اصل کنترل							</label>
 			<div class="mf-control">
@@ -2172,19 +2331,23 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="disc_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="disclaimer" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="disc_title">
 			<label class="mf-label" for="mf-disc_title">
 				عنوان کارت سلب مسئولیت							</label>
 			<div class="mf-control">
 			<input id="mf-disc_title" name="mirrorfa[control][disc_title]" type="text" class="mf-input" value="سلب مسئولیت و افشای ریسک">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="disc_sub">
+																																																<div class="mf-field mf-field-text" data-field="disc_sub">
 			<label class="mf-label" for="mf-disc_sub">
 				زیرعنوان کارت سلب مسئولیت							</label>
 			<div class="mf-control">
 			<input id="mf-disc_sub" name="mirrorfa[control][disc_sub]" type="text" class="mf-input" value="لطفاً پیش از اتصال حساب با دقت مطالعه کنید">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="disc_points">
+																																																<div class="mf-field mf-field-repeater" data-field="disc_points">
 			<label class="mf-label" for="mf-disc_points">
 				بند‌های سلب مسئولیت							</label>
 			<div class="mf-control">
@@ -2293,71 +2456,103 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="disc_footer">
+																																																<div class="mf-field mf-field-text" data-field="disc_footer">
 			<label class="mf-label" for="mf-disc_footer">
 				جمع‌بندی پایین کارت							</label>
 			<div class="mf-control">
 			<input id="mf-disc_footer" name="mirrorfa[control][disc_footer]" type="text" class="mf-input" value="تنها سرمایه‌ای را به معاملات اختصاص دهید که تحمل ریسک و نوسان آن را دارید.">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="sim_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="sim" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="sim_title">
 			<label class="mf-label" for="mf-sim_title">
 				عنوان پیش‌نمایش توقف							</label>
 			<div class="mf-control">
 			<input id="mf-sim_title" name="mirrorfa[control][sim_title]" type="text" class="mf-input" value="پیش‌نمایش کنترل اتصال: کپی‌ترید فعال است">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="sim_desc">
+																																																<div class="mf-field mf-field-textarea" data-field="sim_desc">
 			<label class="mf-label" for="mf-sim_desc">
 				توضیح پیش‌نمایش							</label>
 			<div class="mf-control">
 			<textarea id="mf-sim_desc" name="mirrorfa[control][sim_desc]" rows="2" class="mf-input mf-textarea">نمونه نمایشی — با یک کلیک می‌توانید بازتاب معاملات جدید را متوقف کنید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="sim_btn">
+																																																<div class="mf-field mf-field-text" data-field="sim_btn">
 			<label class="mf-label" for="mf-sim_btn">
 				متن دکمه توقف							</label>
 			<div class="mf-control">
 			<input id="mf-sim_btn" name="mirrorfa[control][sim_btn]" type="text" class="mf-input" value="توقف نمایشی">			</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="live" style="display:none">
 						<header class="mf-tab-head">
 							<h1>لایو ترید</h1>
 							<p>لینک اتاق لایو، پخش زنده، برنامه هفتگی، بنر و آرشیو نشست‌ها</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="title">
-			<label class="mf-label" for="mf-title">
-				عنوان سکشن							</label>
-			<div class="mf-control">
-			<input id="mf-title" name="mirrorfa[live][title]" type="text" class="mf-input" value="لایو ترید هفتگی؛ منحصراً روی">			</div>
-		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="sub">
-			<label class="mf-label" for="mf-sub">
-				توضیح سکشن							</label>
-			<div class="mf-control">
-			<textarea id="mf-sub" name="mirrorfa[live][sub]" rows="3" class="mf-input mf-textarea" data-html="1">تمام نشست‌های لایو ترید &lt;span class=&quot;en&quot; style=&quot;color:#76D6FA;font-weight:700;&quot;&gt;MIRRORFA&lt;/span&gt; &lt;strong&gt;فقط روی بازار طلا (&lt;span class=&quot;mono&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; برگزار می‌شوند تا تمرکز، دقت تحلیل و مدیریت ریسک حفظ شود — بدون پراکندگی روی جفت‌ارزهای متعدد و بدون سانسور ضررها.</textarea>			</div>
-		</div>
-				<div class="mf-field mf-field-url" data-field="live_url">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="stream"
+									        aria-selected="true">
+										لینک و پخش زنده									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="intro"
+									        aria-selected="false">
+										متن و محورها									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="banner"
+									        aria-selected="false">
+										بنر نشست بعدی									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="timer"
+									        aria-selected="false">
+										شمارش معکوس									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="archive"
+									        aria-selected="false">
+										آرشیو نشست‌ها									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="stream">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-url" data-field="live_url">
 			<label class="mf-label" for="mf-live_url">
 				لینک اتاق/صفحه لایو ترید									<span class="mf-desc">Google Meet / Zoom / یوتیوب — خالی = پیام راهنما</span>
 							</label>
 			<div class="mf-control">
 			<input id="mf-live_url" name="mirrorfa[live][live_url]" type="text" class="mf-input" value="">			</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="stream_url">
+																																																<div class="mf-field mf-field-url" data-field="stream_url">
 			<label class="mf-label" for="mf-stream_url">
 				آدرس پخش زنده (iframe)									<span class="mf-desc">لینک embed یوتیوب لایو، آپارات یا هر پخش‌کننده — خالی = بدون پخش زنده</span>
 							</label>
 			<div class="mf-control">
 			<input id="mf-stream_url" name="mirrorfa[live][stream_url]" type="text" class="mf-input" value="">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="stream_title">
+																																																<div class="mf-field mf-field-text" data-field="stream_title">
 			<label class="mf-label" for="mf-stream_title">
 				عنوان باکس پخش زنده							</label>
 			<div class="mf-control">
 			<input id="mf-stream_title" name="mirrorfa[live][stream_title]" type="text" class="mf-input" value="پخش زنده نشست لایو ترید">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="agenda">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="intro" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="title">
+			<label class="mf-label" for="mf-title">
+				عنوان سکشن							</label>
+			<div class="mf-control">
+			<input id="mf-title" name="mirrorfa[live][title]" type="text" class="mf-input" value="لایو ترید هفتگی؛ منحصراً روی">			</div>
+		</div>
+																																																<div class="mf-field mf-field-textarea_html" data-field="sub">
+			<label class="mf-label" for="mf-sub">
+				توضیح سکشن							</label>
+			<div class="mf-control">
+			<textarea id="mf-sub" name="mirrorfa[live][sub]" rows="3" class="mf-input mf-textarea" data-html="1">تمام نشست‌های لایو ترید &lt;span class=&quot;en&quot; style=&quot;color:#76D6FA;font-weight:700;&quot;&gt;MIRRORFA&lt;/span&gt; &lt;strong&gt;فقط روی بازار طلا (&lt;span class=&quot;mono&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; برگزار می‌شوند تا تمرکز، دقت تحلیل و مدیریت ریسک حفظ شود — بدون پراکندگی روی جفت‌ارزهای متعدد و بدون سانسور ضررها.</textarea>			</div>
+		</div>
+																																																<div class="mf-field mf-field-repeater" data-field="agenda">
 			<label class="mf-label" for="mf-agenda">
 				محورهای نشست (۳ آیتم)							</label>
 			<div class="mf-control">
@@ -2450,19 +2645,23 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="rsvp_label">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="banner" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="rsvp_label">
 			<label class="mf-label" for="mf-rsvp_label">
 				متن دکمه «شرکت در لایو بعدی»							</label>
 			<div class="mf-control">
 			<input id="mf-rsvp_label" name="mirrorfa[live][rsvp_label]" type="text" class="mf-input" value="شرکت در لایو ترید بعدی">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="live_link_label">
+																																																<div class="mf-field mf-field-text" data-field="live_link_label">
 			<label class="mf-label" for="mf-live_link_label">
 				متن دکمه لینک اتاق لایو							</label>
 			<div class="mf-control">
 			<input id="mf-live_link_label" name="mirrorfa[live][live_link_label]" type="text" class="mf-input" value="لینک مستقیم اتاق لایو">			</div>
 		</div>
-				<div class="mf-field mf-field-image" data-field="banner">
+																																																<div class="mf-field mf-field-image" data-field="banner">
 			<label class="mf-label" for="mf-banner">
 				بنر نشست بعدی							</label>
 			<div class="mf-control">
@@ -2476,43 +2675,47 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="next_tag">
+																																																<div class="mf-field mf-field-text" data-field="next_tag">
 			<label class="mf-label" for="mf-next_tag">
 				بج زنده بنر							</label>
 			<div class="mf-control">
 			<input id="mf-next_tag" name="mirrorfa[live][next_tag]" type="text" class="mf-input" value="LIVE · نشست بعدی">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="next_gold">
+																																																<div class="mf-field mf-field-text" data-field="next_gold">
 			<label class="mf-label" for="mf-next_gold">
 				بج طلایی بنر							</label>
 			<div class="mf-control">
 			<input id="mf-next_gold" name="mirrorfa[live][next_gold]" type="text" class="mf-input" value="فقط طلا · XAUUSD">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="next_title">
+																																																<div class="mf-field mf-field-text" data-field="next_title">
 			<label class="mf-label" for="mf-next_title">
 				عنوان نشست بعدی							</label>
 			<div class="mf-control">
 			<input id="mf-next_title" name="mirrorfa[live][next_title]" type="text" class="mf-input" value="لایو ترید بعدی: تحلیل و اجرای زنده طلا">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="next_hint">
+																																																<div class="mf-field mf-field-text" data-field="next_hint">
 			<label class="mf-label" for="mf-next_hint">
 				راهنمای رزرو							</label>
 			<div class="mf-control">
 			<input id="mf-next_hint" name="mirrorfa[live][next_hint]" type="text" class="mf-input" value="برای رزرو رایگان و دریافت یادآور کلیک کنید ←">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="countdown_label">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="timer" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="countdown_label">
 			<label class="mf-label" for="mf-countdown_label">
 				برچسب شمارش معکوس							</label>
 			<div class="mf-control">
 			<input id="mf-countdown_label" name="mirrorfa[live][countdown_label]" type="text" class="mf-input" value="زمان باقی‌مانده تا نشست زنده بعدی">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="timer_note">
+																																																<div class="mf-field mf-field-text" data-field="timer_note">
 			<label class="mf-label" for="mf-timer_note">
 				یادداشت زمان‌بندی							</label>
 			<div class="mf-control">
 			<input id="mf-timer_note" name="mirrorfa[live][timer_note]" type="text" class="mf-input" value="زمان‌بندی فوق نمونه است و از پنل مدیریت محتوا قابل تغییر است.">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="chips">
+																																																<div class="mf-field mf-field-repeater" data-field="chips">
 			<label class="mf-label" for="mf-chips">
 				چیپ‌های زیر شمارش معکوس							</label>
 			<div class="mf-control">
@@ -2589,19 +2792,23 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="archive_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="archive" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="archive_title">
 			<label class="mf-label" for="mf-archive_title">
 				عنوان آرشیو							</label>
 			<div class="mf-control">
 			<input id="mf-archive_title" name="mirrorfa[live][archive_title]" type="text" class="mf-input" value="لایو تریدهای اخیر طلا">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="archive_tag">
+																																																<div class="mf-field mf-field-text" data-field="archive_tag">
 			<label class="mf-label" for="mf-archive_tag">
 				بج آرشیو							</label>
 			<div class="mf-control">
 			<input id="mf-archive_tag" name="mirrorfa[live][archive_tag]" type="text" class="mf-input" value="نمونه چیدمان · قابل ویرایش">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="trades">
+																																																<div class="mf-field mf-field-repeater" data-field="trades">
 			<label class="mf-label" for="mf-trades">
 				نشست‌های اخیر (آرشیو)							</label>
 			<div class="mf-control">
@@ -3030,33 +3237,49 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="testimonials" style="display:none">
 						<header class="mf-tab-head">
 							<h1>رضایت مشتریان</h1>
 							<p>کارت‌های ویدئویی رضایت</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="eyebrow">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="intro"
+									        aria-selected="true">
+										متن سکشن									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="items"
+									        aria-selected="false">
+										کارت‌های رضایت									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="intro">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="eyebrow">
 			<label class="mf-label" for="mf-eyebrow">
 				ابرچسب							</label>
 			<div class="mf-control">
 			<input id="mf-eyebrow" name="mirrorfa[testimonials][eyebrow]" type="text" class="mf-input" value="رضایت مشتریان">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title">
+																																																<div class="mf-field mf-field-text" data-field="title">
 			<label class="mf-label" for="mf-title">
 				عنوان سکشن							</label>
 			<div class="mf-control">
 			<input id="mf-title" name="mirrorfa[testimonials][title]" type="text" class="mf-input" value="رضایت مشتریان؛ در قالب ویدئو">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="sub">
+																																																<div class="mf-field mf-field-textarea" data-field="sub">
 			<label class="mf-label" for="mf-sub">
 				توضیح سکشن							</label>
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[testimonials][sub]" rows="2" class="mf-input mf-textarea">تجربه واقعی کاربران را از زبان خودشان ببینید: ویدئوهای کوتاه رضایت، همراه با نام، تصویر و میزان سود گزارش‌شده هر کاربر.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="items">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="items" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-repeater" data-field="items">
 			<label class="mf-label" for="mf-items">
 				کارت‌های رضایت							</label>
 			<div class="mf-control">
@@ -3454,33 +3677,53 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="contact" style="display:none">
 						<header class="mf-tab-head">
 							<h1>ارتباط با ما</h1>
 							<p>کانال‌های رسمی، تذکر امنیتی و فرم پیام</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="eyebrow">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="intro"
+									        aria-selected="true">
+										متن سکشن									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="channels"
+									        aria-selected="false">
+										کانال‌ها و امنیت									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="form"
+									        aria-selected="false">
+										فرم پیام									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="intro">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="eyebrow">
 			<label class="mf-label" for="mf-eyebrow">
 				ابرچسب							</label>
 			<div class="mf-control">
 			<input id="mf-eyebrow" name="mirrorfa[contact][eyebrow]" type="text" class="mf-input" value="پشتیبانی و ارتباط مستقیم">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title">
+																																																<div class="mf-field mf-field-text" data-field="title">
 			<label class="mf-label" for="mf-title">
 				عنوان سکشن							</label>
 			<div class="mf-control">
 			<input id="mf-title" name="mirrorfa[contact][title]" type="text" class="mf-input" value="ارتباط با تیم">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="sub">
+																																																<div class="mf-field mf-field-textarea" data-field="sub">
 			<label class="mf-label" for="mf-sub">
 				توضیح سکشن							</label>
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[contact][sub]" rows="2" class="mf-input mf-textarea">اگر در مراحل ثبت‌نام، راه‌اندازی، تنظیم ریسک یا شرکت در لایو ترید سؤالی دارید، از طریق کانال‌های رسمی زیر یا فرم مقابل با ما در ارتباط باشید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="channels">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="channels" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-repeater" data-field="channels">
 			<label class="mf-label" for="mf-channels">
 				کارت‌های کانال ارتباطی									<span class="mf-desc">افزودن، حذف و ویرایش آزاد — با لینک اختیاری</span>
 							</label>
@@ -3621,63 +3864,83 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="sec_title">
+																																																<div class="mf-field mf-field-text" data-field="sec_title">
 			<label class="mf-label" for="mf-sec_title">
 				عنوان تذکر امنیتی							</label>
 			<div class="mf-control">
 			<input id="mf-sec_title" name="mirrorfa[contact][sec_title]" type="text" class="mf-input" value="تذکر امنیتی مهم درباره اکانت‌های جعلی">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="sec_text">
+																																																<div class="mf-field mf-field-textarea_html" data-field="sec_text">
 			<label class="mf-label" for="mf-sec_text">
 				متن تذکر امنیتی							</label>
 			<div class="mf-control">
 			<textarea id="mf-sec_text" name="mirrorfa[contact][sec_text]" rows="3" class="mf-input mf-textarea" data-html="1">تیم &lt;span class=&quot;en&quot; style=&quot;font-weight:700;&quot;&gt;MIRRORFA&lt;/span&gt; هرگز در دایرکت یا پیام خصوصی درخواست رمز اصلی حساب، کد تأیید پیامکی یا واریز وجه به کیف‌پول شخصی نمی‌کند. فقط از مسیرهای همین صفحه ارتباط بگیرید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="form_title">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="form" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="form_title">
 			<label class="mf-label" for="mf-form_title">
 				عنوان فرم							</label>
 			<div class="mf-control">
 			<input id="mf-form_title" name="mirrorfa[contact][form_title]" type="text" class="mf-input" value="ارسال پیام مستقیم">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="form_sub">
+																																																<div class="mf-field mf-field-textarea" data-field="form_sub">
 			<label class="mf-label" for="mf-form_sub">
 				توضیح فرم							</label>
 			<div class="mf-control">
 			<textarea id="mf-form_sub" name="mirrorfa[contact][form_sub]" rows="2" class="mf-input mf-textarea">فرم زیر را تکمیل کنید تا کارشناسان ما در کوتاه‌ترین زمان راهنمایی‌تان کنند.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="form_btn">
+																																																<div class="mf-field mf-field-text" data-field="form_btn">
 			<label class="mf-label" for="mf-form_btn">
 				متن دکمه ارسال							</label>
 			<div class="mf-control">
 			<input id="mf-form_btn" name="mirrorfa[contact][form_btn]" type="text" class="mf-input" value="ثبت و ارسال پیام">			</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="faq" style="display:none">
 						<header class="mf-tab-head">
 							<h1>سوالات متداول</h1>
 							<p>آکاردئون پرسش و پاسخ</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="eyebrow">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="intro"
+									        aria-selected="true">
+										متن سکشن									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="items"
+									        aria-selected="false">
+										پرسش و پاسخ‌ها									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="intro">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="eyebrow">
 			<label class="mf-label" for="mf-eyebrow">
 				ابرچسب							</label>
 			<div class="mf-control">
 			<input id="mf-eyebrow" name="mirrorfa[faq][eyebrow]" type="text" class="mf-input" value="پاسخ به پرسش‌های پرتکرار">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="title">
+																																																<div class="mf-field mf-field-text" data-field="title">
 			<label class="mf-label" for="mf-title">
 				عنوان سکشن							</label>
 			<div class="mf-control">
 			<input id="mf-title" name="mirrorfa[faq][title]" type="text" class="mf-input" value="سوالات متداول">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea" data-field="sub">
+																																																<div class="mf-field mf-field-textarea" data-field="sub">
 			<label class="mf-label" for="mf-sub">
 				توضیح سکشن							</label>
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[faq][sub]" rows="2" class="mf-input mf-textarea">مهم‌ترین سؤالاتی که کاربران پیش از ثبت‌نام و شروع کپی‌تریدینگ می‌پرسند را کوتاه و شفاف پاسخ داده‌ایم.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="items">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="items" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-repeater" data-field="items">
 			<label class="mf-label" for="mf-items">
 				پرسش و پاسخ‌ها							</label>
 			<div class="mf-control">
@@ -3830,33 +4093,59 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 														<section class="mf-panel" data-panel="footer" style="display:none">
 						<header class="mf-tab-head">
 							<h1>فوتر (پاورقی)</h1>
 							<p>متن برند، لینک‌ها و هشدار ریسک</p>
 						</header>
-						<div class="mf-card">
-									<div class="mf-field mf-field-text" data-field="brand_tagline">
+																			<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+																	<button type="button" class="mf-subtab is-active"
+									        data-sub="brand"
+									        aria-selected="true">
+										برند و هشدار ریسک									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="links"
+									        aria-selected="false">
+										لینک‌ها									</button>
+																	<button type="button" class="mf-subtab"
+									        data-sub="copyright"
+									        aria-selected="false">
+										کپی‌رایت									</button>
+															</div>
+															<div class="mf-subpanel" data-subpanel="brand">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="brand_tagline">
 			<label class="mf-label" for="mf-brand_tagline">
 				تگ‌لاین برند (زیر لوگو در نوار بالا)							</label>
 			<div class="mf-control">
 			<input id="mf-brand_tagline" name="mirrorfa[footer][brand_tagline]" type="text" class="mf-input" value="بازتابی از معاملات هوشمند">			</div>
 		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="brand_text">
+																																																<div class="mf-field mf-field-textarea_html" data-field="brand_text">
 			<label class="mf-label" for="mf-brand_text">
 				معرفی برند در فوتر							</label>
 			<div class="mf-control">
 			<textarea id="mf-brand_text" name="mirrorfa[footer][brand_text]" rows="3" class="mf-input mf-textarea" data-html="1">«بازتابی از معاملات هوشمند.» — زیرساخت کپی‌تریدینگ و لایو ترید اختصاصی طلا (&lt;span class=&quot;mono&quot; style=&quot;color:#FCD34D;&quot;&gt;XAUUSD&lt;/span&gt;)؛ شفاف، همگام و با کنترل کامل در دست کاربر.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="quick_title">
+																																																<div class="mf-field mf-field-textarea_html" data-field="risk">
+			<label class="mf-label" for="mf-risk">
+				متن هشدار ریسک							</label>
+			<div class="mf-control">
+			<textarea id="mf-risk" name="mirrorfa[footer][risk]" rows="4" class="mf-input mf-textarea" data-html="1">معامله روی بازار طلا (XAUUSD) و استفاده از خدمات کپی‌تریدینگ دارای ریسک از دست دادن بخشی یا کل سرمایه است. عملکرد گذشته تضمین‌کننده نتایج آینده نیست. پیش از شروع، تمام ویدئوهای آموزشی و بخش سلب مسئولیت را مطالعه کرده و متناسب با توان ریسک خود تصمیم بگیرید.</textarea>			</div>
+		</div>
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="links" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="quick_title">
 			<label class="mf-label" for="mf-quick_title">
 				عنوان ستون دسترسی سریع							</label>
 			<div class="mf-control">
 			<input id="mf-quick_title" name="mirrorfa[footer][quick_title]" type="text" class="mf-input" value="دسترسی سریع">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="links">
+																																																<div class="mf-field mf-field-repeater" data-field="links">
 			<label class="mf-label" for="mf-links">
 				لینک‌های دسترسی سریع							</label>
 			<div class="mf-control">
@@ -3989,13 +4278,13 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="contact_title">
+																																																<div class="mf-field mf-field-text" data-field="contact_title">
 			<label class="mf-label" for="mf-contact_title">
 				عنوان ستون ارتباط							</label>
 			<div class="mf-control">
 			<input id="mf-contact_title" name="mirrorfa[footer][contact_title]" type="text" class="mf-input" value="همراهی و ارتباط">			</div>
 		</div>
-				<div class="mf-field mf-field-repeater" data-field="contact_links">
+																																																<div class="mf-field mf-field-repeater" data-field="contact_links">
 			<label class="mf-label" for="mf-contact_links">
 				لینک‌های ستون ارتباط							</label>
 			<div class="mf-control">
@@ -4128,26 +4417,25 @@ body.rtl.wp-admin {
 					</div>
 								</div>
 		</div>
-				<div class="mf-field mf-field-textarea_html" data-field="risk">
-			<label class="mf-label" for="mf-risk">
-				متن هشدار ریسک							</label>
-			<div class="mf-control">
-			<textarea id="mf-risk" name="mirrorfa[footer][risk]" rows="4" class="mf-input mf-textarea" data-html="1">معامله روی بازار طلا (XAUUSD) و استفاده از خدمات کپی‌تریدینگ دارای ریسک از دست دادن بخشی یا کل سرمایه است. عملکرد گذشته تضمین‌کننده نتایج آینده نیست. پیش از شروع، تمام ویدئوهای آموزشی و بخش سلب مسئولیت را مطالعه کرده و متناسب با توان ریسک خود تصمیم بگیرید.</textarea>			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="copy_year">
+																																</div>
+								</div>
+															<div class="mf-subpanel" data-subpanel="copyright" style="display:none">
+									<div class="mf-card">
+																																			<div class="mf-field mf-field-text" data-field="copy_year">
 			<label class="mf-label" for="mf-copy_year">
 				سال کپی‌رایت							</label>
 			<div class="mf-control">
 			<input id="mf-copy_year" name="mirrorfa[footer][copy_year]" type="text" class="mf-input" value="۱۴۰۵">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="copyright">
+																																																<div class="mf-field mf-field-text" data-field="copyright">
 			<label class="mf-label" for="mf-copyright">
 				متن کپی‌رایت							</label>
 			<div class="mf-control">
 			<input id="mf-copyright" name="mirrorfa[footer][copyright]" type="text" class="mf-input" value="تمامی حقوق محفوظ است.">			</div>
 		</div>
+																																</div>
 								</div>
-					</section>
+																		</section>
 									
 				<div class="mf-savebar">
 					<button type="submit" name="mirrorfa_save" value="1" class="mf-btn mf-btn-primary">ذخیره تغییرات</button>

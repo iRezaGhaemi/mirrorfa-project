@@ -420,6 +420,108 @@ function mf_admin_schema() {
 	);
 }
 
+/**
+ * Sub-tab groups per section tab — keeps each panel short (no long scroll).
+ * Each group: key, title, fields (keys of that tab's fields array).
+ */
+function mf_admin_groups() {
+	return array(
+
+		'general' => array(
+			array( 'key' => 'identity', 'title' => 'هویت و ظاهر', 'fields' => array( 'meta_title', 'meta_desc', 'logo', 'favicon_ico', 'favicon_png', 'apple_icon', 'theme_color' ) ),
+			array( 'key' => 'copy', 'title' => 'کپی‌ترید', 'fields' => array( 'copy_trade_url', 'copy_user_pct', 'copy_fee_pct', 'copy_risk', 'copy_dd' ) ),
+			array( 'key' => 'broker', 'title' => 'بروکر همکار', 'fields' => array( 'broker_name', 'broker_subtitle', 'broker_initial', 'broker_logo', 'broker_signup_url', 'broker_account_type', 'broker_min_deposit' ) ),
+			array( 'key' => 'channels', 'title' => 'لایو و کانال‌ها', 'fields' => array( 'live_schedule', 'telegram_handle', 'telegram_url', 'instagram_handle', 'instagram_url', 'email' ) ),
+			array( 'key' => 'api', 'title' => 'اتصال / API', 'fields' => array( 'form_endpoint', 'prereg_endpoint' ) ),
+		),
+
+		'nav' => array(
+			array( 'key' => 'buttons', 'title' => 'دکمه‌ها', 'fields' => array( 'nav_prereg', 'nav_cta', 'nav_prereg_drawer', 'nav_cta_drawer' ) ),
+			array( 'key' => 'links', 'title' => 'لینک‌ها', 'fields' => array( 'nav_links', 'drawer_links' ) ),
+		),
+
+		'hero' => array(
+			array( 'key' => 'heading', 'title' => 'تیتر و توضیح', 'fields' => array( 'kicker', 'kicker_strong', 'h1', 'h1_accent', 'title_main', 'title_accent', 'en_tag', 'desc' ) ),
+			array( 'key' => 'cta', 'title' => 'دکمه‌ها و اعتماد', 'fields' => array( 'cta1_label', 'cta2_label', 'prereg_label', 'trust' ) ),
+			array( 'key' => 'terminal', 'title' => 'ترمینال و آمار', 'fields' => array( 'term_title', 'term_sub', 'term_live', 'stats', 'foot_note' ) ),
+			array( 'key' => 'notifs', 'title' => 'اعلان‌ها', 'fields' => array( 'notif_title', 'notif_tag', 'notifications' ) ),
+		),
+
+		'broker' => array(
+			array( 'key' => 'intro', 'title' => 'متن سکشن', 'fields' => array( 'eyebrow', 'title', 'sub' ) ),
+			array( 'key' => 'card', 'title' => 'کارت و مشخصات', 'fields' => array( 'brand_title', 'brand_desc', 'specs' ) ),
+			array( 'key' => 'features', 'title' => 'مزایا', 'fields' => array( 'feat_title', 'features' ) ),
+			array( 'key' => 'actions', 'title' => 'دکمه‌ها و مراحل', 'fields' => array( 'cta_label', 'cta_video_label', 'cta_hint', 'steps' ) ),
+		),
+
+		'tutorials' => array(
+			array( 'key' => 'intro', 'title' => 'متن سکشن', 'fields' => array( 'eyebrow', 'title', 'sub' ) ),
+			array( 'key' => 'videos', 'title' => 'ویدئوها', 'fields' => array( 'videos' ) ),
+		),
+
+		'control' => array(
+			array( 'key' => 'intro', 'title' => 'متن سکشن', 'fields' => array( 'eyebrow', 'title', 'sub' ) ),
+			array( 'key' => 'principles', 'title' => 'اصول کنترل', 'fields' => array( 'panel_title', 'principles' ) ),
+			array( 'key' => 'disclaimer', 'title' => 'سلب مسئولیت', 'fields' => array( 'disc_title', 'disc_sub', 'disc_points', 'disc_footer' ) ),
+			array( 'key' => 'sim', 'title' => 'پیش‌نمایش توقف', 'fields' => array( 'sim_title', 'sim_desc', 'sim_btn' ) ),
+		),
+
+		'live' => array(
+			array( 'key' => 'stream', 'title' => 'لینک و پخش زنده', 'fields' => array( 'live_url', 'stream_url', 'stream_title' ) ),
+			array( 'key' => 'intro', 'title' => 'متن و محورها', 'fields' => array( 'title', 'sub', 'agenda' ) ),
+			array( 'key' => 'banner', 'title' => 'بنر نشست بعدی', 'fields' => array( 'rsvp_label', 'live_link_label', 'banner', 'next_tag', 'next_gold', 'next_title', 'next_hint' ) ),
+			array( 'key' => 'timer', 'title' => 'شمارش معکوس', 'fields' => array( 'countdown_label', 'timer_note', 'chips' ) ),
+			array( 'key' => 'archive', 'title' => 'آرشیو نشست‌ها', 'fields' => array( 'archive_title', 'archive_tag', 'trades' ) ),
+		),
+
+		'testimonials' => array(
+			array( 'key' => 'intro', 'title' => 'متن سکشن', 'fields' => array( 'eyebrow', 'title', 'sub' ) ),
+			array( 'key' => 'items', 'title' => 'کارت‌های رضایت', 'fields' => array( 'items' ) ),
+		),
+
+		'contact' => array(
+			array( 'key' => 'intro', 'title' => 'متن سکشن', 'fields' => array( 'eyebrow', 'title', 'sub' ) ),
+			array( 'key' => 'channels', 'title' => 'کانال‌ها و امنیت', 'fields' => array( 'channels', 'sec_title', 'sec_text' ) ),
+			array( 'key' => 'form', 'title' => 'فرم پیام', 'fields' => array( 'form_title', 'form_sub', 'form_btn' ) ),
+		),
+
+		'faq' => array(
+			array( 'key' => 'intro', 'title' => 'متن سکشن', 'fields' => array( 'eyebrow', 'title', 'sub' ) ),
+			array( 'key' => 'items', 'title' => 'پرسش و پاسخ‌ها', 'fields' => array( 'items' ) ),
+		),
+
+		'footer' => array(
+			array( 'key' => 'brand', 'title' => 'برند و هشدار ریسک', 'fields' => array( 'brand_tagline', 'brand_text', 'risk' ) ),
+			array( 'key' => 'links', 'title' => 'لینک‌ها', 'fields' => array( 'quick_title', 'links', 'contact_title', 'contact_links' ) ),
+			array( 'key' => 'copyright', 'title' => 'کپی‌رایت', 'fields' => array( 'copy_year', 'copyright' ) ),
+		),
+
+	);
+}
+
+/**
+ * Normalized groups for a tab: adds a fallback group for unassigned fields,
+ * returns an empty array when the tab has fewer than two groups (no sub-tabs).
+ */
+function mf_admin_tab_groups( $tab_key, $tab ) {
+	$map = mf_admin_groups();
+	if ( empty( $map[ $tab_key ] ) || empty( $tab['fields'] ) ) {
+		return array();
+	}
+	$groups   = $map[ $tab_key ];
+	$assigned = array();
+	foreach ( $groups as $g ) {
+		foreach ( isset( $g['fields'] ) ? $g['fields'] : array() as $fk ) {
+			$assigned[ $fk ] = true;
+		}
+	}
+	$left = array_values( array_diff( array_keys( $tab['fields'] ), array_keys( $assigned ) ) );
+	if ( $left ) {
+		$groups[] = array( 'key' => 'misc', 'title' => 'سایر', 'fields' => $left );
+	}
+	return count( $groups ) > 1 ? $groups : array();
+}
+
 class Mirrorfa_Admin {
 
 	const OPTION = 'mirrorfa_options';
@@ -557,11 +659,35 @@ class Mirrorfa_Admin {
 							<p><?php echo esc_html( $tab['desc'] ); ?></p>
 						</header>
 
-						<div class="mf-card">
-							<?php foreach ( $tab['fields'] as $key => $field ) : ?>
-								<?php $this->field( $key, $field, $saved, $active ); ?>
+						<?php $mf_groups = mf_admin_tab_groups( $active, $tab ); ?>
+						<?php if ( $mf_groups ) : ?>
+							<div class="mf-subtabs" role="tablist" aria-label="بخش‌های این سکشن">
+								<?php foreach ( $mf_groups as $mf_gi => $mf_g ) : ?>
+									<button type="button" class="mf-subtab<?php echo 0 === $mf_gi ? ' is-active' : ''; ?>"
+									        data-sub="<?php echo esc_attr( $mf_g['key'] ); ?>"
+									        aria-selected="<?php echo 0 === $mf_gi ? 'true' : 'false'; ?>">
+										<?php echo esc_html( $mf_g['title'] ); ?>
+									</button>
+								<?php endforeach; ?>
+							</div>
+							<?php foreach ( $mf_groups as $mf_gi => $mf_g ) : ?>
+								<div class="mf-subpanel" data-subpanel="<?php echo esc_attr( $mf_g['key'] ); ?>"<?php echo 0 === $mf_gi ? '' : ' style="display:none"'; ?>>
+									<div class="mf-card">
+										<?php foreach ( $mf_g['fields'] as $mf_fk ) : ?>
+											<?php if ( isset( $tab['fields'][ $mf_fk ] ) ) : ?>
+												<?php $this->field( $mf_fk, $tab['fields'][ $mf_fk ], $saved, $active ); ?>
+											<?php endif; ?>
+										<?php endforeach; ?>
+									</div>
+								</div>
 							<?php endforeach; ?>
-						</div>
+						<?php else : ?>
+							<div class="mf-card">
+								<?php foreach ( $tab['fields'] as $key => $field ) : ?>
+									<?php $this->field( $key, $field, $saved, $active ); ?>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
 
 						<div class="mf-savebar">
 							<button type="submit" name="mirrorfa_save" value="1" class="mf-btn mf-btn-primary">ذخیره تغییرات</button>

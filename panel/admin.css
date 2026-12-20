@@ -332,3 +332,32 @@ select.mf-input { max-width: 320px; }
 
 /* ── Video media preview ────────────────── */
 video.mf-media-preview { object-fit: cover; background: #0b1522; }
+
+/* ── Section sub-tabs (field groups) ─────── */
+.mf-subtabs {
+	position: sticky;
+	top: 32px;
+	z-index: 30;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	padding: 10px 0 12px;
+	margin: 0 0 14px;
+	background: #f0f0f1;
+}
+.mf-subtab {
+	border: 1px solid var(--mf-line);
+	background: #fff;
+	border-radius: 999px;
+	padding: 7px 15px;
+	font-size: 12.5px;
+	font-weight: 400;
+	font-family: inherit;
+	color: var(--mf-muted);
+	cursor: pointer;
+	transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.mf-subtab:hover { border-color: var(--mf-blue); color: var(--mf-blue); }
+.mf-subtab.is-active { background: var(--mf-blue); border-color: var(--mf-blue); color: #fff; }
+@keyframes mfSubIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.mf-subpanel { animation: mfSubIn 0.15s ease; }

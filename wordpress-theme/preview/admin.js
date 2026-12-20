@@ -77,6 +77,18 @@
 		$wrap.find('.mf-media-preview').attr('src', '').hide();
 	});
 
+	/* Section sub-tabs: switch field groups client-side (no reload, keeps save intact) */
+	$(document).on('click', '.mf-subtab', function () {
+		var $btn = $(this);
+		var $scope = $btn.closest('.mf-panel, .mf-content');
+		$scope.find('.mf-subtab').removeClass('is-active').attr('aria-selected', 'false');
+		$btn.addClass('is-active').attr('aria-selected', 'true');
+		var key = String($btn.data('sub'));
+		$scope.find('.mf-subpanel').each(function () {
+			$(this).toggle(String($(this).data('subpanel')) === key);
+		});
+	});
+
 	/* Keep active tab in URL hash for refresh persistence (progressive) */
 	$(function () {
 		if (location.hash.indexOf('#mf-') === 0) {
