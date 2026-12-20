@@ -1783,8 +1783,8 @@ img {
 }
 .tstm-dur {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
+  top: 12px;
+  left: 12px;
   background: rgba(6, 18, 33, 0.84);
   color: #FFFFFF;
   font-size: 0.76rem;
@@ -1796,19 +1796,31 @@ img {
   transform: scale(1.08);
   box-shadow: 0 0 0 14px rgba(30, 198, 247, 0.24), 0 14px 30px rgba(0, 0, 0, 0.45);
 }
-.tstm-person {
+/* Glass info box — overlaid inside the video frame */
+.tstm-glass {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 13px 14px;
-  background: var(--white);
+  padding: 10px 12px;
+  background: rgba(6, 18, 33, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(14px) saturate(1.4);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  text-align: right;
 }
 .tstm-avatar {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid #9DD4FB;
+  border: 2px solid rgba(255, 255, 255, 0.75);
   flex-shrink: 0;
 }
 .tstm-name {
@@ -1819,13 +1831,13 @@ img {
   line-height: 1.45;
 }
 .tstm-name b {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 800;
-  color: var(--ink);
+  color: #FFFFFF;
 }
 .tstm-name span {
-  font-size: 0.72rem;
-  color: var(--muted);
+  font-size: 0.7rem;
+  color: rgba(214, 231, 247, 0.82);
 }
 .tstm-profit {
   display: flex;
@@ -1835,14 +1847,14 @@ img {
   flex-shrink: 0;
 }
 .tstm-profit b {
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 900;
-  color: var(--profit);
+  color: #3ED8A4;
 }
 .tstm-profit span {
-  font-size: 0.72rem;
-  color: var(--profit);
-  opacity: 0.78;
+  font-size: 0.7rem;
+  color: #3ED8A4;
+  opacity: 0.8;
 }
 .tstm-note {
   margin-top: 18px;
@@ -3667,93 +3679,93 @@ img {
       <!-- Testimonial 1 -->
       <article class="tstm-card">
         <button type="button" class="tstm-video" onclick="openTstmModal(0)" aria-label="پخش ویدئو رضایت مریم حسینی">
-          <img class="tstm-cover" src="/assets/asset-8.webp" alt="ویدئو رضایت مریم حسینی از کپی‌ترید طلا">
+          <img class="tstm-cover" src="/assets/tstm-cover-1.jpg" alt="مصاحبه ویدئویی مریم حسینی درباره رضایت از کپی‌ترید طلا">
           <span class="tstm-tag">ویدئو رضایت</span>
           <div class="play-circle">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </div>
           <span class="tstm-dur mono">0:48</span>
+          <div class="tstm-glass">
+            <img class="tstm-avatar" src="/assets/asset-16.webp" alt="مریم حسینی">
+            <div class="tstm-name">
+              <b>مریم حسینی</b>
+              <span>کاربر کپی‌ترید طلا</span>
+            </div>
+            <div class="tstm-profit">
+              <b class="mono" dir="ltr">+$540</b>
+              <span class="mono" dir="ltr">+9.5%</span>
+            </div>
+          </div>
         </button>
-        <div class="tstm-person">
-          <img class="tstm-avatar" src="/assets/asset-16.webp" alt="مریم حسینی">
-          <div class="tstm-name">
-            <b>مریم حسینی</b>
-            <span>کاربر کپی‌ترید طلا</span>
-          </div>
-          <div class="tstm-profit">
-            <b class="mono" dir="ltr">+$540</b>
-            <span class="mono" dir="ltr">+9.5%</span>
-          </div>
-        </div>
       </article>
 
       <!-- Testimonial 2 -->
       <article class="tstm-card">
         <button type="button" class="tstm-video" onclick="openTstmModal(1)" aria-label="پخش ویدئو رضایت آرش مرادی">
-          <img class="tstm-cover" src="/assets/asset-12.webp" alt="ویدئو رضایت آرش مرادی از کپی‌ترید طلا">
+          <img class="tstm-cover" src="/assets/tstm-cover-2.jpg" alt="مصاحبه ویدئویی آرش مرادی درباره رضایت از کپی‌ترید طلا">
           <span class="tstm-tag">ویدئو رضایت</span>
           <div class="play-circle">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </div>
           <span class="tstm-dur mono">1:05</span>
+          <div class="tstm-glass">
+            <img class="tstm-avatar" src="/assets/asset-13.webp" alt="آرش مرادی">
+            <div class="tstm-name">
+              <b>آرش مرادی</b>
+              <span>کاربر کپی‌ترید طلا</span>
+            </div>
+            <div class="tstm-profit">
+              <b class="mono" dir="ltr">+$1,240</b>
+              <span class="mono" dir="ltr">+18.4%</span>
+            </div>
+          </div>
         </button>
-        <div class="tstm-person">
-          <img class="tstm-avatar" src="/assets/asset-13.webp" alt="آرش مرادی">
-          <div class="tstm-name">
-            <b>آرش مرادی</b>
-            <span>کاربر کپی‌ترید طلا</span>
-          </div>
-          <div class="tstm-profit">
-            <b class="mono" dir="ltr">+$1,240</b>
-            <span class="mono" dir="ltr">+18.4%</span>
-          </div>
-        </div>
       </article>
 
       <!-- Testimonial 3 -->
       <article class="tstm-card">
         <button type="button" class="tstm-video" onclick="openTstmModal(2)" aria-label="پخش ویدئو رضایت نیلوفر کریمی">
-          <img class="tstm-cover" src="/assets/asset-10.webp" alt="ویدئو رضایت نیلوفر کریمی از کپی‌ترید طلا">
+          <img class="tstm-cover" src="/assets/tstm-cover-3.jpg" alt="مصاحبه ویدئویی نیلوفر کریمی درباره رضایت از کپی‌ترید طلا">
           <span class="tstm-tag">ویدئو رضایت</span>
           <div class="play-circle">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </div>
           <span class="tstm-dur mono">0:52</span>
+          <div class="tstm-glass">
+            <img class="tstm-avatar" src="/assets/asset-14.webp" alt="نیلوفر کریمی">
+            <div class="tstm-name">
+              <b>نیلوفر کریمی</b>
+              <span>کاربر کپی‌ترید طلا</span>
+            </div>
+            <div class="tstm-profit">
+              <b class="mono" dir="ltr">+$860</b>
+              <span class="mono" dir="ltr">+12.7%</span>
+            </div>
+          </div>
         </button>
-        <div class="tstm-person">
-          <img class="tstm-avatar" src="/assets/asset-14.webp" alt="نیلوفر کریمی">
-          <div class="tstm-name">
-            <b>نیلوفر کریمی</b>
-            <span>کاربر کپی‌ترید طلا</span>
-          </div>
-          <div class="tstm-profit">
-            <b class="mono" dir="ltr">+$860</b>
-            <span class="mono" dir="ltr">+12.7%</span>
-          </div>
-        </div>
       </article>
 
       <!-- Testimonial 4 -->
       <article class="tstm-card">
         <button type="button" class="tstm-video" onclick="openTstmModal(3)" aria-label="پخش ویدئو رضایت سینا کاظمی">
-          <img class="tstm-cover" src="/assets/asset-11.webp" alt="ویدئو رضایت سینا کاظمی از کپی‌ترید طلا">
+          <img class="tstm-cover" src="/assets/tstm-cover-4.jpg" alt="مصاحبه ویدئویی سینا کاظمی درباره رضایت از کپی‌ترید طلا">
           <span class="tstm-tag">ویدئو رضایت</span>
           <div class="play-circle">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-right:-2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
           </div>
           <span class="tstm-dur mono">1:12</span>
+          <div class="tstm-glass">
+            <img class="tstm-avatar" src="/assets/asset-15.webp" alt="سینا کاظمی">
+            <div class="tstm-name">
+              <b>سینا کاظمی</b>
+              <span>کاربر کپی‌ترید طلا</span>
+            </div>
+            <div class="tstm-profit">
+              <b class="mono" dir="ltr">+$2,150</b>
+              <span class="mono" dir="ltr">+26.8%</span>
+            </div>
+          </div>
         </button>
-        <div class="tstm-person">
-          <img class="tstm-avatar" src="/assets/asset-15.webp" alt="سینا کاظمی">
-          <div class="tstm-name">
-            <b>سینا کاظمی</b>
-            <span>کاربر کپی‌ترید طلا</span>
-          </div>
-          <div class="tstm-profit">
-            <b class="mono" dir="ltr">+$2,150</b>
-            <span class="mono" dir="ltr">+26.8%</span>
-          </div>
-        </div>
       </article>
     </div>
 
@@ -4297,7 +4309,7 @@ const SITE_CONFIG = {
       name: "مریم حسینی",
       role: "کاربر کپی‌ترید طلا",
       avatar: "/assets/asset-16.webp",
-      cover: "/assets/asset-8.webp",
+      cover: "/assets/tstm-cover-1.jpg",
       amount: "+$540",
       pct: "+9.5%",
       duration: "0:48",
@@ -4308,7 +4320,7 @@ const SITE_CONFIG = {
       name: "آرش مرادی",
       role: "کاربر کپی‌ترید طلا",
       avatar: "/assets/asset-13.webp",
-      cover: "/assets/asset-12.webp",
+      cover: "/assets/tstm-cover-2.jpg",
       amount: "+$1,240",
       pct: "+18.4%",
       duration: "1:05",
@@ -4319,7 +4331,7 @@ const SITE_CONFIG = {
       name: "نیلوفر کریمی",
       role: "کاربر کپی‌ترید طلا",
       avatar: "/assets/asset-14.webp",
-      cover: "/assets/asset-10.webp",
+      cover: "/assets/tstm-cover-3.jpg",
       amount: "+$860",
       pct: "+12.7%",
       duration: "0:52",
@@ -4330,7 +4342,7 @@ const SITE_CONFIG = {
       name: "سینا کاظمی",
       role: "کاربر کپی‌ترید طلا",
       avatar: "/assets/asset-15.webp",
-      cover: "/assets/asset-11.webp",
+      cover: "/assets/tstm-cover-4.jpg",
       amount: "+$2,150",
       pct: "+26.8%",
       duration: "1:12",
