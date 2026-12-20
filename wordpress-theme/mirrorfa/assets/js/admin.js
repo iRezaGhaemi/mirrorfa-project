@@ -55,10 +55,11 @@
 	$(document).on('click', '.mf-media-pick', function (e) {
 		e.preventDefault();
 		var $wrap = $(this).closest('.mf-media');
+		var lib = $wrap.data('lib') || 'image';
 		var frame = wp.media({
-			title: 'انتخاب تصویر',
+			title: $wrap.data('title') || (lib === 'video' ? 'انتخاب ویدئو' : 'انتخاب تصویر'),
 			multiple: false,
-			library: { type: 'image' }
+			library: { type: lib }
 		});
 		frame.on('select', function () {
 			var url = frame.state().get('selection').first().get('url');

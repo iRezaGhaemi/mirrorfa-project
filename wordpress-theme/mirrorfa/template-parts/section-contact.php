@@ -19,38 +19,46 @@
 
     <div class="contact-grid reveal">
       <div class="channels-col">
-        <a href="#telegram" class="channel-card" data-cfg-link="telegramUrl">
-          <div class="ch-ico">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          </div>
-          <div class="ch-txt">
-            <b><?php echo esc_html( mf_get( 'ch_tg_title', '', 'contact' ) ); ?></b>
-            <span class="en" id="tg-handle-el"><?php echo esc_html( mf_get( 'telegram_handle', '', 'general' ) ); ?></span>
-          </div>
-          <span class="ch-arrow">‹</span>
-        </a>
+        <?php
+        $mf_channel_icons = array(
+            'telegram'  => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>',
+            'instagram' => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+            'mail'      => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>',
+            'link'      => '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+        );
+        foreach ( mf_list( 'channels', 'contact' ) as $mf_ch ) {
+            $mf_ch_icon   = isset( $mf_ch['icon'] ) ? $mf_ch['icon'] : 'link';
+            $mf_ch_title  = isset( $mf_ch['title'] ) ? $mf_ch['title'] : '';
+            $mf_ch_handle = isset( $mf_ch['handle'] ) ? $mf_ch['handle'] : '';
+            $mf_ch_url    = isset( $mf_ch['url'] ) ? trim( (string) $mf_ch['url'] ) : '';
+            $mf_ch_attrs  = '';
 
-        <a href="#instagram" class="channel-card" data-cfg-link="instagramUrl">
+            if ( 'mail' === $mf_ch_icon ) {
+                $mf_ch_href = 'mailto:' . A( $mf_ch_handle ? $mf_ch_handle : mf_get( 'email', '', 'general' ) );
+            } elseif ( $mf_ch_url ) {
+                $mf_ch_href  = $mf_ch_url;
+                $mf_ch_attrs = ' target="_blank" rel="noopener noreferrer"';
+            } elseif ( 'telegram' === $mf_ch_icon ) {
+                $mf_ch_href  = '#telegram';
+                $mf_ch_attrs = ' data-cfg-link="telegramUrl"';
+            } elseif ( 'instagram' === $mf_ch_icon ) {
+                $mf_ch_href  = '#instagram';
+                $mf_ch_attrs = ' data-cfg-link="instagramUrl"';
+            } else {
+                $mf_ch_href = '#';
+            }
+            ?>
+        <a href="<?php echo esc_url( $mf_ch_href ); ?>" class="channel-card"<?php echo $mf_ch_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
           <div class="ch-ico">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            <?php echo isset( $mf_channel_icons[ $mf_ch_icon ] ) ? $mf_channel_icons[ $mf_ch_icon ] : $mf_channel_icons['link']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
           </div>
           <div class="ch-txt">
-            <b><?php echo esc_html( mf_get( 'ch_ig_title', '', 'contact' ) ); ?></b>
-            <span class="en" id="ig-handle-el"><?php echo esc_html( mf_get( 'instagram_handle', '', 'general' ) ); ?></span>
+            <b><?php echo esc_html( $mf_ch_title ); ?></b>
+            <span class="en"><?php echo esc_html( $mf_ch_handle ); ?></span>
           </div>
           <span class="ch-arrow">‹</span>
         </a>
-
-        <a href="mailto:<?php echo A( mf_get( 'email', '', 'general' ) ); ?>" class="channel-card" data-cfg-mailto="email">
-          <div class="ch-ico">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></svg>
-          </div>
-          <div class="ch-txt">
-            <b><?php echo esc_html( mf_get( 'ch_email_title', '', 'contact' ) ); ?></b>
-            <span class="en" id="email-el"><?php echo esc_html( mf_get( 'email', '', 'general' ) ); ?></span>
-          </div>
-          <span class="ch-arrow">‹</span>
-        </a>
+        <?php } ?>
 
         <div class="security-alert">
           <strong><?php echo esc_html( mf_get( 'sec_title', '', 'contact' ) ); ?></strong>

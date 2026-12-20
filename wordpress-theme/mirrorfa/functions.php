@@ -15,6 +15,15 @@ function mf_asset( $path ) {
 	return MF_URI . '/' . ltrim( $path, '/' );
 }
 
+if ( ! function_exists( 'A' ) ) {
+	/**
+	 * Short alias for esc_attr() — used inside HTML attributes in templates.
+	 */
+	function A( $text ) {
+		return esc_attr( $text );
+	}
+}
+
 function mf_fonts_url() {
 	return add_query_arg(
 		array(

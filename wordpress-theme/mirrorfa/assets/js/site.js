@@ -150,7 +150,7 @@ function renderHeroTerminal(tf) {
 
   document.getElementById("hero-main-pct").textContent = d.mainPct;
   document.getElementById("hero-main-dd").textContent = d.dd;
-  document.getElementById("hero-wr").textContent = d.wr;
+  const hw = document.getElementById("hero-wr"); if (hw) hw.textContent = d.wr;
 
   drawHeroSvg(liveCandles, d, true);
 }
@@ -357,15 +357,11 @@ document.querySelectorAll(".af-btn").forEach((btn) => {
 renderLiveArchive("all");
 
 /* Apply config text & safe links */
-document.getElementById("broker-name-el").textContent = SITE_CONFIG.brokerName;
-document.getElementById("broker-sub-el").textContent = SITE_CONFIG.brokerSubtitle;
-const bi = document.getElementById("broker-initial"); if (bi) bi.textContent = SITE_CONFIG.brokerInitial;
-document.getElementById("spec-account").textContent = SITE_CONFIG.brokerAccountType;
-document.getElementById("spec-deposit").textContent = SITE_CONFIG.brokerMinDeposit;
-document.getElementById("live-schedule-text").textContent = SITE_CONFIG.liveScheduleText;
-document.getElementById("tg-handle-el").textContent = SITE_CONFIG.telegramHandle;
-document.getElementById("ig-handle-el").textContent = SITE_CONFIG.instagramHandle;
-document.getElementById("email-el").textContent = SITE_CONFIG.email;
+const mfSetTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+mfSetTxt("broker-name-el", SITE_CONFIG.brokerName);
+mfSetTxt("broker-sub-el", SITE_CONFIG.brokerSubtitle);
+mfSetTxt("broker-initial", SITE_CONFIG.brokerInitial);
+mfSetTxt("live-schedule-text", SITE_CONFIG.liveScheduleText);
 
 let toastTimer;
 function showToast(msg) {

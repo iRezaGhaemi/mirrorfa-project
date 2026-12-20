@@ -87,6 +87,24 @@
       </div>
     </div>
 
+    <?php
+    $mf_stream_url   = trim( (string) mf_get( 'stream_url', '', 'live' ) );
+    $mf_stream_title = mf_get( 'stream_title', '', 'live' );
+    if ( $mf_stream_url ) :
+    ?>
+    <!-- LIVE STREAM PLAYER -->
+    <div class="live-stream-box reveal" style="margin-top:26px;border:1px solid rgba(118,214,250,0.18);border-radius:18px;overflow:hidden;background:#07182B;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid rgba(118,214,250,0.14);">
+        <span class="live-badge" style="margin-bottom:0;"><span class="live-dot"></span><span>LIVE · پخش زنده</span></span>
+        <b style="font-size:0.95rem;color:#EAF4FF;font-weight:700;"><?php echo esc_html( $mf_stream_title ); ?></b>
+      </div>
+      <iframe src="<?php echo esc_url( $mf_stream_url ); ?>" title="<?php echo esc_attr( $mf_stream_title ); ?>"
+              style="display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen loading="lazy"></iframe>
+    </div>
+    <?php endif; ?>
+
     <!-- RECENT LIVE TRADES ARCHIVE -->
     <div class="archive-box reveal" id="live-archive">
       <div class="archive-head">

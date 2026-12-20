@@ -122,6 +122,10 @@ body.rtl.wp-admin {
 						<span class="mf-tab-icon mf-icon-gear" aria-hidden="true"></span>
 						<span class="mf-tab-label">تنظیمات عمومی</span>
 					</a>
+														<a class="mf-tab" href="#tab-sections" data-tab="sections">
+						<span class="mf-tab-icon mf-icon-order" aria-hidden="true"></span>
+						<span class="mf-tab-label">ترتیب سکشن‌ها</span>
+					</a>
 														<a class="mf-tab" href="#tab-nav" data-tab="nav">
 						<span class="mf-tab-icon mf-icon-menu" aria-hidden="true"></span>
 						<span class="mf-tab-label">منو و ناوبری</span>
@@ -304,13 +308,6 @@ body.rtl.wp-admin {
 			<div class="mf-control">
 			<input id="mf-broker_min_deposit" name="mirrorfa[general][broker_min_deposit]" type="text" class="mf-input" value="web.mygtc.app">			</div>
 		</div>
-				<div class="mf-field mf-field-url" data-field="live_url">
-			<label class="mf-label" for="mf-live_url">
-				لینک اتاق لایو ترید									<span class="mf-desc">Google Meet / Zoom / YouTube — خالی = دکمه راهنما</span>
-							</label>
-			<div class="mf-control">
-			<input id="mf-live_url" name="mirrorfa[general][live_url]" type="text" class="mf-input" value="">			</div>
-		</div>
 				<div class="mf-field mf-field-text" data-field="live_schedule">
 			<label class="mf-label" for="mf-live_schedule">
 				زمان‌بندی لایو ترید							</label>
@@ -360,6 +357,105 @@ body.rtl.wp-admin {
 							</label>
 			<div class="mf-control">
 			<input id="mf-prereg_endpoint" name="mirrorfa[general][prereg_endpoint]" type="text" class="mf-input" value="">			</div>
+		</div>
+								</div>
+					</section>
+														<section class="mf-panel" data-panel="sections" style="display:none">
+						<header class="mf-tab-head">
+							<h1>ترتیب سکشن‌ها</h1>
+							<p>جایگاه سکشن‌ها را در صفحه اصلی بالا و پایین ببرید — اولین ردیف، بالاترین بخش صفحه است</p>
+						</header>
+						<div class="mf-card">
+									<div class="mf-field mf-field-order" data-field="order">
+			<label class="mf-label" for="mf-order">
+				ترتیب نمایش سکشن‌ها									<span class="mf-desc">با دکمه‌های ▲ و ▼ جابه‌جا کنید؛ همه سکشن‌ها همیشه نمایش داده می‌شوند</span>
+							</label>
+			<div class="mf-control">
+								<div class="mf-repeater mf-order">
+						<div class="mf-rows">
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">سکشن هیرو (اصلی)<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="hero">
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">بروکر همکار<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="broker">
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">ویدئوهای آموزشی<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="tutorials">
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">کنترل و ریسک<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="control">
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">لایو ترید<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="live">
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">رضایت مشتریان<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="testimonials">
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">ارتباط با ما<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="contact">
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label">سوالات متداول<span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="mirrorfa[sections][order][]" value="faq">
+								</div>
+													</div>
+					</div>
+								</div>
 		</div>
 								</div>
 					</section>
@@ -868,41 +964,99 @@ body.rtl.wp-admin {
 			<div class="mf-control">
 			<input id="mf-term_live" name="mirrorfa[hero][term_live]" type="text" class="mf-input" value="شبیه‌سازی زنده">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="wr_label">
-			<label class="mf-label" for="mf-wr_label">
-				برچسب نرخ برد							</label>
+				<div class="mf-field mf-field-repeater" data-field="stats">
+			<label class="mf-label" for="mf-stats">
+				چیپ‌های آماری (زیر ترمینال)									<span class="mf-desc">افزودن، حذف و ویرایش آزاد — رنگ ردیف اول سبز، دوم آبی، سوم قرمز است</span>
+							</label>
 			<div class="mf-control">
-			<input id="mf-wr_label" name="mirrorfa[hero][wr_label]" type="text" class="mf-input" value="نرخ برد نمایشی">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="wr">
-			<label class="mf-label" for="mf-wr">
-				مقدار نرخ برد							</label>
-			<div class="mf-control">
-			<input id="mf-wr" name="mirrorfa[hero][wr]" type="text" class="mf-input" value="68.2%">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="match_label">
-			<label class="mf-label" for="mf-match_label">
-				برچسب تطابق اجرا							</label>
-			<div class="mf-control">
-			<input id="mf-match_label" name="mirrorfa[hero][match_label]" type="text" class="mf-input" value="تطابق اجرا">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="match">
-			<label class="mf-label" for="mf-match">
-				مقدار تطابق اجرا							</label>
-			<div class="mf-control">
-			<input id="mf-match" name="mirrorfa[hero][match]" type="text" class="mf-input" value="98.4%">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="dd_label">
-			<label class="mf-label" for="mf-dd_label">
-				برچسب سقف افت							</label>
-			<div class="mf-control">
-			<input id="mf-dd_label" name="mirrorfa[hero][dd_label]" type="text" class="mf-input" value="سقف افت مجاز">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="dd_val">
-			<label class="mf-label" for="mf-dd_val">
-				مقدار سقف افت							</label>
-			<div class="mf-control">
-			<input id="mf-dd_val" name="mirrorfa[hero][dd_val]" type="text" class="mf-input" value="-10%">			</div>
+								<div class="mf-repeater" data-name="mirrorfa[hero][stats]">
+						<div class="mf-rows">
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#1</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-stats-0-label">برچسب</label>
+																									<input id="mf-stats-0-label" name="mirrorfa[hero][stats][0][label]" type="text" class="mf-input" value="نرخ برد نمایشی">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-stats-0-value">مقدار</label>
+																									<input id="mf-stats-0-value" name="mirrorfa[hero][stats][0][value]" type="text" class="mf-input" value="68.2%">
+																							</div>
+																			</div>
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#2</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-stats-1-label">برچسب</label>
+																									<input id="mf-stats-1-label" name="mirrorfa[hero][stats][1][label]" type="text" class="mf-input" value="تطابق اجرا">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-stats-1-value">مقدار</label>
+																									<input id="mf-stats-1-value" name="mirrorfa[hero][stats][1][value]" type="text" class="mf-input" value="98.4%">
+																							</div>
+																			</div>
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#3</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-stats-2-label">برچسب</label>
+																									<input id="mf-stats-2-label" name="mirrorfa[hero][stats][2][label]" type="text" class="mf-input" value="سقف افت مجاز">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-stats-2-value">مقدار</label>
+																									<input id="mf-stats-2-value" name="mirrorfa[hero][stats][2][value]" type="text" class="mf-input" value="-10%">
+																							</div>
+																			</div>
+								</div>
+													</div>
+						<script type="text/html" class="mf-row-tpl">
+							<div class="mf-row">
+								<div class="mf-row-head">
+									<span class="mf-row-num">#0</span>
+									<span class="mf-row-tools">
+										<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+										<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+									</span>
+								</div>
+								<div class="mf-row-fields">
+																													<div class="mf-sub mf-sub-text">
+											<label class="mf-sub-label">برچسب</label>
+																							<input name="mirrorfa[hero][stats][__i__][label]" type="text" class="mf-input" value="">
+																					</div>
+																													<div class="mf-sub mf-sub-text">
+											<label class="mf-sub-label">مقدار</label>
+																							<input name="mirrorfa[hero][stats][__i__][value]" type="text" class="mf-input" value="">
+																					</div>
+																	</div>
+							</div>
+						</script>
+						<button type="button" class="mf-btn mf-btn-add">+ افزودن ردیف</button>
+					</div>
+								</div>
 		</div>
 				<div class="mf-field mf-field-text" data-field="notif_title">
 			<label class="mf-label" for="mf-notif_title">
@@ -944,15 +1098,15 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-notifications-0-avatar">آواتار</label>
-																									<div class="mf-media" data-input="mirrorfa[hero][notifications][0][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-13.webp" alt="" >
-														<input type="hidden" name="mirrorfa[hero][notifications][0][avatar]" value="../mirrorfa/assets/asset-13.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[hero][notifications][0][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-13.webp" alt="" >
+													<input type="hidden" name="mirrorfa[hero][notifications][0][avatar]" value="../mirrorfa/assets/asset-13.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-notifications-0-note">متن اعلان</label>
 																									<input id="mf-notifications-0-note" name="mirrorfa[hero][notifications][0][note]" type="text" class="mf-input" value="سود بازتاب معامله طلا">
@@ -987,15 +1141,15 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-notifications-1-avatar">آواتار</label>
-																									<div class="mf-media" data-input="mirrorfa[hero][notifications][1][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-14.webp" alt="" >
-														<input type="hidden" name="mirrorfa[hero][notifications][1][avatar]" value="../mirrorfa/assets/asset-14.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[hero][notifications][1][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-14.webp" alt="" >
+													<input type="hidden" name="mirrorfa[hero][notifications][1][avatar]" value="../mirrorfa/assets/asset-14.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-notifications-1-note">متن اعلان</label>
 																									<input id="mf-notifications-1-note" name="mirrorfa[hero][notifications][1][note]" type="text" class="mf-input" value="سود بازتاب معامله طلا">
@@ -1030,15 +1184,15 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-notifications-2-avatar">آواتار</label>
-																									<div class="mf-media" data-input="mirrorfa[hero][notifications][2][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-15.webp" alt="" >
-														<input type="hidden" name="mirrorfa[hero][notifications][2][avatar]" value="../mirrorfa/assets/asset-15.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[hero][notifications][2][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-15.webp" alt="" >
+													<input type="hidden" name="mirrorfa[hero][notifications][2][avatar]" value="../mirrorfa/assets/asset-15.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-notifications-2-note">متن اعلان</label>
 																									<input id="mf-notifications-2-note" name="mirrorfa[hero][notifications][2][note]" type="text" class="mf-input" value="سود بازتاب معامله طلا">
@@ -1073,15 +1227,15 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-notifications-3-avatar">آواتار</label>
-																									<div class="mf-media" data-input="mirrorfa[hero][notifications][3][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-16.webp" alt="" >
-														<input type="hidden" name="mirrorfa[hero][notifications][3][avatar]" value="../mirrorfa/assets/asset-16.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[hero][notifications][3][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-16.webp" alt="" >
+													<input type="hidden" name="mirrorfa[hero][notifications][3][avatar]" value="../mirrorfa/assets/asset-16.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-notifications-3-note">متن اعلان</label>
 																									<input id="mf-notifications-3-note" name="mirrorfa[hero][notifications][3][note]" type="text" class="mf-input" value="سود بازتاب معامله طلا">
@@ -1188,41 +1342,119 @@ body.rtl.wp-admin {
 			<div class="mf-control">
 			<textarea id="mf-brand_desc" name="mirrorfa[broker][brand_desc]" rows="3" class="mf-input mf-textarea" data-html="1">حساب شما مستقیماً به نام خودتان در بروکر نگهداری می‌شود. &lt;span class=&quot;en&quot;&gt;MIRRORFA&lt;/span&gt; هیچ‌گاه وجه شما را دریافت نمی‌کند و صرفاً معاملات &lt;strong style=&quot;color:#FDE68A;&quot;&gt;طلا (&lt;span class=&quot;mono&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; را از طریق اتصال مجاز بازتاب می‌دهد.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="spec1_label">
-			<label class="mf-label" for="mf-spec1_label">
-				برچسب مشخصه ۱ (نوع حساب)							</label>
+				<div class="mf-field mf-field-repeater" data-field="specs">
+			<label class="mf-label" for="mf-specs">
+				مشخصات کارت بروکر									<span class="mf-desc">افزودن، حذف و ویرایش آزاد</span>
+							</label>
 			<div class="mf-control">
-			<input id="mf-spec1_label" name="mirrorfa[broker][spec1_label]" type="text" class="mf-input" value="نوع حساب پیشنهادی">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="spec2_label">
-			<label class="mf-label" for="mf-spec2_label">
-				برچسب مشخصه ۲ (پورتال)							</label>
-			<div class="mf-control">
-			<input id="mf-spec2_label" name="mirrorfa[broker][spec2_label]" type="text" class="mf-input" value="پورتال رسمی ثبت‌نام">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="spec3_label">
-			<label class="mf-label" for="mf-spec3_label">
-				برچسب مشخصه ۳							</label>
-			<div class="mf-control">
-			<input id="mf-spec3_label" name="mirrorfa[broker][spec3_label]" type="text" class="mf-input" value="مالکیت و کنترل حساب">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="spec3_val">
-			<label class="mf-label" for="mf-spec3_val">
-				مقدار مشخصه ۳							</label>
-			<div class="mf-control">
-			<input id="mf-spec3_val" name="mirrorfa[broker][spec3_val]" type="text" class="mf-input" value="۱۰۰٪ به نام کاربر">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="spec4_label">
-			<label class="mf-label" for="mf-spec4_label">
-				برچسب مشخصه ۴							</label>
-			<div class="mf-control">
-			<input id="mf-spec4_label" name="mirrorfa[broker][spec4_label]" type="text" class="mf-input" value="امکان قطع اتصال">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="spec4_val">
-			<label class="mf-label" for="mf-spec4_val">
-				مقدار مشخصه ۴							</label>
-			<div class="mf-control">
-			<input id="mf-spec4_val" name="mirrorfa[broker][spec4_val]" type="text" class="mf-input" value="آنی و بدون محدودیت">			</div>
+								<div class="mf-repeater" data-name="mirrorfa[broker][specs]">
+						<div class="mf-rows">
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#1</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-0-label">برچسب</label>
+																									<input id="mf-specs-0-label" name="mirrorfa[broker][specs][0][label]" type="text" class="mf-input" value="نوع حساب پیشنهادی">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-0-value">مقدار</label>
+																									<input id="mf-specs-0-value" name="mirrorfa[broker][specs][0][value]" type="text" class="mf-input" value="Standard / ECN">
+																							</div>
+																			</div>
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#2</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-1-label">برچسب</label>
+																									<input id="mf-specs-1-label" name="mirrorfa[broker][specs][1][label]" type="text" class="mf-input" value="پورتال رسمی ثبت‌نام">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-1-value">مقدار</label>
+																									<input id="mf-specs-1-value" name="mirrorfa[broker][specs][1][value]" type="text" class="mf-input" value="web.mygtc.app">
+																							</div>
+																			</div>
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#3</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-2-label">برچسب</label>
+																									<input id="mf-specs-2-label" name="mirrorfa[broker][specs][2][label]" type="text" class="mf-input" value="مالکیت و کنترل حساب">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-2-value">مقدار</label>
+																									<input id="mf-specs-2-value" name="mirrorfa[broker][specs][2][value]" type="text" class="mf-input" value="۱۰۰٪ به نام کاربر">
+																							</div>
+																			</div>
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#4</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-3-label">برچسب</label>
+																									<input id="mf-specs-3-label" name="mirrorfa[broker][specs][3][label]" type="text" class="mf-input" value="امکان قطع اتصال">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-specs-3-value">مقدار</label>
+																									<input id="mf-specs-3-value" name="mirrorfa[broker][specs][3][value]" type="text" class="mf-input" value="آنی و بدون محدودیت">
+																							</div>
+																			</div>
+								</div>
+													</div>
+						<script type="text/html" class="mf-row-tpl">
+							<div class="mf-row">
+								<div class="mf-row-head">
+									<span class="mf-row-num">#0</span>
+									<span class="mf-row-tools">
+										<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+										<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+									</span>
+								</div>
+								<div class="mf-row-fields">
+																													<div class="mf-sub mf-sub-text">
+											<label class="mf-sub-label">برچسب</label>
+																							<input name="mirrorfa[broker][specs][__i__][label]" type="text" class="mf-input" value="">
+																					</div>
+																													<div class="mf-sub mf-sub-text">
+											<label class="mf-sub-label">مقدار</label>
+																							<input name="mirrorfa[broker][specs][__i__][value]" type="text" class="mf-input" value="">
+																					</div>
+																	</div>
+							</div>
+						</script>
+						<button type="button" class="mf-btn mf-btn-add">+ افزودن ردیف</button>
+					</div>
+								</div>
 		</div>
 				<div class="mf-field mf-field-text" data-field="feat_title">
 			<label class="mf-label" for="mf-feat_title">
@@ -1253,7 +1485,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-features-0-text">توضیح</label>
 																									<textarea id="mf-features-0-text" name="mirrorfa[broker][features][0][text]" rows="2" class="mf-input mf-textarea">همگام‌سازی سریع سفارش‌ها برای کاهش اختلاف قیمت میان حساب مرجع و حساب شما.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1273,7 +1505,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-features-1-text">توضیح</label>
 																									<textarea id="mf-features-1-text" name="mirrorfa[broker][features][1][text]" rows="2" class="mf-input mf-textarea">فرآیند واریز و برداشت فقط توسط خود شما در پنل رسمی بروکر انجام می‌شود.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1293,7 +1525,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-features-2-text">توضیح</label>
 																									<textarea id="mf-features-2-text" name="mirrorfa[broker][features][2][text]" rows="2" class="mf-input mf-textarea">مشخص بودن دقیق هزینه‌های معاملاتی پیش از اتصال حساب و فعال‌سازی کپی‌ترید.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1313,7 +1545,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-features-3-text">توضیح</label>
 																									<textarea id="mf-features-3-text" name="mirrorfa[broker][features][3][text]" rows="2" class="mf-input mf-textarea">از ثبت‌نام و احراز هویت تا تنظیم اولیه ضریب ریسک کنار شما هستیم.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 													</div>
@@ -1384,7 +1616,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-steps-0-text">توضیح</label>
 																									<textarea id="mf-steps-0-text" name="mirrorfa[broker][steps][0][text]" rows="2" class="mf-input mf-textarea">ایجاد حساب از طریق لینک رسمی بروکر همکار و تأیید مدارک هویتی.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1404,7 +1636,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-steps-1-text">توضیح</label>
 																									<textarea id="mf-steps-1-text" name="mirrorfa[broker][steps][1][text]" rows="2" class="mf-input mf-textarea">انتخاب حساب پیشنهادی و شارژ مطابق بودجه‌ای که برای ریسک در نظر گرفته‌اید.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1424,7 +1656,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-steps-2-text">توضیح</label>
 																									<textarea id="mf-steps-2-text" name="mirrorfa[broker][steps][2][text]" rows="2" class="mf-input mf-textarea">تنظیم ضریب حجم، سقف توقف ضرر و شروع بازتاب معاملات با کنترل کامل.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 													</div>
@@ -1507,25 +1739,36 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-videos-0-desc">توضیح</label>
 																									<textarea id="mf-videos-0-desc" name="mirrorfa[tutorials][videos][0][desc]" rows="3" class="mf-input mf-textarea">آموزش کامل ایجاد حساب در بروکر همکار، وارد کردن اطلاعات صحیح، تکمیل احراز هویت و انتخاب نوع حساب مناسب برای کپی‌ترید.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-videos-0-duration">مدت زمان</label>
 																									<input id="mf-videos-0-duration" name="mirrorfa[tutorials][videos][0][duration]" type="text" class="mf-input" value="03:45">
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-videos-0-cover">کاور</label>
-																									<div class="mf-media" data-input="mirrorfa[tutorials][videos][0][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-3.webp" alt="" >
-														<input type="hidden" name="mirrorfa[tutorials][videos][0][cover]" value="../mirrorfa/assets/asset-3.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][0][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-3.webp" alt="" >
+													<input type="hidden" name="mirrorfa[tutorials][videos][0][cover]" value="../mirrorfa/assets/asset-3.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-videos-0-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][0][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[tutorials][videos][0][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-videos-0-video_url">لینک ویدئو (mp4 یا embed)</label>
-																									<input id="mf-videos-0-video_url" name="mirrorfa[tutorials][videos][0][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-videos-0-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-videos-0-embed_url" name="mirrorfa[tutorials][videos][0][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-videos-0-points">نکات کلیدی — هر خط یک مورد</label>
@@ -1533,7 +1776,7 @@ body.rtl.wp-admin {
 انتخاب نوع حساب سازگار با کپی‌ترید
 تکمیل دقیق مدارک احراز هویت
 فعال‌سازی تأیید دو‌مرحله‌ای حساب</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1557,25 +1800,36 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-videos-1-desc">توضیح</label>
 																									<textarea id="mf-videos-1-desc" name="mirrorfa[tutorials][videos][1][desc]" rows="3" class="mf-input mf-textarea">مراحل اتصال حساب معاملاتی به کپی‌ترید طلا (&lt;span class=&quot;en&quot;&gt;XAUUSD&lt;/span&gt;)، تنظیم ضریب حجم و فعال‌سازی سقف توقف ضرر (&lt;span class=&quot;en&quot;&gt;Equity Stop&lt;/span&gt;).</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-videos-1-duration">مدت زمان</label>
 																									<input id="mf-videos-1-duration" name="mirrorfa[tutorials][videos][1][duration]" type="text" class="mf-input" value="05:10">
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-videos-1-cover">کاور</label>
-																									<div class="mf-media" data-input="mirrorfa[tutorials][videos][1][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-4.webp" alt="" >
-														<input type="hidden" name="mirrorfa[tutorials][videos][1][cover]" value="../mirrorfa/assets/asset-4.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][1][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-4.webp" alt="" >
+													<input type="hidden" name="mirrorfa[tutorials][videos][1][cover]" value="../mirrorfa/assets/asset-4.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-videos-1-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][1][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[tutorials][videos][1][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-videos-1-video_url">لینک ویدئو (mp4 یا embed)</label>
-																									<input id="mf-videos-1-video_url" name="mirrorfa[tutorials][videos][1][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-videos-1-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-videos-1-embed_url" name="mirrorfa[tutorials][videos][1][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-videos-1-points">نکات کلیدی — هر خط یک مورد</label>
@@ -1583,7 +1837,7 @@ body.rtl.wp-admin {
 انتخاب ضریب حجم متناسب با موجودی
 فعال‌سازی سقف توقف ضرر (Equity Stop)
 بررسی صحت همگام‌سازی پیش از اولین معامله</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1607,25 +1861,36 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-videos-2-desc">توضیح</label>
 																									<textarea id="mf-videos-2-desc" name="mirrorfa[tutorials][videos][2][desc]" rows="3" class="mf-input mf-textarea">قوانین ضروری مدیریت سرمایه، خطاهای رایج کاربران مثل دستکاری دستی معاملات، تغییر هیجانی حجم و انتظار سود ثابت ماهانه.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-videos-2-duration">مدت زمان</label>
 																									<input id="mf-videos-2-duration" name="mirrorfa[tutorials][videos][2][duration]" type="text" class="mf-input" value="06:20">
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-videos-2-cover">کاور</label>
-																									<div class="mf-media" data-input="mirrorfa[tutorials][videos][2][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-5.webp" alt="" >
-														<input type="hidden" name="mirrorfa[tutorials][videos][2][cover]" value="../mirrorfa/assets/asset-5.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][2][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-5.webp" alt="" >
+													<input type="hidden" name="mirrorfa[tutorials][videos][2][cover]" value="../mirrorfa/assets/asset-5.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-videos-2-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][2][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[tutorials][videos][2][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-videos-2-video_url">لینک ویدئو (mp4 یا embed)</label>
-																									<input id="mf-videos-2-video_url" name="mirrorfa[tutorials][videos][2][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-videos-2-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-videos-2-embed_url" name="mirrorfa[tutorials][videos][2][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-videos-2-points">نکات کلیدی — هر خط یک مورد</label>
@@ -1633,7 +1898,7 @@ body.rtl.wp-admin {
 پرهیز از تغییر دستی پوزیشن‌های متصل
 عدم انتظار سود ثابت یا تضمینی
 پایش منظم گزارش افت سرمایه و کارمزد</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1657,25 +1922,36 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-videos-3-desc">توضیح</label>
 																									<textarea id="mf-videos-3-desc" name="mirrorfa[tutorials][videos][3][desc]" rows="3" class="mf-input mf-textarea">بررسی دقیق اینکه چه دسترسی‌هایی به سیستم داده می‌شود (فقط بازتاب معامله)، چه مواردی قفل است (واریز و برداشت) و چطور هر زمان لغوش کنید.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-videos-3-duration">مدت زمان</label>
 																									<input id="mf-videos-3-duration" name="mirrorfa[tutorials][videos][3][duration]" type="text" class="mf-input" value="04:00">
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-videos-3-cover">کاور</label>
-																									<div class="mf-media" data-input="mirrorfa[tutorials][videos][3][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-6.webp" alt="" >
-														<input type="hidden" name="mirrorfa[tutorials][videos][3][cover]" value="../mirrorfa/assets/asset-6.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][3][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-6.webp" alt="" >
+													<input type="hidden" name="mirrorfa[tutorials][videos][3][cover]" value="../mirrorfa/assets/asset-6.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-videos-3-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[tutorials][videos][3][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[tutorials][videos][3][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-videos-3-video_url">لینک ویدئو (mp4 یا embed)</label>
-																									<input id="mf-videos-3-video_url" name="mirrorfa[tutorials][videos][3][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-videos-3-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-videos-3-embed_url" name="mirrorfa[tutorials][videos][3][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-videos-3-points">نکات کلیدی — هر خط یک مورد</label>
@@ -1683,7 +1959,7 @@ body.rtl.wp-admin {
 عدم امکان واریز یا برداشت وجه توسط پلتفرم
 تفاوت رمز تریدر و دسترسی مشاهده‌گر
 آموزش توقف آنی و قطع کامل اتصال</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 													</div>
@@ -1725,9 +2001,20 @@ body.rtl.wp-admin {
 													</div>
 												</div>
 																					</div>
+																													<div class="mf-sub mf-sub-video">
+											<label class="mf-sub-label">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																							<div class="mf-media" data-input="mirrorfa[tutorials][videos][__i__][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[tutorials][videos][__i__][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																					</div>
 																													<div class="mf-sub mf-sub-url">
-											<label class="mf-sub-label">لینک ویدئو (mp4 یا embed)</label>
-																							<input name="mirrorfa[tutorials][videos][__i__][video_url]" type="text" class="mf-input" value="">
+											<label class="mf-sub-label">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																							<input name="mirrorfa[tutorials][videos][__i__][embed_url]" type="text" class="mf-input" value="">
 																					</div>
 																													<div class="mf-sub mf-sub-textarea">
 											<label class="mf-sub-label">نکات کلیدی — هر خط یک مورد</label>
@@ -1795,7 +2082,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-principles-0-text">توضیح</label>
 																									<textarea id="mf-principles-0-text" name="mirrorfa[control][principles][0][text]" rows="2" class="mf-input mf-textarea">هر زمان مایل بودید می‌توانید کپی‌ترید را متوقف یا اتصال حساب را به‌صورت کامل قطع کنید.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1815,7 +2102,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-principles-1-text">توضیح</label>
 																									<textarea id="mf-principles-1-text" name="mirrorfa[control][principles][1][text]" rows="2" class="mf-input mf-textarea">سرمایه فقط در حساب شخصی شما نزد بروکر است و اختیار واریز/برداشت منحصراً دست شماست.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1835,7 +2122,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-principles-2-text">توضیح</label>
 																									<textarea id="mf-principles-2-text" name="mirrorfa[control][principles][2][text]" rows="2" class="mf-input mf-textarea">با تعیین &lt;span class=&quot;en&quot;&gt;Equity Stop&lt;/span&gt; سقف افت مجاز حساب خود را پیش از شروع مشخص می‌کنید.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1855,7 +2142,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-principles-3-text">توضیح</label>
 																									<textarea id="mf-principles-3-text" name="mirrorfa[control][principles][3][text]" rows="2" class="mf-input mf-textarea">تغییر ضریب حجم، توقف ورود به معاملات جدید یا بستن دستی موقعیت‌ها همیشه آزاد است.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 													</div>
@@ -1916,7 +2203,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-disc_points-0-text">متن بند</label>
 																									<textarea id="mf-disc_points-0-text" name="mirrorfa[control][disc_points][0][text]" rows="2" class="mf-input mf-textarea">معامله در بازار طلا (&lt;span class=&quot;en&quot;&gt;XAUUSD&lt;/span&gt;) و استفاده از کپی‌تریدینگ با &lt;strong&gt;ریسک واقعی از دست دادن بخشی یا کل سرمایه&lt;/strong&gt; همراه است.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1932,7 +2219,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-disc_points-1-text">متن بند</label>
 																									<textarea id="mf-disc_points-1-text" name="mirrorfa[control][disc_points][1][text]" rows="2" class="mf-input mf-textarea">عملکرد گذشته استراتژی‌ها هیچ‌گونه تضمین یا پیش‌بینی قطعی برای سودآوری در آینده نیست و ممکن است دوره‌های افت سرمایه (&lt;span class=&quot;en&quot;&gt;Drawdown&lt;/span&gt;) رخ دهد.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1948,7 +2235,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-disc_points-2-text">متن بند</label>
 																									<textarea id="mf-disc_points-2-text" name="mirrorfa[control][disc_points][2][text]" rows="2" class="mf-input mf-textarea">اختلاف جزئی در قیمت ورود/خروج به‌دلیل اسپرد، لغزش قیمت (&lt;span class=&quot;en&quot;&gt;Slippage&lt;/span&gt;)، سرعت شبکه و شرایط نقدینگی بازار طبیعی است.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1964,7 +2251,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-disc_points-3-text">متن بند</label>
 																									<textarea id="mf-disc_points-3-text" name="mirrorfa[control][disc_points][3][text]" rows="2" class="mf-input mf-textarea">محتوای سایت، ویدئوها و نشست‌های لایو ترید صرفاً جنبه آموزشی و اطلاع‌رسانی دارند و &lt;strong&gt;مشاوره مالی، حقوقی یا سرمایه‌گذاری شخصی&lt;/strong&gt; محسوب نمی‌شوند.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -1980,7 +2267,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-disc_points-4-text">متن بند</label>
 																									<textarea id="mf-disc_points-4-text" name="mirrorfa[control][disc_points][4][text]" rows="2" class="mf-input mf-textarea">تصمیم نهایی درباره میزان سرمایه، ضریب ریسک، ادامه یا توقف کپی‌ترید بر عهده خود کاربر است و هر زمان خواست می‌تواند فرآیند را متوقف کند.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 													</div>
@@ -2030,18 +2317,12 @@ body.rtl.wp-admin {
 			<div class="mf-control">
 			<input id="mf-sim_btn" name="mirrorfa[control][sim_btn]" type="text" class="mf-input" value="توقف نمایشی">			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="sim_btn_stop">
-			<label class="mf-label" for="mf-sim_btn_stop">
-				متن دکمه ادامه							</label>
-			<div class="mf-control">
-			<input id="mf-sim_btn_stop" name="mirrorfa[control][sim_btn_stop]" type="text" class="mf-input" value="ادامه نمایشی">			</div>
-		</div>
 								</div>
 					</section>
 														<section class="mf-panel" data-panel="live" style="display:none">
 						<header class="mf-tab-head">
 							<h1>لایو ترید</h1>
-							<p>برنامه هفتگی، بنر و آرشیو نشست‌ها</p>
+							<p>لینک اتاق لایو، پخش زنده، برنامه هفتگی، بنر و آرشیو نشست‌ها</p>
 						</header>
 						<div class="mf-card">
 									<div class="mf-field mf-field-text" data-field="title">
@@ -2055,6 +2336,26 @@ body.rtl.wp-admin {
 				توضیح سکشن							</label>
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[live][sub]" rows="3" class="mf-input mf-textarea" data-html="1">تمام نشست‌های لایو ترید &lt;span class=&quot;en&quot; style=&quot;color:#76D6FA;font-weight:700;&quot;&gt;MIRRORFA&lt;/span&gt; &lt;strong&gt;فقط روی بازار طلا (&lt;span class=&quot;mono&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; برگزار می‌شوند تا تمرکز، دقت تحلیل و مدیریت ریسک حفظ شود — بدون پراکندگی روی جفت‌ارزهای متعدد و بدون سانسور ضررها.</textarea>			</div>
+		</div>
+				<div class="mf-field mf-field-url" data-field="live_url">
+			<label class="mf-label" for="mf-live_url">
+				لینک اتاق/صفحه لایو ترید									<span class="mf-desc">Google Meet / Zoom / یوتیوب — خالی = پیام راهنما</span>
+							</label>
+			<div class="mf-control">
+			<input id="mf-live_url" name="mirrorfa[live][live_url]" type="text" class="mf-input" value="">			</div>
+		</div>
+				<div class="mf-field mf-field-url" data-field="stream_url">
+			<label class="mf-label" for="mf-stream_url">
+				آدرس پخش زنده (iframe)									<span class="mf-desc">لینک embed یوتیوب لایو، آپارات یا هر پخش‌کننده — خالی = بدون پخش زنده</span>
+							</label>
+			<div class="mf-control">
+			<input id="mf-stream_url" name="mirrorfa[live][stream_url]" type="text" class="mf-input" value="">			</div>
+		</div>
+				<div class="mf-field mf-field-text" data-field="stream_title">
+			<label class="mf-label" for="mf-stream_title">
+				عنوان باکس پخش زنده							</label>
+			<div class="mf-control">
+			<input id="mf-stream_title" name="mirrorfa[live][stream_title]" type="text" class="mf-input" value="پخش زنده نشست لایو ترید">			</div>
 		</div>
 				<div class="mf-field mf-field-repeater" data-field="agenda">
 			<label class="mf-label" for="mf-agenda">
@@ -2347,21 +2648,32 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-trades-0-summary">خلاصه</label>
 																									<textarea id="mf-trades-0-summary" name="mirrorfa[live][trades][0][summary]" rows="2" class="mf-input mf-textarea">بررسی شکست ساختار طلا در تایم‌فریم ۱۵ دقیقه و مدیریت پله‌ای پوزیشن.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-trades-0-cover">کاور (اختیاری)</label>
-																									<div class="mf-media" data-input="mirrorfa[live][trades][0][cover]">
-														<img class="mf-media-preview" src="" alt="" style="display:none">
-														<input type="hidden" name="mirrorfa[live][trades][0][cover]" value="">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][0][cover]">
+													<img class="mf-media-preview" src="" alt="" style="display:none">
+													<input type="hidden" name="mirrorfa[live][trades][0][cover]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-trades-0-video_url">بارگذاری فایل ویدئو بازپخش (mp4)</label>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][0][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[live][trades][0][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-trades-0-video_url">لینک بازپخش</label>
-																									<input id="mf-trades-0-video_url" name="mirrorfa[live][trades][0][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-trades-0-embed_url">یا لینک iframe بازپخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-trades-0-embed_url" name="mirrorfa[live][trades][0][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2406,21 +2718,32 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-trades-1-summary">خلاصه</label>
 																									<textarea id="mf-trades-1-summary" name="mirrorfa[live][trades][1][summary]" rows="2" class="mf-input mf-textarea">ورود هم‌جهت با روند اصلی انس جهانی طلا با ریسک محدود ۱ درصد.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-trades-1-cover">کاور (اختیاری)</label>
-																									<div class="mf-media" data-input="mirrorfa[live][trades][1][cover]">
-														<img class="mf-media-preview" src="" alt="" style="display:none">
-														<input type="hidden" name="mirrorfa[live][trades][1][cover]" value="">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][1][cover]">
+													<img class="mf-media-preview" src="" alt="" style="display:none">
+													<input type="hidden" name="mirrorfa[live][trades][1][cover]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-trades-1-video_url">بارگذاری فایل ویدئو بازپخش (mp4)</label>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][1][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[live][trades][1][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-trades-1-video_url">لینک بازپخش</label>
-																									<input id="mf-trades-1-video_url" name="mirrorfa[live][trades][1][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-trades-1-embed_url">یا لینک iframe بازپخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-trades-1-embed_url" name="mirrorfa[live][trades][1][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2465,21 +2788,32 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-trades-2-summary">خلاصه</label>
 																									<textarea id="mf-trades-2-summary" name="mirrorfa[live][trades][2][summary]" rows="2" class="mf-input mf-textarea">فعال شدن حد ضرر از پیش تعیین‌شده روی طلا و بررسی صادقانه دلیل خروج.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-trades-2-cover">کاور (اختیاری)</label>
-																									<div class="mf-media" data-input="mirrorfa[live][trades][2][cover]">
-														<img class="mf-media-preview" src="" alt="" style="display:none">
-														<input type="hidden" name="mirrorfa[live][trades][2][cover]" value="">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][2][cover]">
+													<img class="mf-media-preview" src="" alt="" style="display:none">
+													<input type="hidden" name="mirrorfa[live][trades][2][cover]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-trades-2-video_url">بارگذاری فایل ویدئو بازپخش (mp4)</label>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][2][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[live][trades][2][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-trades-2-video_url">لینک بازپخش</label>
-																									<input id="mf-trades-2-video_url" name="mirrorfa[live][trades][2][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-trades-2-embed_url">یا لینک iframe بازپخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-trades-2-embed_url" name="mirrorfa[live][trades][2][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2524,21 +2858,32 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-trades-3-summary">خلاصه</label>
 																									<textarea id="mf-trades-3-summary" name="mirrorfa[live][trades][3][summary]" rows="2" class="mf-input mf-textarea">انتقال حد ضرر معامله طلا به نقطه ورود پیش از بازگشت قیمت.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-trades-3-cover">کاور (اختیاری)</label>
-																									<div class="mf-media" data-input="mirrorfa[live][trades][3][cover]">
-														<img class="mf-media-preview" src="" alt="" style="display:none">
-														<input type="hidden" name="mirrorfa[live][trades][3][cover]" value="">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][3][cover]">
+													<img class="mf-media-preview" src="" alt="" style="display:none">
+													<input type="hidden" name="mirrorfa[live][trades][3][cover]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-trades-3-video_url">بارگذاری فایل ویدئو بازپخش (mp4)</label>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][3][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[live][trades][3][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-trades-3-video_url">لینک بازپخش</label>
-																									<input id="mf-trades-3-video_url" name="mirrorfa[live][trades][3][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-trades-3-embed_url">یا لینک iframe بازپخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-trades-3-embed_url" name="mirrorfa[live][trades][3][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2583,21 +2928,32 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-trades-4-summary">خلاصه</label>
 																									<textarea id="mf-trades-4-summary" name="mirrorfa[live][trades][4][summary]" rows="2" class="mf-input mf-textarea">دو ستاپ هم‌جهت با تأیید نقدینگی طلا و گزارش کامل کارمزد و اسلیپیج.</textarea>
-																							</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-trades-4-cover">کاور (اختیاری)</label>
-																									<div class="mf-media" data-input="mirrorfa[live][trades][4][cover]">
-														<img class="mf-media-preview" src="" alt="" style="display:none">
-														<input type="hidden" name="mirrorfa[live][trades][4][cover]" value="">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][4][cover]">
+													<img class="mf-media-preview" src="" alt="" style="display:none">
+													<input type="hidden" name="mirrorfa[live][trades][4][cover]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-trades-4-video_url">بارگذاری فایل ویدئو بازپخش (mp4)</label>
+																								<div class="mf-media" data-input="mirrorfa[live][trades][4][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[live][trades][4][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-trades-4-video_url">لینک بازپخش</label>
-																									<input id="mf-trades-4-video_url" name="mirrorfa[live][trades][4][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-trades-4-embed_url">یا لینک iframe بازپخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-trades-4-embed_url" name="mirrorfa[live][trades][4][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2652,9 +3008,20 @@ body.rtl.wp-admin {
 													</div>
 												</div>
 																					</div>
+																													<div class="mf-sub mf-sub-video">
+											<label class="mf-sub-label">بارگذاری فایل ویدئو بازپخش (mp4)</label>
+																							<div class="mf-media" data-input="mirrorfa[live][trades][__i__][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[live][trades][__i__][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																					</div>
 																													<div class="mf-sub mf-sub-url">
-											<label class="mf-sub-label">لینک بازپخش</label>
-																							<input name="mirrorfa[live][trades][__i__][video_url]" type="text" class="mf-input" value="">
+											<label class="mf-sub-label">یا لینک iframe بازپخش (یوتیوب/آپارات/…)</label>
+																							<input name="mirrorfa[live][trades][__i__][embed_url]" type="text" class="mf-input" value="">
 																					</div>
 																	</div>
 							</div>
@@ -2715,26 +3082,26 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-0-avatar">آواتار (تصویر شخص)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][0][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-16.webp" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][0][avatar]" value="../mirrorfa/assets/asset-16.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][0][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-16.webp" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][0][avatar]" value="../mirrorfa/assets/asset-16.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-0-cover">کاور ویدئو (ریل ۹:۱۶)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][0][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-1.jpg" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][0][cover]" value="../mirrorfa/assets/tstm-cover-1.jpg">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][0][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-1.jpg" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][0][cover]" value="../mirrorfa/assets/tstm-cover-1.jpg">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-items-0-amount">میزان سود (مثلاً +$540)</label>
 																									<input id="mf-items-0-amount" name="mirrorfa[testimonials][items][0][amount]" type="text" class="mf-input" value="+$540">
@@ -2754,10 +3121,21 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-items-0-quote">نقل‌قول/تجربه</label>
 																									<textarea id="mf-items-0-quote" name="mirrorfa[testimonials][items][0][quote]" rows="3" class="mf-input mf-textarea">بعد از سه ماه بالاخره سیستمی پیدا کردم که ضررها را هم شفاف نشان می‌دهد؛ توقف فوری دقیقاً همان چیزی بود که می‌خواستم.</textarea>
-																							</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-items-0-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][0][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[testimonials][items][0][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-items-0-video_url">لینک ویدئو</label>
-																									<input id="mf-items-0-video_url" name="mirrorfa[testimonials][items][0][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-items-0-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-items-0-embed_url" name="mirrorfa[testimonials][items][0][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2781,26 +3159,26 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-1-avatar">آواتار (تصویر شخص)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][1][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-13.webp" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][1][avatar]" value="../mirrorfa/assets/asset-13.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][1][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-13.webp" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][1][avatar]" value="../mirrorfa/assets/asset-13.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-1-cover">کاور ویدئو (ریل ۹:۱۶)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][1][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-2.jpg" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][1][cover]" value="../mirrorfa/assets/tstm-cover-2.jpg">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][1][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-2.jpg" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][1][cover]" value="../mirrorfa/assets/tstm-cover-2.jpg">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-items-1-amount">میزان سود (مثلاً +$540)</label>
 																									<input id="mf-items-1-amount" name="mirrorfa[testimonials][items][1][amount]" type="text" class="mf-input" value="+$1,240">
@@ -2820,10 +3198,21 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-items-1-quote">نقل‌قول/تجربه</label>
 																									<textarea id="mf-items-1-quote" name="mirrorfa[testimonials][items][1][quote]" rows="3" class="mf-input mf-textarea">اتصال حسابم ده دقیقه طول کشید؛ از آن روز فقط نظاره‌گرم و هر زمان که خواستم یک کلیک قطع کردم.</textarea>
-																							</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-items-1-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][1][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[testimonials][items][1][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-items-1-video_url">لینک ویدئو</label>
-																									<input id="mf-items-1-video_url" name="mirrorfa[testimonials][items][1][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-items-1-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-items-1-embed_url" name="mirrorfa[testimonials][items][1][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2847,26 +3236,26 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-2-avatar">آواتار (تصویر شخص)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][2][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-14.webp" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][2][avatar]" value="../mirrorfa/assets/asset-14.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][2][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-14.webp" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][2][avatar]" value="../mirrorfa/assets/asset-14.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-2-cover">کاور ویدئو (ریل ۹:۱۶)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][2][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-3.jpg" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][2][cover]" value="../mirrorfa/assets/tstm-cover-3.jpg">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][2][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-3.jpg" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][2][cover]" value="../mirrorfa/assets/tstm-cover-3.jpg">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-items-2-amount">میزان سود (مثلاً +$540)</label>
 																									<input id="mf-items-2-amount" name="mirrorfa[testimonials][items][2][amount]" type="text" class="mf-input" value="+$860">
@@ -2886,10 +3275,21 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-items-2-quote">نقل‌قول/تجربه</label>
 																									<textarea id="mf-items-2-quote" name="mirrorfa[testimonials][items][2][quote]" rows="3" class="mf-input mf-textarea">سقف افت سرمایه را خودم روی ۱۰٪ گذاشتم و برای اولین بار بدون استرس وارد معاملات شدم.</textarea>
-																							</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-items-2-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][2][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[testimonials][items][2][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-items-2-video_url">لینک ویدئو</label>
-																									<input id="mf-items-2-video_url" name="mirrorfa[testimonials][items][2][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-items-2-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-items-2-embed_url" name="mirrorfa[testimonials][items][2][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -2913,26 +3313,26 @@ body.rtl.wp-admin {
 																							</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-3-avatar">آواتار (تصویر شخص)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][3][avatar]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/asset-15.webp" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][3][avatar]" value="../mirrorfa/assets/asset-15.webp">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][3][avatar]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/asset-15.webp" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][3][avatar]" value="../mirrorfa/assets/asset-15.webp">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-image">
 												<label class="mf-sub-label" for="mf-items-3-cover">کاور ویدئو (ریل ۹:۱۶)</label>
-																									<div class="mf-media" data-input="mirrorfa[testimonials][items][3][cover]">
-														<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-4.jpg" alt="" >
-														<input type="hidden" name="mirrorfa[testimonials][items][3][cover]" value="../mirrorfa/assets/tstm-cover-4.jpg">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][3][cover]">
+													<img class="mf-media-preview" src="../mirrorfa/assets/tstm-cover-4.jpg" alt="" >
+													<input type="hidden" name="mirrorfa[testimonials][items][3][cover]" value="../mirrorfa/assets/tstm-cover-4.jpg">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-																							</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-text">
 												<label class="mf-sub-label" for="mf-items-3-amount">میزان سود (مثلاً +$540)</label>
 																									<input id="mf-items-3-amount" name="mirrorfa[testimonials][items][3][amount]" type="text" class="mf-input" value="+$2,150">
@@ -2952,10 +3352,21 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea">
 												<label class="mf-sub-label" for="mf-items-3-quote">نقل‌قول/تجربه</label>
 																									<textarea id="mf-items-3-quote" name="mirrorfa[testimonials][items][3][quote]" rows="3" class="mf-input mf-textarea">لایو تریدهای چهارشنبه کمک کرد ستاپ‌های طلا را یاد بگیرم؛ الان با اطمینان بیشتری دنبال می‌کنم.</textarea>
-																							</div>
+																						</div>
+																																<div class="mf-sub mf-sub-video">
+												<label class="mf-sub-label" for="mf-items-3-video_url">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																								<div class="mf-media" data-input="mirrorfa[testimonials][items][3][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[testimonials][items][3][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																						</div>
 																																<div class="mf-sub mf-sub-url">
-												<label class="mf-sub-label" for="mf-items-3-video_url">لینک ویدئو</label>
-																									<input id="mf-items-3-video_url" name="mirrorfa[testimonials][items][3][video_url]" type="text" class="mf-input" value="">
+												<label class="mf-sub-label" for="mf-items-3-embed_url">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																									<input id="mf-items-3-embed_url" name="mirrorfa[testimonials][items][3][embed_url]" type="text" class="mf-input" value="">
 																							</div>
 																			</div>
 								</div>
@@ -3021,9 +3432,20 @@ body.rtl.wp-admin {
 											<label class="mf-sub-label">نقل‌قول/تجربه</label>
 																							<textarea name="mirrorfa[testimonials][items][__i__][quote]" rows="3" class="mf-input mf-textarea"></textarea>
 																					</div>
+																													<div class="mf-sub mf-sub-video">
+											<label class="mf-sub-label">بارگذاری فایل ویدئو (mp4) از کتابخانه</label>
+																							<div class="mf-media" data-input="mirrorfa[testimonials][items][__i__][video_url]" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="mirrorfa[testimonials][items][__i__][video_url]" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+																					</div>
 																													<div class="mf-sub mf-sub-url">
-											<label class="mf-sub-label">لینک ویدئو</label>
-																							<input name="mirrorfa[testimonials][items][__i__][video_url]" type="text" class="mf-input" value="">
+											<label class="mf-sub-label">یا لینک iframe پخش (یوتیوب/آپارات/…)</label>
+																							<input name="mirrorfa[testimonials][items][__i__][embed_url]" type="text" class="mf-input" value="">
 																					</div>
 																	</div>
 							</div>
@@ -3058,23 +3480,146 @@ body.rtl.wp-admin {
 			<div class="mf-control">
 			<textarea id="mf-sub" name="mirrorfa[contact][sub]" rows="2" class="mf-input mf-textarea">اگر در مراحل ثبت‌نام، راه‌اندازی، تنظیم ریسک یا شرکت در لایو ترید سؤالی دارید، از طریق کانال‌های رسمی زیر یا فرم مقابل با ما در ارتباط باشید.</textarea>			</div>
 		</div>
-				<div class="mf-field mf-field-text" data-field="ch_tg_title">
-			<label class="mf-label" for="mf-ch_tg_title">
-				عنوان کارت تلگرام							</label>
+				<div class="mf-field mf-field-repeater" data-field="channels">
+			<label class="mf-label" for="mf-channels">
+				کارت‌های کانال ارتباطی									<span class="mf-desc">افزودن، حذف و ویرایش آزاد — با لینک اختیاری</span>
+							</label>
 			<div class="mf-control">
-			<input id="mf-ch_tg_title" name="mirrorfa[contact][ch_tg_title]" type="text" class="mf-input" value="پشتیبانی رسمی تلگرام">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="ch_ig_title">
-			<label class="mf-label" for="mf-ch_ig_title">
-				عنوان کارت اینستاگرام							</label>
-			<div class="mf-control">
-			<input id="mf-ch_ig_title" name="mirrorfa[contact][ch_ig_title]" type="text" class="mf-input" value="صفحه رسمی اینستاگرام">			</div>
-		</div>
-				<div class="mf-field mf-field-text" data-field="ch_email_title">
-			<label class="mf-label" for="mf-ch_email_title">
-				عنوان کارت ایمیل							</label>
-			<div class="mf-control">
-			<input id="mf-ch_email_title" name="mirrorfa[contact][ch_email_title]" type="text" class="mf-input" value="ایمیل رسمی">			</div>
+								<div class="mf-repeater" data-name="mirrorfa[contact][channels]">
+						<div class="mf-rows">
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#1</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-select">
+												<label class="mf-sub-label" for="mf-channels-0-icon">آیکون</label>
+																									<select id="mf-channels-0-icon" name="mirrorfa[contact][channels][0][icon]" class="mf-input">
+																													<option value="telegram"  selected>تلگرام</option>
+																													<option value="instagram" >اینستاگرام</option>
+																													<option value="mail" >ایمیل</option>
+																													<option value="link" >لینک/سایت</option>
+																											</select>
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-0-title">عنوان کارت</label>
+																									<input id="mf-channels-0-title" name="mirrorfa[contact][channels][0][title]" type="text" class="mf-input" value="پشتیبانی رسمی تلگرام">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-0-handle">متن زیر عنوان (نمایشی)</label>
+																									<input id="mf-channels-0-handle" name="mirrorfa[contact][channels][0][handle]" type="text" class="mf-input" value="@mirrorfa_support">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-0-url">لینک (خالی = لینک پیش‌فرض از تنظیمات عمومی)</label>
+																									<input id="mf-channels-0-url" name="mirrorfa[contact][channels][0][url]" type="text" class="mf-input" value="">
+																							</div>
+																			</div>
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#2</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-select">
+												<label class="mf-sub-label" for="mf-channels-1-icon">آیکون</label>
+																									<select id="mf-channels-1-icon" name="mirrorfa[contact][channels][1][icon]" class="mf-input">
+																													<option value="telegram" >تلگرام</option>
+																													<option value="instagram"  selected>اینستاگرام</option>
+																													<option value="mail" >ایمیل</option>
+																													<option value="link" >لینک/سایت</option>
+																											</select>
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-1-title">عنوان کارت</label>
+																									<input id="mf-channels-1-title" name="mirrorfa[contact][channels][1][title]" type="text" class="mf-input" value="صفحه رسمی اینستاگرام">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-1-handle">متن زیر عنوان (نمایشی)</label>
+																									<input id="mf-channels-1-handle" name="mirrorfa[contact][channels][1][handle]" type="text" class="mf-input" value="@mirrorfa.official">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-1-url">لینک (خالی = لینک پیش‌فرض از تنظیمات عمومی)</label>
+																									<input id="mf-channels-1-url" name="mirrorfa[contact][channels][1][url]" type="text" class="mf-input" value="">
+																							</div>
+																			</div>
+								</div>
+															<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-row-num">#3</span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+											<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+										</span>
+									</div>
+									<div class="mf-row-fields">
+																																<div class="mf-sub mf-sub-select">
+												<label class="mf-sub-label" for="mf-channels-2-icon">آیکون</label>
+																									<select id="mf-channels-2-icon" name="mirrorfa[contact][channels][2][icon]" class="mf-input">
+																													<option value="telegram" >تلگرام</option>
+																													<option value="instagram" >اینستاگرام</option>
+																													<option value="mail"  selected>ایمیل</option>
+																													<option value="link" >لینک/سایت</option>
+																											</select>
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-2-title">عنوان کارت</label>
+																									<input id="mf-channels-2-title" name="mirrorfa[contact][channels][2][title]" type="text" class="mf-input" value="ایمیل رسمی">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-2-handle">متن زیر عنوان (نمایشی)</label>
+																									<input id="mf-channels-2-handle" name="mirrorfa[contact][channels][2][handle]" type="text" class="mf-input" value="hello@mirrorfa.io">
+																							</div>
+																																<div class="mf-sub mf-sub-text">
+												<label class="mf-sub-label" for="mf-channels-2-url">لینک (خالی = لینک پیش‌فرض از تنظیمات عمومی)</label>
+																									<input id="mf-channels-2-url" name="mirrorfa[contact][channels][2][url]" type="text" class="mf-input" value="">
+																							</div>
+																			</div>
+								</div>
+													</div>
+						<script type="text/html" class="mf-row-tpl">
+							<div class="mf-row">
+								<div class="mf-row-head">
+									<span class="mf-row-num">#0</span>
+									<span class="mf-row-tools">
+										<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+										<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										<button type="button" class="mf-row-btn mf-row-del" title="حذف">✕</button>
+									</span>
+								</div>
+								<div class="mf-row-fields">
+																													<div class="mf-sub mf-sub-select">
+											<label class="mf-sub-label">آیکون</label>
+																							<input name="mirrorfa[contact][channels][__i__][icon]" type="text" class="mf-input" value="">
+																					</div>
+																													<div class="mf-sub mf-sub-text">
+											<label class="mf-sub-label">عنوان کارت</label>
+																							<input name="mirrorfa[contact][channels][__i__][title]" type="text" class="mf-input" value="">
+																					</div>
+																													<div class="mf-sub mf-sub-text">
+											<label class="mf-sub-label">متن زیر عنوان (نمایشی)</label>
+																							<input name="mirrorfa[contact][channels][__i__][handle]" type="text" class="mf-input" value="">
+																					</div>
+																													<div class="mf-sub mf-sub-text">
+											<label class="mf-sub-label">لینک (خالی = لینک پیش‌فرض از تنظیمات عمومی)</label>
+																							<input name="mirrorfa[contact][channels][__i__][url]" type="text" class="mf-input" value="">
+																					</div>
+																	</div>
+							</div>
+						</script>
+						<button type="button" class="mf-btn mf-btn-add">+ افزودن ردیف</button>
+					</div>
+								</div>
 		</div>
 				<div class="mf-field mf-field-text" data-field="sec_title">
 			<label class="mf-label" for="mf-sec_title">
@@ -3155,7 +3700,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-items-0-a">پاسخ</label>
 																									<textarea id="mf-items-0-a" name="mirrorfa[faq][items][0][a]" rows="4" class="mf-input mf-textarea">پس از ساخت و احراز هویت حساب شخصی‌تان در بروکر همکار (&lt;strong&gt;GTCFX&lt;/strong&gt;)، حساب خود را با تنظیم ضریب ریسک دلخواه متصل می‌کنید. از آن لحظه به بعد، منطق ورود و خروج معاملات &lt;strong&gt;منحصراً روی بازار طلا (&lt;span class=&quot;en&quot;&gt;XAUUSD&lt;/span&gt;)&lt;/strong&gt; به‌صورت همگام و متناسب با نسبت ریسک شما روی حساب خودتان اجرا می‌شود.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -3175,7 +3720,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-items-1-a">پاسخ</label>
 																									<textarea id="mf-items-1-a" name="mirrorfa[faq][items][1][a]" rows="4" class="mf-input mf-textarea">خیر. سرمایه شما فقط در حساب معاملاتی به نام خودتان نزد بروکر نگهداری می‌شود. دسترسی اتصال صرفاً برای بازتاب معاملات است و حق واریز، برداشت یا انتقال وجه منحصراً در اختیار خود شماست.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -3195,7 +3740,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-items-2-a">پاسخ</label>
 																									<textarea id="mf-items-2-a" name="mirrorfa[faq][items][2][a]" rows="4" class="mf-input mf-textarea">هیچ دوره قفل‌شده یا جریمه لغوی وجود ندارد. مدیریت کامل دست خودتان است؛ هر لحظه که بخواهید می‌توانید بازتاب معاملات جدید را متوقف کنید، ضریب حجم را تغییر دهید یا اتصال حساب را به‌طور کامل قطع نمایید.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -3215,7 +3760,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-items-3-a">پاسخ</label>
 																									<textarea id="mf-items-3-a" name="mirrorfa[faq][items][3][a]" rows="4" class="mf-input mf-textarea">خیر. هیچ سود ثابتی در بازارهای مالی واقعی تضمین‌شده نیست. معاملات طلا (&lt;span class=&quot;en&quot;&gt;XAUUSD&lt;/span&gt;) هم سود و هم ضرر یا افت سرمایه (&lt;span class=&quot;en&quot;&gt;Drawdown&lt;/span&gt;) دارند و اختلاف جزئی ناشی از اسپرد و اسلیپیج طبیعی است. پیش از اتصال حتماً بخش سلب مسئولیت را مطالعه کنید و سقف توقف ضرر (&lt;span class=&quot;en&quot;&gt;Equity Stop&lt;/span&gt;) تعیین نمایید.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -3235,7 +3780,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-items-4-a">پاسخ</label>
 																									<textarea id="mf-items-4-a" name="mirrorfa[faq][items][4][a]" rows="4" class="mf-input mf-textarea">پس از تکمیل اتصال حساب، بازتاب معاملات به‌صورت خودکار انجام می‌شود و نیازی به باز نگه داشتن سیستم شخصی نیست؛ با این حال توصیه می‌کنیم گزارش عملکرد و سطح ریسک حساب خود را به‌طور دوره‌ای بررسی کنید و در نشست‌های لایو ترید هفتگی که منحصراً روی طلا (XAUUSD) برگزار می‌شود همراه ما باشید.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 															<div class="mf-row">
@@ -3255,7 +3800,7 @@ body.rtl.wp-admin {
 																																<div class="mf-sub mf-sub-textarea_html">
 												<label class="mf-sub-label" for="mf-items-5-a">پاسخ</label>
 																									<textarea id="mf-items-5-a" name="mirrorfa[faq][items][5][a]" rows="4" class="mf-input mf-textarea">ابتدا ویدئوهای آموزشی «نحوه ثبت‌نام» و «نحوه راه‌اندازی» را مشاهده کنید، سپس از دکمه بخش بروکر همکار در پورتال رسمی &lt;span class=&quot;en&quot;&gt;GTCFX (web.mygtc.app)&lt;/span&gt; ثبت‌نام نمایید. در هر مرحله اگر سؤالی داشتید، تیم پشتیبانی از طریق بخش «ارتباط با ما» کنار شماست.</textarea>
-																							</div>
+																						</div>
 																			</div>
 								</div>
 													</div>

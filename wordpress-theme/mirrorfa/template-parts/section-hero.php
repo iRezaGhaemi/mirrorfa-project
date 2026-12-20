@@ -102,18 +102,18 @@
         </div>
 
         <div class="mirror-metrics" style="margin-top:10px;">
+          <?php
+          $mf_stat_classes = array( 'pos', 'sky', 'neg' );
+          foreach ( mf_list( 'stats', 'hero' ) as $mf_si => $mf_stat ) :
+            $mf_stat_label = isset( $mf_stat['label'] ) ? $mf_stat['label'] : '';
+            $mf_stat_value = isset( $mf_stat['value'] ) ? $mf_stat['value'] : '';
+            $mf_stat_class = isset( $mf_stat_classes[ $mf_si ] ) ? $mf_stat_classes[ $mf_si ] : '';
+            ?>
           <div class="m-chip" style="padding:8px 6px;">
-            <span><?php echo esc_html( mf_get( 'wr_label', '', 'hero' ) ); ?></span>
-            <b class="mono pos" id="hero-wr"><?php echo esc_html( mf_get( 'wr', '', 'hero' ) ); ?></b>
+            <span><?php echo esc_html( $mf_stat_label ); ?></span>
+            <b class="mono <?php echo esc_attr( $mf_stat_class ); ?>"><?php echo esc_html( $mf_stat_value ); ?></b>
           </div>
-          <div class="m-chip" style="padding:8px 6px;">
-            <span><?php echo esc_html( mf_get( 'match_label', '', 'hero' ) ); ?></span>
-            <b class="mono sky"><?php echo esc_html( mf_get( 'match', '', 'hero' ) ); ?></b>
-          </div>
-          <div class="m-chip" style="padding:8px 6px;">
-            <span><?php echo esc_html( mf_get( 'dd_label', '', 'hero' ) ); ?></span>
-            <b class="mono neg"><?php echo esc_html( mf_get( 'dd_val', '', 'hero' ) ); ?></b>
-          </div>
+          <?php endforeach; ?>
         </div>
 
         <div class="mirror-foot-note"><?php echo esc_html( mf_get( 'foot_note', '', 'hero' ) ); ?></div>

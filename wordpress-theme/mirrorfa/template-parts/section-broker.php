@@ -35,22 +35,12 @@
         </div>
 
         <div class="broker-specs">
+          <?php foreach ( mf_list( 'specs', 'broker' ) as $mf_si => $mf_spec ) : ?>
           <div class="b-spec">
-            <span><?php echo esc_html( mf_get( 'spec1_label', '', 'broker' ) ); ?></span>
-            <b id="spec-account"><?php echo esc_html( mf_get( 'broker_account_type', '', 'general' ) ); ?></b>
+            <span><?php echo esc_html( isset( $mf_spec['label'] ) ? $mf_spec['label'] : '' ); ?></span>
+            <b<?php if ( 1 === $mf_si ) : ?> class="mono" style="font-size:0.84rem;color:#76D6FA;"<?php endif; ?>><?php echo esc_html( isset( $mf_spec['value'] ) ? $mf_spec['value'] : '' ); ?></b>
           </div>
-          <div class="b-spec">
-            <span><?php echo esc_html( mf_get( 'spec2_label', '', 'broker' ) ); ?></span>
-            <b class="mono" style="font-size:0.84rem;color:#76D6FA;" id="spec-deposit"><?php echo esc_html( mf_get( 'broker_min_deposit', '', 'general' ) ); ?></b>
-          </div>
-          <div class="b-spec">
-            <span><?php echo esc_html( mf_get( 'spec3_label', '', 'broker' ) ); ?></span>
-            <b><?php echo esc_html( mf_get( 'spec3_val', '', 'broker' ) ); ?></b>
-          </div>
-          <div class="b-spec">
-            <span><?php echo esc_html( mf_get( 'spec4_label', '', 'broker' ) ); ?></span>
-            <b><?php echo esc_html( mf_get( 'spec4_val', '', 'broker' ) ); ?></b>
-          </div>
+          <?php endforeach; ?>
         </div>
       </div>
 

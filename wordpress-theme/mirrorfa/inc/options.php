@@ -110,11 +110,19 @@ function mf_sanitize_tree( $input, $fields ) {
 	}
 
 	foreach ( $fields as $key => $field ) {
+		$type = isset( $field['type'] ) ? $field['type'] : 'text';
 		if ( ! array_key_exists( $key, $input ) ) {
+			// An order list is always normalized to a complete list, even when absent.
+			if ( 'order' === $type ) {
+				$clean[ $key ] = array();
+				$allowed       = isset( $field['allowed'] ) ? array_values( $field['allowed'] ) : array();
+				foreach ( $allowed as $slug ) {
+					$clean[ $key ][] = $slug;
+				}
+			}
 			continue;
 		}
-		$raw   = $input[ $key ];
-		$type  = isset( $field['type'] ) ? $field['type'] : 'text';
+		$raw = $input[ $key ];
 
 		if ( 'repeater' === $type ) {
 			$clean[ $key ] = array();
@@ -132,6 +140,26 @@ function mf_sanitize_tree( $input, $fields ) {
 
 		if ( 'checkbox' === $type ) {
 			$clean[ $key ] = ( isset( $raw ) && '1' === $raw ) ? '1' : '';
+			continue;
+		}
+
+		if ( 'order' === $type ) {
+			$allowed = isset( $field['allowed'] ) ? array_values( $field['allowed'] ) : array();
+			$clean[ $key ] = array();
+			if ( is_array( $raw ) ) {
+				foreach ( $raw as $slug ) {
+					$slug = sanitize_key( (string) $slug );
+					if ( in_array( $slug, $allowed, true ) && ! in_array( $slug, $clean[ $key ], true ) ) {
+						$clean[ $key ][] = $slug;
+					}
+				}
+			}
+			// Sections can be reordered but never removed — append any missing slug.
+			foreach ( $allowed as $slug ) {
+				if ( ! in_array( $slug, $clean[ $key ], true ) ) {
+					$clean[ $key ][] = $slug;
+				}
+			}
 			continue;
 		}
 
@@ -159,6 +187,7 @@ function mf_sanitize_tree( $input, $fields ) {
 				$clean[ $key ] = sanitize_hex_color( (string) $raw );
 				break;
 			case 'image':
+			case 'video':
 				$clean[ $key ] = esc_url_raw( trim( (string) $raw ) );
 				break;
 			case 'select':
@@ -179,6 +208,15 @@ function mf_sanitize_tree( $input, $fields ) {
  * Build window.SITE_CONFIG for the front-end script (from panel options).
  */
 function mf_site_config() {
+	// Playback URL preference: uploaded file first, iframe embed as fallback.
+	$play_url = function ( $row ) {
+		$file = isset( $row['video_url'] ) ? trim( (string) $row['video_url'] ) : '';
+		if ( $file ) {
+			return $file;
+		}
+		return isset( $row['embed_url'] ) ? trim( (string) $row['embed_url'] ) : '';
+	};
+
 	$videos = array();
 	foreach ( mf_list( 'videos', 'tutorials' ) as $v ) {
 		$videos[] = array(
@@ -186,7 +224,7 @@ function mf_site_config() {
 			'title'     => isset( $v['title'] ) ? $v['title'] : '',
 			'desc'      => isset( $v['desc'] ) ? $v['desc'] : '',
 			'duration'  => isset( $v['duration'] ) ? $v['duration'] : '',
-			'videoUrl'  => isset( $v['video_url'] ) ? $v['video_url'] : '',
+			'videoUrl'  => $play_url( $v ),
 			'points'    => isset( $v['points'] ) ? array_values( array_filter( array_map( 'trim', explode( "\n", (string) $v['points'] ) ) ) ) : array(),
 		);
 	}
@@ -203,7 +241,7 @@ function mf_site_config() {
 			'duration'    => isset( $t['duration'] ) ? $t['duration'] : '',
 			'cooperation' => isset( $t['cooperation'] ) ? $t['cooperation'] : '',
 			'quote'       => isset( $t['quote'] ) ? $t['quote'] : '',
-			'videoUrl'    => isset( $t['video_url'] ) ? $t['video_url'] : '',
+			'videoUrl'    => $play_url( $t ),
 		);
 	}
 
@@ -217,7 +255,7 @@ function mf_site_config() {
 			'resultType'  => isset( $t['result_type'] ) ? $t['result_type'] : 'win',
 			'resultLabel' => isset( $t['result_label'] ) ? $t['result_label'] : '',
 			'summary'     => isset( $t['summary'] ) ? $t['summary'] : '',
-			'videoUrl'    => isset( $t['video_url'] ) ? $t['video_url'] : '',
+			'videoUrl'    => $play_url( $t ),
 			'cover'       => isset( $t['cover'] ) ? $t['cover'] : '',
 		);
 	}
@@ -247,7 +285,7 @@ function mf_site_config() {
 		'brokerSignupUrl'    => mf_get( 'broker_signup_url', '', 'general' ),
 		'brokerAccountType'  => mf_get( 'broker_account_type', '', 'general' ),
 		'brokerMinDeposit'   => mf_get( 'broker_min_deposit', '', 'general' ),
-		'liveTradeUrl'       => mf_get( 'live_url', '', 'general' ),
+		'liveTradeUrl'       => mf_get( 'live_url', '', 'live' ) ? mf_get( 'live_url', '', 'live' ) : mf_get( 'live_url', '', 'general' ),
 		'liveScheduleText'   => mf_get( 'live_schedule', '', 'general' ),
 		'telegramUrl'        => mf_get( 'telegram_url', '', 'general' ),
 		'telegramHandle'     => mf_get( 'telegram_handle', '', 'general' ),

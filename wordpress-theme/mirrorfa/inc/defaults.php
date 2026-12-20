@@ -33,7 +33,6 @@ function mf_defaults() {
 			'broker_signup_url'   => 'https://web.mygtc.app/login/register?ref=D5ezbhUE',
 			'broker_account_type' => 'Standard / ECN',
 			'broker_min_deposit'  => 'web.mygtc.app',
-			'live_url'            => '',
 			'live_schedule'       => 'چهارشنبه‌ها و شنبه‌ها · ساعت ۲۰:۰۰ (تهران)',
 			'telegram_handle'     => '@mirrorfa_support',
 			'telegram_url'        => '',
@@ -42,6 +41,10 @@ function mf_defaults() {
 			'email'               => 'hello@mirrorfa.io',
 			'form_endpoint'       => '',
 			'prereg_endpoint'     => '',
+		),
+
+		'sections' => array(
+			'order' => array( 'hero', 'broker', 'tutorials', 'control', 'live', 'testimonials', 'contact', 'faq' ),
 		),
 
 		'nav' => array(
@@ -87,15 +90,14 @@ function mf_defaults() {
 			'term_title'    => 'ترمینال بازتاب حساب‌ها',
 			'term_sub'      => 'XAUUSD · Copy Engine',
 			'term_live'     => 'شبیه‌سازی زنده',
-			'wr_label'      => 'نرخ برد نمایشی',
-			'wr'            => '68.2%',
-			'match_label'   => 'تطابق اجرا',
-			'match'         => '98.4%',
-			'dd_label'      => 'سقف افت مجاز',
-			'dd_val'        => '-10%',
 			'notif_title'   => 'اعلان‌های بازتاب',
 			'notif_tag'     => 'شبیه‌سازی نمایشی',
 			'foot_note'     => 'چارت، نام‌ها، تصاویر و مبالغ اعلان‌ها صرفاً شبیه‌سازی نمایشی رابط کاربری هستند؛ گزارش واقعی کاربران یا تضمین سود نیستند.',
+			'stats'         => array(
+				array( 'label' => 'نرخ برد نمایشی', 'value' => '68.2%' ),
+				array( 'label' => 'تطابق اجرا', 'value' => '98.4%' ),
+				array( 'label' => 'سقف افت مجاز', 'value' => '-10%' ),
+			),
 			'notifications' => array(
 				array(
 					'name'   => 'آرش مرادی',
@@ -138,12 +140,12 @@ function mf_defaults() {
 			'sub'            => 'برای اتصال امن حساب معاملاتی خود به سرویس کپی‌تریدینگ <strong>اختصاصی طلا (<span class="mono">XAUUSD</span>)</strong> در <span class="wm dark" style="font-size:0.96em;">MIRROR<span class="fa-accent">FA</span></span>، ابتدا باید حساب خود را در بروکر همکار ایجاد و احراز هویت کنید.',
 			'brand_title'    => 'زیرساخت اجرای سریع، اسپرد شفاف و دسترسی کنترل‌شده',
 			'brand_desc'     => 'حساب شما مستقیماً به نام خودتان در بروکر نگهداری می‌شود. <span class="en">MIRRORFA</span> هیچ‌گاه وجه شما را دریافت نمی‌کند و صرفاً معاملات <strong style="color:#FDE68A;">طلا (<span class="mono">XAUUSD</span>)</strong> را از طریق اتصال مجاز بازتاب می‌دهد.',
-			'spec1_label'    => 'نوع حساب پیشنهادی',
-			'spec2_label'    => 'پورتال رسمی ثبت‌نام',
-			'spec3_label'    => 'مالکیت و کنترل حساب',
-			'spec3_val'      => '۱۰۰٪ به نام کاربر',
-			'spec4_label'    => 'امکان قطع اتصال',
-			'spec4_val'      => 'آنی و بدون محدودیت',
+			'specs'          => array(
+				array( 'label' => 'نوع حساب پیشنهادی', 'value' => 'Standard / ECN' ),
+				array( 'label' => 'پورتال رسمی ثبت‌نام', 'value' => 'web.mygtc.app' ),
+				array( 'label' => 'مالکیت و کنترل حساب', 'value' => '۱۰۰٪ به نام کاربر' ),
+				array( 'label' => 'امکان قطع اتصال', 'value' => 'آنی و بدون محدودیت' ),
+			),
 			'feat_title'     => 'چرا این بروکر برای شروع کپی‌ترید انتخاب شده است؟',
 			'features'       => array(
 				array(
@@ -194,6 +196,7 @@ function mf_defaults() {
 					'duration'  => '03:45',
 					'cover'     => $u . '/assets/asset-3.webp',
 					'video_url' => '',
+					'embed_url' => '',
 					'points'    => "استفاده از لینک رسمی ثبت\u{200c}نام بروکر همکار\nانتخاب نوع حساب سازگار با کپی\u{200c}ترید\nتکمیل دقیق مدارک احراز هویت\nفعال\u{200c}سازی تأیید دو\u{200c}مرحله\u{200c}ای حساب",
 				),
 				array(
@@ -203,6 +206,7 @@ function mf_defaults() {
 					'duration'  => '05:10',
 					'cover'     => $u . '/assets/asset-4.webp',
 					'video_url' => '',
+					'embed_url' => '',
 					'points'    => "وارد کردن شناسه اتصال مجاز\nانتخاب ضریب حجم متناسب با موجودی\nفعال\u{200c}سازی سقف توقف ضرر (Equity Stop)\nبررسی صحت همگام\u{200c}سازی پیش از اولین معامله",
 				),
 				array(
@@ -212,6 +216,7 @@ function mf_defaults() {
 					'duration'  => '06:20',
 					'cover'     => $u . '/assets/asset-5.webp',
 					'video_url' => '',
+					'embed_url' => '',
 					'points'    => "تعیین سقف ریسک پیش از شروع\nپرهیز از تغییر دستی پوزیشن\u{200c}های متصل\nعدم انتظار سود ثابت یا تضمینی\nپایش منظم گزارش افت سرمایه و کارمزد",
 				),
 				array(
@@ -221,6 +226,7 @@ function mf_defaults() {
 					'duration'  => '04:00',
 					'cover'     => $u . '/assets/asset-6.webp',
 					'video_url' => '',
+					'embed_url' => '',
 					'points'    => "دسترسی صرفاً برای بازتاب معاملات\nعدم امکان واریز یا برداشت وجه توسط پلتفرم\nتفاوت رمز تریدر و دسترسی مشاهده\u{200c}گر\nآموزش توقف آنی و قطع کامل اتصال",
 				),
 			),
@@ -262,12 +268,14 @@ function mf_defaults() {
 			'sim_title'   => 'پیش‌نمایش کنترل اتصال: کپی‌ترید فعال است',
 			'sim_desc'    => 'نمونه نمایشی — با یک کلیک می‌توانید بازتاب معاملات جدید را متوقف کنید.',
 			'sim_btn'     => 'توقف نمایشی',
-			'sim_btn_stop'=> 'ادامه نمایشی',
 		),
 
 		'live' => array(
 			'title'           => 'لایو ترید هفتگی؛ منحصراً روی',
 			'sub'             => 'تمام نشست‌های لایو ترید <span class="en" style="color:#76D6FA;font-weight:700;">MIRRORFA</span> <strong>فقط روی بازار طلا (<span class="mono">XAUUSD</span>)</strong> برگزار می‌شوند تا تمرکز، دقت تحلیل و مدیریت ریسک حفظ شود — بدون پراکندگی روی جفت‌ارزهای متعدد و بدون سانسور ضررها.',
+			'live_url'        => '',
+			'stream_url'      => '',
+			'stream_title'    => 'پخش زنده نشست لایو ترید',
 			'agenda'          => array(
 				array( 'title' => 'تحلیل تخصصی طلا', 'text' => 'تحلیل و ستاپ‌های تخصصی طلا پیش از ورود' ),
 				array( 'title' => 'مرور شفافیت هفته', 'text' => 'بررسی سود، افت سرمایه، اسلیپیج و کارمزد واقعی' ),
@@ -300,6 +308,7 @@ function mf_defaults() {
 					'summary'      => 'بررسی شکست ساختار طلا در تایم‌فریم ۱۵ دقیقه و مدیریت پله‌ای پوزیشن.',
 					'cover'        => '',
 					'video_url'    => '',
+					'embed_url'    => '',
 				),
 				array(
 					'date'         => '۲۳ آذر ۱۴۰۵',
@@ -311,6 +320,7 @@ function mf_defaults() {
 					'summary'      => 'ورود هم‌جهت با روند اصلی انس جهانی طلا با ریسک محدود ۱ درصد.',
 					'cover'        => '',
 					'video_url'    => '',
+					'embed_url'    => '',
 				),
 				array(
 					'date'         => '۱۹ آذر ۱۴۰۵',
@@ -322,6 +332,7 @@ function mf_defaults() {
 					'summary'      => 'فعال شدن حد ضرر از پیش تعیین‌شده روی طلا و بررسی صادقانه دلیل خروج.',
 					'cover'        => '',
 					'video_url'    => '',
+					'embed_url'    => '',
 				),
 				array(
 					'date'         => '۱۶ آذر ۱۴۰۵',
@@ -333,6 +344,7 @@ function mf_defaults() {
 					'summary'      => 'انتقال حد ضرر معامله طلا به نقطه ورود پیش از بازگشت قیمت.',
 					'cover'        => '',
 					'video_url'    => '',
+					'embed_url'    => '',
 				),
 				array(
 					'date'         => '۱۲ آذر ۱۴۰۵',
@@ -344,6 +356,7 @@ function mf_defaults() {
 					'summary'      => 'دو ستاپ هم‌جهت با تأیید نقدینگی طلا و گزارش کامل کارمزد و اسلیپیج.',
 					'cover'        => '',
 					'video_url'    => '',
+					'embed_url'    => '',
 				),
 			),
 		),
@@ -364,6 +377,7 @@ function mf_defaults() {
 					'cooperation' => '۴ ماه همکاری',
 					'quote'       => 'بعد از سه ماه بالاخره سیستمی پیدا کردم که ضررها را هم شفاف نشان می‌دهد؛ توقف فوری دقیقاً همان چیزی بود که می‌خواستم.',
 					'video_url'   => '',
+					'embed_url'   => '',
 				),
 				array(
 					'name'        => 'آرش مرادی',
@@ -376,6 +390,7 @@ function mf_defaults() {
 					'cooperation' => '۷ ماه همکاری',
 					'quote'       => 'اتصال حسابم ده دقیقه طول کشید؛ از آن روز فقط نظاره‌گرم و هر زمان که خواستم یک کلیک قطع کردم.',
 					'video_url'   => '',
+					'embed_url'   => '',
 				),
 				array(
 					'name'        => 'نیلوفر کریمی',
@@ -388,6 +403,7 @@ function mf_defaults() {
 					'cooperation' => '۵ ماه همکاری',
 					'quote'       => 'سقف افت سرمایه را خودم روی ۱۰٪ گذاشتم و برای اولین بار بدون استرس وارد معاملات شدم.',
 					'video_url'   => '',
+					'embed_url'   => '',
 				),
 				array(
 					'name'        => 'سینا کاظمی',
@@ -400,6 +416,7 @@ function mf_defaults() {
 					'cooperation' => '۱ سال همکاری',
 					'quote'       => 'لایو تریدهای چهارشنبه کمک کرد ستاپ‌های طلا را یاد بگیرم؛ الان با اطمینان بیشتری دنبال می‌کنم.',
 					'video_url'   => '',
+					'embed_url'   => '',
 				),
 			),
 		),
@@ -408,9 +425,11 @@ function mf_defaults() {
 			'eyebrow'        => 'پشتیبانی و ارتباط مستقیم',
 			'title'          => 'ارتباط با تیم',
 			'sub'            => 'اگر در مراحل ثبت‌نام، راه‌اندازی، تنظیم ریسک یا شرکت در لایو ترید سؤالی دارید، از طریق کانال‌های رسمی زیر یا فرم مقابل با ما در ارتباط باشید.',
-			'ch_tg_title'    => 'پشتیبانی رسمی تلگرام',
-			'ch_ig_title'    => 'صفحه رسمی اینستاگرام',
-			'ch_email_title' => 'ایمیل رسمی',
+			'channels'       => array(
+				array( 'icon' => 'telegram', 'title' => 'پشتیبانی رسمی تلگرام', 'handle' => '@mirrorfa_support', 'url' => '' ),
+				array( 'icon' => 'instagram', 'title' => 'صفحه رسمی اینستاگرام', 'handle' => '@mirrorfa.official', 'url' => '' ),
+				array( 'icon' => 'mail', 'title' => 'ایمیل رسمی', 'handle' => 'hello@mirrorfa.io', 'url' => '' ),
+			),
 			'sec_title'      => 'تذکر امنیتی مهم درباره اکانت‌های جعلی',
 			'sec_text'       => 'تیم <span class="en" style="font-weight:700;">MIRRORFA</span> هرگز در دایرکت یا پیام خصوصی درخواست رمز اصلی حساب، کد تأیید پیامکی یا واریز وجه به کیف‌پول شخصی نمی‌کند. فقط از مسیرهای همین صفحه ارتباط بگیرید.',
 			'form_title'     => 'ارسال پیام مستقیم',

@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Panel schema: tabs → fields.
- * Field types: text | textarea | textarea_html | url | email | number | color | image | select | checkbox | repeater
+ * Field types: text | textarea | textarea_html | url | email | number | color | image | video | select | checkbox | repeater | order
  */
 function mf_admin_schema() {
 	$img = array(
@@ -43,7 +43,6 @@ function mf_admin_schema() {
 				'broker_signup_url'  => array( 'type' => 'url', 'label' => 'لینک ثبت‌نام بروکر' ),
 				'broker_account_type'=> array( 'type' => 'text', 'label' => 'نوع حساب پیشنهادی' ),
 				'broker_min_deposit' => array( 'type' => 'text', 'label' => 'پورتال/شارژ (نمایشی)' ),
-				'live_url'           => array( 'type' => 'url', 'label' => 'لینک اتاق لایو ترید', 'desc' => 'Google Meet / Zoom / YouTube — خالی = دکمه راهنما' ),
 				'live_schedule'      => array( 'type' => 'text', 'label' => 'زمان‌بندی لایو ترید' ),
 				'telegram_handle'    => array( 'type' => 'text', 'label' => 'هندل تلگرام (نمایشی)' ),
 				'telegram_url'       => array( 'type' => 'url', 'label' => 'لینک کانال تلگرام' ),
@@ -52,6 +51,30 @@ function mf_admin_schema() {
 				'email'              => array( 'type' => 'email', 'label' => 'ایمیل رسمی' ),
 				'form_endpoint'      => array( 'type' => 'url', 'label' => 'اندپوینت API فرم تماس', 'desc' => 'اختیاری — خالی = حالت دمو' ),
 				'prereg_endpoint'    => array( 'type' => 'url', 'label' => 'اندپوینت API پیش‌ثبت‌نام', 'desc' => 'اختیاری — خالی = حالت دمو' ),
+			),
+		),
+
+		'sections' => array(
+			'title'  => 'ترتیب سکشن‌ها',
+			'icon'   => 'order',
+			'desc'   => 'جایگاه سکشن‌ها را در صفحه اصلی بالا و پایین ببرید — اولین ردیف، بالاترین بخش صفحه است',
+			'fields' => array(
+				'order' => array(
+					'type'    => 'order',
+					'label'   => 'ترتیب نمایش سکشن‌ها',
+					'desc'    => 'با دکمه‌های ▲ و ▼ جابه‌جا کنید؛ همه سکشن‌ها همیشه نمایش داده می‌شوند',
+					'allowed' => array( 'hero', 'broker', 'tutorials', 'control', 'live', 'testimonials', 'contact', 'faq' ),
+					'labels'  => array(
+						'hero'         => 'سکشن هیرو (اصلی)',
+						'broker'       => 'بروکر همکار',
+						'tutorials'    => 'ویدئوهای آموزشی',
+						'control'      => 'کنترل و ریسک',
+						'live'         => 'لایو ترید',
+						'testimonials' => 'رضایت مشتریان',
+						'contact'      => 'ارتباط با ما',
+						'faq'          => 'سوالات متداول',
+					),
+				),
 			),
 		),
 
@@ -107,12 +130,15 @@ function mf_admin_schema() {
 				'term_title'    => array( 'type' => 'text', 'label' => 'عنوان ترمینال' ),
 				'term_sub'      => array( 'type' => 'text', 'label' => 'زیرعنوان ترمینال' ),
 				'term_live'     => array( 'type' => 'text', 'label' => 'بج «زنده» ترمینال' ),
-				'wr_label'      => array( 'type' => 'text', 'label' => 'برچسب نرخ برد' ),
-				'wr'            => array( 'type' => 'text', 'label' => 'مقدار نرخ برد' ),
-				'match_label'   => array( 'type' => 'text', 'label' => 'برچسب تطابق اجرا' ),
-				'match'         => array( 'type' => 'text', 'label' => 'مقدار تطابق اجرا' ),
-				'dd_label'      => array( 'type' => 'text', 'label' => 'برچسب سقف افت' ),
-				'dd_val'        => array( 'type' => 'text', 'label' => 'مقدار سقف افت' ),
+				'stats'         => array(
+					'type'   => 'repeater',
+					'label'  => 'چیپ‌های آماری (زیر ترمینال)',
+					'desc'    => 'افزودن، حذف و ویرایش آزاد — رنگ ردیف اول سبز، دوم آبی، سوم قرمز است',
+					'fields' => array(
+						'label' => array( 'type' => 'text', 'label' => 'برچسب' ),
+						'value' => array( 'type' => 'text', 'label' => 'مقدار' ),
+					),
+				),
 				'notif_title'   => array( 'type' => 'text', 'label' => 'عنوان باکس اعلان‌ها' ),
 				'notif_tag'     => array( 'type' => 'text', 'label' => 'بج اعلان‌ها' ),
 				'foot_note'     => array( 'type' => 'textarea', 'label' => 'یادداشت پایین ترمینال', 'rows' => 2 ),
@@ -141,12 +167,15 @@ function mf_admin_schema() {
 				'sub'            => array( 'type' => 'textarea_html', 'label' => 'توضیح سکشن', 'rows' => 3 ),
 				'brand_title'    => array( 'type' => 'text', 'label' => 'عنوان کارت بروکر' ),
 				'brand_desc'     => array( 'type' => 'textarea_html', 'label' => 'توضیح کارت بروکر', 'rows' => 3 ),
-				'spec1_label'    => array( 'type' => 'text', 'label' => 'برچسب مشخصه ۱ (نوع حساب)' ),
-				'spec2_label'    => array( 'type' => 'text', 'label' => 'برچسب مشخصه ۲ (پورتال)' ),
-				'spec3_label'    => array( 'type' => 'text', 'label' => 'برچسب مشخصه ۳' ),
-				'spec3_val'      => array( 'type' => 'text', 'label' => 'مقدار مشخصه ۳' ),
-				'spec4_label'    => array( 'type' => 'text', 'label' => 'برچسب مشخصه ۴' ),
-				'spec4_val'      => array( 'type' => 'text', 'label' => 'مقدار مشخصه ۴' ),
+				'specs'          => array(
+					'type'   => 'repeater',
+					'label'  => 'مشخصات کارت بروکر',
+					'desc'    => 'افزودن، حذف و ویرایش آزاد',
+					'fields' => array(
+						'label' => array( 'type' => 'text', 'label' => 'برچسب' ),
+						'value' => array( 'type' => 'text', 'label' => 'مقدار' ),
+					),
+				),
 				'feat_title'     => array( 'type' => 'text', 'label' => 'عنوان باکس مزایا' ),
 				'features'       => array(
 					'type'   => 'repeater',
@@ -187,7 +216,8 @@ function mf_admin_schema() {
 						'desc'      => array( 'type' => 'textarea_html', 'label' => 'توضیح', 'rows' => 3 ),
 						'duration'  => array( 'type' => 'text', 'label' => 'مدت زمان' ),
 						'cover'     => array( 'type' => 'image', 'label' => 'کاور' ),
-						'video_url' => array( 'type' => 'url', 'label' => 'لینک ویدئو (mp4 یا embed)' ),
+						'video_url' => array( 'type' => 'video', 'label' => 'بارگذاری فایل ویدئو (mp4) از کتابخانه' ),
+						'embed_url' => array( 'type' => 'url', 'label' => 'یا لینک iframe پخش (یوتیوب/آپارات/…)' ),
 						'points'    => array( 'type' => 'textarea', 'label' => 'نکات کلیدی — هر خط یک مورد', 'rows' => 4 ),
 					),
 				),
@@ -222,17 +252,19 @@ function mf_admin_schema() {
 				'sim_title'   => array( 'type' => 'text', 'label' => 'عنوان پیش‌نمایش توقف' ),
 				'sim_desc'    => array( 'type' => 'textarea', 'label' => 'توضیح پیش‌نمایش', 'rows' => 2 ),
 				'sim_btn'     => array( 'type' => 'text', 'label' => 'متن دکمه توقف' ),
-				'sim_btn_stop'=> array( 'type' => 'text', 'label' => 'متن دکمه ادامه' ),
 			),
 		),
 
 		'live' => array(
 			'title'  => 'لایو ترید',
 			'icon'   => 'live',
-			'desc'   => 'برنامه هفتگی، بنر و آرشیو نشست‌ها',
+			'desc'   => 'لینک اتاق لایو، پخش زنده، برنامه هفتگی، بنر و آرشیو نشست‌ها',
 			'fields' => array(
 				'title'           => array( 'type' => 'text', 'label' => 'عنوان سکشن' ),
 				'sub'             => array( 'type' => 'textarea_html', 'label' => 'توضیح سکشن', 'rows' => 3 ),
+				'live_url'        => array( 'type' => 'url', 'label' => 'لینک اتاق/صفحه لایو ترید', 'desc' => 'Google Meet / Zoom / یوتیوب — خالی = پیام راهنما' ),
+				'stream_url'      => array( 'type' => 'url', 'label' => 'آدرس پخش زنده (iframe)', 'desc' => 'لینک embed یوتیوب لایو، آپارات یا هر پخش‌کننده — خالی = بدون پخش زنده' ),
+				'stream_title'    => array( 'type' => 'text', 'label' => 'عنوان باکس پخش زنده' ),
 				'agenda'          => array(
 					'type'   => 'repeater',
 					'label'  => 'محورهای نشست (۳ آیتم)',
@@ -269,7 +301,8 @@ function mf_admin_schema() {
 						'result_label' => array( 'type' => 'text', 'label' => 'برچسب نتیجه (مثلاً +2.4R · سود)' ),
 						'summary'      => array( 'type' => 'textarea', 'label' => 'خلاصه', 'rows' => 2 ),
 						'cover'        => array( 'type' => 'image', 'label' => 'کاور (اختیاری)' ),
-						'video_url'    => array( 'type' => 'url', 'label' => 'لینک بازپخش' ),
+						'video_url'    => array( 'type' => 'video', 'label' => 'بارگذاری فایل ویدئو بازپخش (mp4)' ),
+						'embed_url'    => array( 'type' => 'url', 'label' => 'یا لینک iframe بازپخش (یوتیوب/آپارات/…)' ),
 					),
 				),
 			),
@@ -296,7 +329,8 @@ function mf_admin_schema() {
 						'duration'    => array( 'type' => 'text', 'label' => 'مدت ویدئو' ),
 						'cooperation' => array( 'type' => 'text', 'label' => 'مدت همکاری (بج بالای کارت)' ),
 						'quote'       => array( 'type' => 'textarea', 'label' => 'نقل‌قول/تجربه', 'rows' => 3 ),
-						'video_url'   => array( 'type' => 'url', 'label' => 'لینک ویدئو' ),
+						'video_url'   => array( 'type' => 'video', 'label' => 'بارگذاری فایل ویدئو (mp4) از کتابخانه' ),
+						'embed_url'   => array( 'type' => 'url', 'label' => 'یا لینک iframe پخش (یوتیوب/آپارات/…)' ),
 					),
 				),
 			),
@@ -310,9 +344,21 @@ function mf_admin_schema() {
 				'eyebrow'       => array( 'type' => 'text', 'label' => 'ابرچسب' ),
 				'title'         => array( 'type' => 'text', 'label' => 'عنوان سکشن' ),
 				'sub'           => array( 'type' => 'textarea', 'label' => 'توضیح سکشن', 'rows' => 2 ),
-				'ch_tg_title'   => array( 'type' => 'text', 'label' => 'عنوان کارت تلگرام' ),
-				'ch_ig_title'   => array( 'type' => 'text', 'label' => 'عنوان کارت اینستاگرام' ),
-				'ch_email_title'=> array( 'type' => 'text', 'label' => 'عنوان کارت ایمیل' ),
+				'channels'       => array(
+					'type'   => 'repeater',
+					'label'  => 'کارت‌های کانال ارتباطی',
+					'desc'    => 'افزودن، حذف و ویرایش آزاد — با لینک اختیاری',
+					'fields' => array(
+						'icon'   => array(
+							'type'    => 'select',
+							'label'   => 'آیکون',
+							'options' => array( 'telegram' => 'تلگرام', 'instagram' => 'اینستاگرام', 'mail' => 'ایمیل', 'link' => 'لینک/سایت' ),
+						),
+						'title'  => array( 'type' => 'text', 'label' => 'عنوان کارت' ),
+						'handle' => array( 'type' => 'text', 'label' => 'متن زیر عنوان (نمایشی)' ),
+						'url'    => array( 'type' => 'text', 'label' => 'لینک (خالی = لینک پیش‌فرض از تنظیمات عمومی)' ),
+					),
+				),
 				'sec_title'     => array( 'type' => 'text', 'label' => 'عنوان تذکر امنیتی' ),
 				'sec_text'      => array( 'type' => 'textarea_html', 'label' => 'متن تذکر امنیتی', 'rows' => 3 ),
 				'form_title'    => array( 'type' => 'text', 'label' => 'عنوان فرم' ),
@@ -613,6 +659,45 @@ class Mirrorfa_Admin {
 					<?php
 					break;
 
+				case 'video':
+					$src = is_scalar( $value ) && $value ? $value : '';
+					?>
+					<div class="mf-media" data-input="<?php echo esc_attr( $name ); ?>" data-lib="video" data-title="انتخاب ویدئو">
+						<video class="mf-media-preview" src="<?php echo esc_url( $src ); ?>" controls muted preload="metadata" <?php echo $src ? '' : 'style="display:none"'; ?>></video>
+						<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $src ); ?>">
+						<div class="mf-media-actions">
+							<button type="button" class="mf-btn mf-btn-small mf-media-pick">بارگذاری ویدئو</button>
+							<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+						</div>
+					</div>
+					<?php
+					break;
+
+				case 'order':
+					$allowed = isset( $field['allowed'] ) ? array_values( $field['allowed'] ) : array();
+					$labels  = isset( $field['labels'] ) ? $field['labels'] : array();
+					$current = is_array( $value ) ? array_values( array_intersect( array_map( 'strval', $value ), $allowed ) ) : array();
+					$current = array_merge( $current, array_values( array_diff( $allowed, $current ) ) );
+					?>
+					<div class="mf-repeater mf-order">
+						<div class="mf-rows">
+							<?php foreach ( $current as $slug ) : ?>
+								<div class="mf-row">
+									<div class="mf-row-head">
+										<span class="mf-order-label"><?php echo esc_html( isset( $labels[ $slug ] ) ? $labels[ $slug ] : $slug ); ?><span class="mf-order-hint">برای جابه‌جایی ▲▼ بزنید</span></span>
+										<span class="mf-row-tools">
+											<button type="button" class="mf-row-btn mf-row-up" title="بالا">▲</button>
+											<button type="button" class="mf-row-btn mf-row-down" title="پایین">▼</button>
+										</span>
+									</div>
+									<input type="hidden" name="<?php echo esc_attr( $name ); ?>[]" value="<?php echo esc_attr( $slug ); ?>">
+								</div>
+							<?php endforeach; ?>
+						</div>
+					</div>
+					<?php
+					break;
+
 				case 'repeater':
 					$rows  = is_array( $value ) ? array_values( $value ) : array();
 					$sub   = isset( $field['fields'] ) ? $field['fields'] : array();
@@ -642,16 +727,25 @@ class Mirrorfa_Admin {
 												<label class="mf-sub-label" for="<?php echo esc_attr( $sub_id ); ?>"><?php echo esc_html( $sub_label ); ?></label>
 												<?php if ( in_array( $sub_type, array( 'textarea', 'textarea_html' ), true ) ) : ?>
 													<textarea id="<?php echo esc_attr( $sub_id ); ?>" name="<?php echo esc_attr( $sub_name ); ?>" rows="<?php echo intval( isset( $sf['rows'] ) ? $sf['rows'] : 2 ); ?>" class="mf-input mf-textarea"><?php echo esc_textarea( is_scalar( $sub_val ) ? $sub_val : '' ); ?></textarea>
-												<?php elseif ( 'image' === $sub_type ) : ?>
-													<div class="mf-media" data-input="<?php echo esc_attr( $sub_name ); ?>">
-														<img class="mf-media-preview" src="<?php echo esc_url( is_scalar( $sub_val ) ? $sub_val : '' ); ?>" alt="" <?php echo $sub_val ? '' : 'style="display:none"'; ?>>
-														<input type="hidden" name="<?php echo esc_attr( $sub_name ); ?>" value="<?php echo esc_attr( is_scalar( $sub_val ) ? $sub_val : '' ); ?>">
-														<div class="mf-media-actions">
-															<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
-															<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
-														</div>
+											<?php elseif ( 'image' === $sub_type ) : ?>
+												<div class="mf-media" data-input="<?php echo esc_attr( $sub_name ); ?>">
+													<img class="mf-media-preview" src="<?php echo esc_url( is_scalar( $sub_val ) ? $sub_val : '' ); ?>" alt="" <?php echo $sub_val ? '' : 'style="display:none"'; ?>>
+													<input type="hidden" name="<?php echo esc_attr( $sub_name ); ?>" value="<?php echo esc_attr( is_scalar( $sub_val ) ? $sub_val : '' ); ?>">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
-												<?php elseif ( 'select' === $sub_type ) : ?>
+												</div>
+											<?php elseif ( 'video' === $sub_type ) : ?>
+												<div class="mf-media" data-input="<?php echo esc_attr( $sub_name ); ?>" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="<?php echo esc_url( is_scalar( $sub_val ) ? $sub_val : '' ); ?>" controls muted preload="metadata" <?php echo $sub_val ? '' : 'style="display:none"'; ?>></video>
+													<input type="hidden" name="<?php echo esc_attr( $sub_name ); ?>" value="<?php echo esc_attr( is_scalar( $sub_val ) ? $sub_val : '' ); ?>">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+											<?php elseif ( 'select' === $sub_type ) : ?>
 													<select id="<?php echo esc_attr( $sub_id ); ?>" name="<?php echo esc_attr( $sub_name ); ?>" class="mf-input">
 														<?php foreach ( ( isset( $sf['options'] ) ? $sf['options'] : array() ) as $ov => $ol ) : ?>
 															<option value="<?php echo esc_attr( $ov ); ?>" <?php selected( $sub_val, $ov ); ?>><?php echo esc_html( $ol ); ?></option>
@@ -693,6 +787,15 @@ class Mirrorfa_Admin {
 													<input type="hidden" name="<?php echo esc_attr( $tpl_name ); ?>" value="">
 													<div class="mf-media-actions">
 														<button type="button" class="mf-btn mf-btn-small mf-media-pick">تصویر</button>
+														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+													</div>
+												</div>
+											<?php elseif ( 'video' === $tpl_type ) : ?>
+												<div class="mf-media" data-input="<?php echo esc_attr( $tpl_name ); ?>" data-lib="video" data-title="انتخاب ویدئو">
+													<video class="mf-media-preview" src="" controls muted preload="metadata" style="display:none"></video>
+													<input type="hidden" name="<?php echo esc_attr( $tpl_name ); ?>" value="">
+													<div class="mf-media-actions">
+														<button type="button" class="mf-btn mf-btn-small mf-media-pick">ویدئو</button>
 														<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 													</div>
 												</div>
