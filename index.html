@@ -1581,9 +1581,33 @@ img {
    SECTION 3: 4 TUTORIAL VIDEOS
 ========================================= */
 .videos-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
   gap: 24px;
+  /* Horizontal scroll (RTL): cards flow right-to-left, native swipe/drag */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  /* room for hover lift + scrollbar without affecting layout rhythm */
+  padding-block: 10px 20px;
+  margin-block: -10px -20px;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: var(--core-blue) rgba(13, 137, 235, 0.12);
+  -webkit-overflow-scrolling: touch;
+}
+.videos-grid:active {
+  cursor: grabbing;
+}
+.videos-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.videos-grid::-webkit-scrollbar-track {
+  background: rgba(13, 137, 235, 0.1);
+  border-radius: 999px;
+}
+.videos-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, var(--core-blue), var(--cyan));
+  border-radius: 999px;
 }
 .video-card {
   background: var(--white);
@@ -1596,6 +1620,9 @@ img {
   cursor: pointer;
   text-align: right;
   width: 100%;
+  /* fixed card width in the horizontal scroller (~3 per view on desktop) */
+  flex: 0 0 clamp(270px, 78vw, 360px);
+  scroll-snap-align: start;
 }
 .video-card:hover {
   transform: translateY(-5px);
@@ -2532,7 +2559,6 @@ img {
   .menu-btn {
     display: inline-flex;
   }
-  .videos-grid,
   .steps-strip,
   .broker-features,
   .control-list,
@@ -4906,6 +4932,55 @@ if (prForm) {
     showToast("پیش‌ثبت‌نام شما ثبت شد · کد پیگیری: " + refCode);
   });
 }
+
+/* ---------- Horizontal drag-scroll for tutorial videos ---------- */
+(function () {
+  const grid = document.querySelector(".videos-grid");
+  if (!grid) return;
+  const rtl = getComputedStyle(grid).direction === "rtl";
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startLeft = 0;
+
+  grid.addEventListener("dragstart", (e) => e.preventDefault());
+
+  grid.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "touch" || e.button !== 0) return;
+    dragging = true;
+    moved = false;
+    startX = e.clientX;
+    startLeft = grid.scrollLeft;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (!moved && Math.abs(dx) < 6) return;
+    moved = true;
+    grid.scrollLeft = startLeft + (rtl ? dx : -dx);
+  });
+
+  window.addEventListener("pointerup", () => {
+    dragging = false;
+  });
+  window.addEventListener("pointercancel", () => {
+    dragging = false;
+  });
+
+  /* suppress the click that follows a drag so cards don't open the modal */
+  grid.addEventListener(
+    "click",
+    (e) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    },
+    true
+  );
+})();
 
 </script>
 </body>
