@@ -1,0 +1,19 @@
+/* MIRRORFA theme overrides (loaded after the original site.css) */
+
+/* WP admin bar can overlap the fixed navbar */
+html { margin-top: 0 !important; }
+body { margin: 0; }
+
+/* Anchor scrolling under the fixed navbar */
+section[id],
+footer { scroll-margin-top: 76px; }
+
+/* Make sure WP embeds/iframes inherit the dark look */
+.video-modal iframe,
+.modal-player iframe { border: 0; }
+
+/* Buttons coming from WP forms keep the site font */
+input,
+textarea,
+select,
+button { font-family: inherit; }
