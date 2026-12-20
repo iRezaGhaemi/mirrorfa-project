@@ -1,0 +1,89 @@
+/* MIRRORFA admin panel */
+(function ($) {
+	'use strict';
+
+	function reindex($rep) {
+		$rep.find('.mf-rows .mf-row').each(function (i) {
+			var $row = $(this);
+			$row.find('.mf-row-num').text('#' + (i + 1));
+			$row.find('input[name], textarea[name], select[name]').each(function () {
+				var $el = $(this);
+				$el.attr('name', $el.attr('name').replace(/\[\d+\]/, '[' + i + ']'));
+			});
+			$row.find('.mf-media').each(function () {
+				var $m = $(this);
+				$m.attr('data-input', $m.attr('data-input').replace(/\[\d+\]/, '[' + i + ']'));
+			});
+		});
+	}
+
+	/* Repeater: add / delete / reorder */
+	$(document).on('click', '.mf-btn-add', function () {
+		var $rep = $(this).closest('.mf-repeater');
+		var $tpl = $rep.find('script.mf-row-tpl');
+		var idx = $rep.find('.mf-rows .mf-row').length;
+		var html = $tpl.html().replace(/__i__/g, idx);
+		$rep.find('.mf-rows').append(html);
+		reindex($rep);
+	});
+
+	$(document).on('click', '.mf-row-del', function () {
+		var $rep = $(this).closest('.mf-repeater');
+		$(this).closest('.mf-row').remove();
+		reindex($rep);
+	});
+
+	$(document).on('click', '.mf-row-up', function () {
+		var $row = $(this).closest('.mf-row');
+		var $prev = $row.prev('.mf-row');
+		if ($prev.length) {
+			$row.insertBefore($prev);
+			reindex($row.closest('.mf-repeater'));
+		}
+	});
+
+	$(document).on('click', '.mf-row-down', function () {
+		var $row = $(this).closest('.mf-row');
+		var $next = $row.next('.mf-row');
+		if ($next.length) {
+			$row.insertAfter($next);
+			reindex($row.closest('.mf-repeater'));
+		}
+	});
+
+	/* Media library picker */
+	$(document).on('click', '.mf-media-pick', function (e) {
+		e.preventDefault();
+		var $wrap = $(this).closest('.mf-media');
+		var frame = wp.media({
+			title: 'انتخاب تصویر',
+			multiple: false,
+			library: { type: 'image' }
+		});
+		frame.on('select', function () {
+			var url = frame.state().get('selection').first().get('url');
+			$wrap.find('input[type="hidden"]').val(url);
+			var $img = $wrap.find('.mf-media-preview');
+			$img.attr('src', url).show();
+		});
+		frame.open();
+	});
+
+	$(document).on('click', '.mf-media-clear', function (e) {
+		e.preventDefault();
+		var $wrap = $(this).closest('.mf-media');
+		$wrap.find('input[type="hidden"]').val('');
+		$wrap.find('.mf-media-preview').attr('src', '').hide();
+	});
+
+	/* Keep active tab in URL hash for refresh persistence (progressive) */
+	$(function () {
+		if (location.hash.indexOf('#mf-') === 0) {
+			var key = location.hash.replace('#mf-', '');
+			var $tab = $('.mf-tab[href*="tab=' + key + '"]');
+			if ($tab.length) {
+				// server already picked tab via ?tab=; hash kept for convenience
+			}
+		}
+	});
+})(jQuery);
