@@ -1,0 +1,224 @@
+#!/usr/bin/env node
+/**
+ * WordPress setup for the mirrorfa host — run only from the manually
+ * dispatched "WP Setup" workflow (never on push).
+ *
+ * WP_MODE:
+ *   core — upload WordPress core + the MIRRORFA theme. The static site keeps
+ *          serving at "/": the root index.php (static shim) and .htaccess are
+ *          left untouched. WordPress becomes reachable at /wp-admin/ for setup.
+ *   full — everything in core PLUS the switch: WordPress's own root index.php
+ *          overwrites the static shim and a standard WordPress .htaccess
+ *          replaces the DirectoryIndex one, so "/" runs WordPress (it shows the
+ *          setup screen until wp-admin setup is completed in the browser).
+ *
+ * If DB_NAME / DB_USER / DB_PASSWORD (+ optional DB_HOST) env vars are present,
+ * a ready wp-config.php is uploaded too, shrinking the browser step to the
+ * final install form.
+ *
+ * Never deletes remote files. Overwrites only WordPress-owned paths, and in
+ * full mode exactly two switch files (root index.php, .htaccess).
+ */
+"use strict";
+
+const { execSync } = require("child_process");
+const crypto = require("crypto");
+const ftp = require("basic-ftp");
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+
+const MODE = (process.env.WP_MODE || "core").trim();
+const HOST = process.env.FTP_HOST || "mirrorfa.com";
+const USER_LIST = (process.env.FTP_USER || "arenaai@mirrorfa.com")
+  .split(",").map((s) => s.trim()).filter(Boolean);
+const PASS = process.env.FTP_PASSWORD;
+const PORT_LIST = (process.env.FTP_PORT || "21")
+  .split(",").map((s) => parseInt(s.trim(), 10)).filter(Number.isFinite);
+
+const ROOT_CANDIDATES = ["public_html", "httpdocs", "htdocs", "www", "web", "webroot"];
+const THEME_SRC = "wordpress-theme/mirrorfa";
+const THEME_REMOTE = "wp-content/themes/mirrorfa";
+const WP_DL_DIR = "/tmp/mf-wp";
+const WP_ROOT = WP_DL_DIR + "/wordpress";
+
+const WP_HTACCESS = `# BEGIN WordPress
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteBase /
+RewriteRule ^index\\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+</IfModule>
+# END WordPress
+`;
+
+const log = (...a) => console.log("[wp-setup]", ...a);
+
+// ---------------------------------------------------------------- connection
+async function tryFtp(user, port) {
+  for (const [label, secure] of [["plain", false], ["explicit-ftps", "explicit"]]) {
+    const client = new ftp.Client(20000);
+    try {
+      await client.access({ host: HOST, user, password: PASS, port, secure });
+      log(`CONNECTED via ${label} user=${user} port=${port}`);
+      return client;
+    } catch (err) {
+      const msg = String(err && err.message);
+      log(`attempt ${label} user=${user} port=${port} -> ${msg}`);
+      try { client.close(); } catch (_) { /* ignore */ }
+      if (/530|531|532|authentication|login|authorized/i.test(msg)) return null;
+    }
+  }
+  return null;
+}
+
+async function connect() {
+  if (!PASS) throw new Error("FTP_PASSWORD env missing");
+  for (const user of USER_LIST) {
+    for (const port of PORT_LIST) {
+      const client = await tryFtp(user, port);
+      if (client) return client;
+    }
+  }
+  throw new Error("all connection attempts failed");
+}
+
+async function detectRoot(client) {
+  for (const cand of ROOT_CANDIDATES) {
+    try {
+      await client.send(`CWD /${cand}`);
+      log(`web root detected: /${cand}`);
+      return "/" + cand;
+    } catch (_) { /* try next */ }
+  }
+  await client.send("CWD /");
+  log("web root: / (no candidate dir found)");
+  return "/";
+}
+
+// ---------------------------------------------------------------- core download
+function ensureWpCore() {
+  fs.rmSync(WP_DL_DIR, { recursive: true, force: true });
+  fs.mkdirSync(WP_DL_DIR, { recursive: true });
+  log("downloading WordPress core from wordpress.org/latest.zip ...");
+  execSync(`curl -fsSL --max-time 300 -o ${WP_DL_DIR}/wp.zip https://wordpress.org/latest.zip`, { stdio: "pipe" });
+  execSync(`unzip -q ${WP_DL_DIR}/wp.zip -d ${WP_DL_DIR}`, { stdio: "pipe" });
+  if (!fs.existsSync(`${WP_ROOT}/wp-load.php`) || !fs.existsSync(`${WP_ROOT}/wp-admin`)) {
+    throw new Error("downloaded WordPress core looks invalid");
+  }
+  const ver = fs.readFileSync(`${WP_ROOT}/wp-includes/version.php`, "utf8")
+    .match(/\$wp_version\s*=\s*'([^']+)'/);
+  log(`WordPress ${ver ? ver[1] : "?"} extracted`);
+  return ver ? ver[1] : "unknown";
+}
+
+// ---------------------------------------------------------------- file sets
+function walk(dir, base = dir) {
+  const out = [];
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) out.push(...walk(p, base));
+    else out.push({ local: p, remote: path.relative(base, p).split(path.sep).join("/") });
+  }
+  return out;
+}
+
+function phpQuote(v) {
+  return String(v).replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+}
+
+function maybeWpConfig() {
+  const need = ["DB_NAME", "DB_USER", "DB_PASSWORD"];
+  if (!need.every((k) => process.env[k])) {
+    log("no DB_* env vars — wp-config.php will be created by the browser setup wizard");
+    return null;
+  }
+  const sample = fs.readFileSync(`${WP_ROOT}/wp-config-sample.php`, "utf8");
+  const salt = () => crypto.randomBytes(48).toString("base64");
+  let cfg = sample
+    .replace("define( 'DB_NAME', 'database_name_here' );", `define( 'DB_NAME', '${phpQuote(process.env.DB_NAME)}' );`)
+    .replace("define( 'DB_USER', 'username_here' );", `define( 'DB_USER', '${phpQuote(process.env.DB_USER)}' );`)
+    .replace("define( 'DB_PASSWORD', 'password_here' );", `define( 'DB_PASSWORD', '${phpQuote(process.env.DB_PASSWORD)}' );`)
+    .replace("define( 'DB_HOST', 'localhost' );", `define( 'DB_HOST', '${phpQuote(process.env.DB_HOST || "localhost")}' );`)
+    .replace(/put your unique phrase here/g, () => salt());
+  const f = path.join(os.tmpdir(), "mf-wp-config.php");
+  fs.writeFileSync(f, cfg);
+  log("wp-config.php prepared from DB_* env vars");
+  return { local: f, remote: "wp-config.php" };
+}
+
+function collectItems() {
+  let items = walk(WP_ROOT).filter((i) => !i.remote.startsWith("wp-content/"));
+  if (MODE === "core") {
+    // keep serving the static site at "/" — do not touch the switch files
+    items = items.filter((i) => i.remote !== "index.php");
+  }
+  items.push(...walk(THEME_SRC).map((i) => ({
+    local: i.local,
+    remote: `${THEME_REMOTE}/${i.remote}`,
+  })));
+  if (MODE === "full") {
+    const ht = path.join(os.tmpdir(), "mf-wp-htaccess");
+    fs.writeFileSync(ht, WP_HTACCESS);
+    items.push({ local: ht, remote: ".htaccess" });
+  }
+  const cfg = maybeWpConfig();
+  if (cfg) items.push(cfg);
+  return items;
+}
+
+// ---------------------------------------------------------------- upload
+async function uploadAll(client, items, root) {
+  log(`=== UPLOAD: ${items.length} files (mode=${MODE}, root=${root}) ===`);
+  let ok = 0;
+  for (const item of items) {
+    const dir = path.posix.dirname(item.remote);
+    await client.send(`CWD ${root}`);
+    if (dir && dir !== ".") await client.ensureDir(dir);
+    const size = fs.statSync(item.local).size;
+    await client.upload(item.local, path.posix.basename(item.remote));
+    ok += 1;
+    if (ok % 50 === 0 || ok === items.length) log(`  progress ${ok}/${items.length}`);
+  }
+  log(`=== UPLOAD DONE: ${ok}/${items.length} ===`);
+}
+
+async function main() {
+  log(`WP_MODE=${MODE} HOST=${HOST}`);
+  if (MODE !== "core" && MODE !== "full") throw new Error(`unknown WP_MODE: ${MODE}`);
+  const version = ensureWpCore();
+  const items = collectItems();
+  const client = await connect();
+  try {
+    const root = await detectRoot(client);
+    await uploadAll(client, items, root);
+    await client.send(`CWD ${root}`);
+    const after = await client.list();
+    log(`--- root after upload (${after.length} entries) ---`);
+    for (const e of after) log(`  ${e.isDirectory ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
+    try {
+      await client.send(`CWD ${root}/${THEME_REMOTE}`);
+      const theme = await client.list();
+      log(`--- ${THEME_REMOTE} (${theme.length} entries) ---`);
+      for (const e of theme) log(`  ${e.isDirectory ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
+    } catch (err) {
+      log(`theme dir listing failed: ${err.message}`);
+    }
+    log(`WP_SETUP OK (WordPress ${version}, mode=${MODE})`);
+    if (MODE === "core") {
+      log("static site untouched at / — WordPress ready at /wp-admin/ (setup wizard)");
+    } else {
+      log("switch done — open https://mirrorfa.com/ to run the WordPress installer");
+    }
+  } finally {
+    try { client.close(); } catch (_) { /* ignore */ }
+  }
+}
+
+main().catch((err) => {
+  console.error("[wp-setup] FAILED:", err && err.stack ? err.stack : err);
+  process.exit(1);
+});
