@@ -110,7 +110,7 @@ async function detectRootFtp(client) {
 async function listAndLogFtp(client, label) {
   const list = await client.list();
   log(`--- listing ${label} (${list.length} entries) ---`);
-  for (const e of list) log(`  ${e.isDirectory() ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
+  for (const e of list) log(`  ${e.isDirectory ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
   return list;
 }
 
@@ -202,7 +202,7 @@ async function main() {
     log(`web root: ${root}`);
     const entries = await sftpList(sftp, root);
     log(`--- listing ${root} (${entries.length} entries) ---`);
-    for (const e of entries) log(`  ${e.isDirectory() ? "d" : "-"} ${String(e.attrs.size).padStart(10)} ${e.filename}`);
+    for (const e of entries) log(`  ${e.attrs && (e.attrs.mode & 0o170000) === 0o040000 ? "d" : "-"} ${String(e.attrs.size).padStart(10)} ${e.filename}`);
 
     if (MODE === "probe") {
       log("PROBE OK — no files written.");
