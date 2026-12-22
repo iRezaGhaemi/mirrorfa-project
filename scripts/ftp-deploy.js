@@ -14,6 +14,7 @@
 
 const ftp = require("basic-ftp");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const MODE = (process.env.FTP_MODE || "probe").trim();
@@ -46,6 +47,15 @@ function collectFiles() {
     if (fs.existsSync(d)) walk(d);
   }
   if (fs.existsSync(THEME_SRC)) items.push({ local: THEME_SRC, remote: THEME_DST });
+  // Hosting default page is an index.php that beats index.html in DirectoryIndex.
+  // Upload a .htaccess that prefers index.html, plus a tiny index.php shim that
+  // serves index.html — so the site wins whether or not AllowOverride is enabled.
+  const ht = path.join(os.tmpdir(), "mirrorfa-htaccess");
+  fs.writeFileSync(ht, "DirectoryIndex index.html\n");
+  items.push({ local: ht, remote: ".htaccess" });
+  const shim = path.join(os.tmpdir(), "mirrorfa-index-shim.php");
+  fs.writeFileSync(shim, "<?php readfile(__DIR__ . '/index.html');\n");
+  items.push({ local: shim, remote: "index.php" });
   return items;
 }
 
