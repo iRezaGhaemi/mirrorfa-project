@@ -97,12 +97,12 @@ async function trySftp(user) {
 async function detectRootFtp(client) {
   for (const cand of ROOT_CANDIDATES) {
     try {
-      await client.send("CWD", "/" + cand);
+      await client.send(`CWD /${cand}`);
       log(`web root detected: /${cand}`);
       return "/" + cand;
     } catch (_) { /* try next */ }
   }
-  await client.send("CWD", "/");
+  await client.send("CWD /");
   log("web root: / (no candidate dir found)");
   return "/";
 }
@@ -114,12 +114,12 @@ async function listAndLogFtp(client, label) {
   return list;
 }
 
-async function uploadAllFtp(client, items) {
-  log(`=== DEPLOY: ${items.length} files ===`);
+async function uploadAllFtp(client, items, root) {
+  log(`=== DEPLOY: ${items.length} files (root=${root}) ===`);
   let ok = 0;
   for (const item of items) {
     const dir = path.posix.dirname(item.remote);
-    await client.send("CWD", "/");
+    await client.send(`CWD ${root}`);
     if (dir && dir !== ".") await client.ensureDir(dir);
     const size = fs.statSync(item.local).size;
     await client.upload(item.local, path.posix.basename(item.remote));
@@ -183,7 +183,8 @@ async function main() {
         return;
       }
       if (MODE !== "deploy") throw new Error(`unknown FTP_MODE: ${MODE}`);
-      await uploadAllFtp(client, collectFiles());
+      await uploadAllFtp(client, collectFiles(), root);
+      await client.send(`CWD ${root}`);
       await listAndLogFtp(client, `${root} (after deploy)`);
       log("DEPLOY OK");
       return;
