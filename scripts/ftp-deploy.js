@@ -14,6 +14,7 @@
 
 const ftp = require("basic-ftp");
 const fs = require("fs");
+const os = require("os");
 const path = require("path");
 
 const MODE = (process.env.FTP_MODE || "probe").trim();
@@ -46,6 +47,15 @@ function collectFiles() {
     if (fs.existsSync(d)) walk(d);
   }
   if (fs.existsSync(THEME_SRC)) items.push({ local: THEME_SRC, remote: THEME_DST });
+  // Hosting default page is an index.php that beats index.html in DirectoryIndex.
+  // Upload a .htaccess that prefers index.html, plus a tiny index.php shim that
+  // serves index.html — so the site wins whether or not AllowOverride is enabled.
+  const ht = path.join(os.tmpdir(), "mirrorfa-htaccess");
+  fs.writeFileSync(ht, "DirectoryIndex index.html\n");
+  items.push({ local: ht, remote: ".htaccess" });
+  const shim = path.join(os.tmpdir(), "mirrorfa-index-shim.php");
+  fs.writeFileSync(shim, "<?php readfile(__DIR__ . '/index.html');\n");
+  items.push({ local: shim, remote: "index.php" });
   return items;
 }
 
@@ -97,12 +107,12 @@ async function trySftp(user) {
 async function detectRootFtp(client) {
   for (const cand of ROOT_CANDIDATES) {
     try {
-      await client.send("CWD", "/" + cand);
+      await client.send(`CWD /${cand}`);
       log(`web root detected: /${cand}`);
       return "/" + cand;
     } catch (_) { /* try next */ }
   }
-  await client.send("CWD", "/");
+  await client.send("CWD /");
   log("web root: / (no candidate dir found)");
   return "/";
 }
@@ -110,16 +120,16 @@ async function detectRootFtp(client) {
 async function listAndLogFtp(client, label) {
   const list = await client.list();
   log(`--- listing ${label} (${list.length} entries) ---`);
-  for (const e of list) log(`  ${e.isDirectory() ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
+  for (const e of list) log(`  ${e.isDirectory ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
   return list;
 }
 
-async function uploadAllFtp(client, items) {
-  log(`=== DEPLOY: ${items.length} files ===`);
+async function uploadAllFtp(client, items, root) {
+  log(`=== DEPLOY: ${items.length} files (root=${root}) ===`);
   let ok = 0;
   for (const item of items) {
     const dir = path.posix.dirname(item.remote);
-    await client.send("CWD", "/");
+    await client.send(`CWD ${root}`);
     if (dir && dir !== ".") await client.ensureDir(dir);
     const size = fs.statSync(item.local).size;
     await client.upload(item.local, path.posix.basename(item.remote));
@@ -183,7 +193,8 @@ async function main() {
         return;
       }
       if (MODE !== "deploy") throw new Error(`unknown FTP_MODE: ${MODE}`);
-      await uploadAllFtp(client, collectFiles());
+      await uploadAllFtp(client, collectFiles(), root);
+      await client.send(`CWD ${root}`);
       await listAndLogFtp(client, `${root} (after deploy)`);
       log("DEPLOY OK");
       return;
@@ -202,7 +213,7 @@ async function main() {
     log(`web root: ${root}`);
     const entries = await sftpList(sftp, root);
     log(`--- listing ${root} (${entries.length} entries) ---`);
-    for (const e of entries) log(`  ${e.isDirectory() ? "d" : "-"} ${String(e.attrs.size).padStart(10)} ${e.filename}`);
+    for (const e of entries) log(`  ${e.attrs && (e.attrs.mode & 0o170000) === 0o040000 ? "d" : "-"} ${String(e.attrs.size).padStart(10)} ${e.filename}`);
 
     if (MODE === "probe") {
       log("PROBE OK — no files written.");

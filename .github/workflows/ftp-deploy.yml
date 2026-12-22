@@ -67,7 +67,14 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PORT: ${{ secrets.FTP_PORT }}
           FTP_MODE: probe
-        run: node scripts/ftp-deploy.js
+        run: |
+          set +e
+          output=$(node scripts/ftp-deploy.js 2>&1)
+          rc=$?
+          printf '%s\n' "$output"
+          encoded=$(printf '%s' "$output" | python3 -c 'import sys; s=sys.stdin.read(); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A"), end="")')
+          echo "::notice title=ftp-relay probe::$encoded"
+          exit $rc
 
       - name: "Deploy: upload static site + theme zip"
         if: steps.creds.outputs.configured == 'true' && (github.event_name == 'push' || github.event.inputs.mode == 'deploy')
@@ -77,4 +84,11 @@ jobs:
           FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           FTP_PORT: ${{ secrets.FTP_PORT }}
           FTP_MODE: deploy
-        run: node scripts/ftp-deploy.js
+        run: |
+          set +e
+          output=$(node scripts/ftp-deploy.js 2>&1)
+          rc=$?
+          printf '%s\n' "$output"
+          encoded=$(printf '%s' "$output" | python3 -c 'import sys; s=sys.stdin.read(); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A"), end="")')
+          echo "::notice title=ftp-relay deploy::$encoded"
+          exit $rc
