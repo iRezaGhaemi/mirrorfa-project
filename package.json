@@ -1,0 +1,9 @@
+{
+  "name": "mirrorfa-project",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static site build with optional FTP relay deploy",
+  "dependencies": {
+    "basic-ftp": "6.2.6"
+  }
+}
