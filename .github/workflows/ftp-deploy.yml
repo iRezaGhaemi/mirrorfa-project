@@ -1,0 +1,80 @@
+name: FTP Deploy (mirrorfa host)
+
+# Deploys the static site + WordPress theme zip to the hosting over FTP.
+# Runs on every push to main, or manually via "Run workflow" (probe only by default).
+# Credentials live in repository secrets (FTP_HOST / FTP_USER / FTP_PASSWORD / FTP_PORT)
+# and are never written into the repository.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe = connect + list only (no writes), deploy = upload files"
+        type: choice
+        options:
+          - probe
+          - deploy
+        default: probe
+        required: false
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  ftp:
+    name: Probe & deploy to host
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check FTP secrets
+        id: creds
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=FTP secrets missing::Add FTP_HOST, FTP_USER, FTP_PASSWORD (optionally FTP_PORT) under Settings -> Secrets and variables -> Actions. Nothing was uploaded."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Probe: connect + list (no writes)"
+        if: steps.creds.outputs.configured == 'true'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_MODE: probe
+        run: node scripts/ftp-deploy.js
+
+      - name: "Deploy: upload static site + theme zip"
+        if: steps.creds.outputs.configured == 'true' && (github.event_name == 'push' || github.event.inputs.mode == 'deploy')
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          FTP_MODE: deploy
+        run: node scripts/ftp-deploy.js
