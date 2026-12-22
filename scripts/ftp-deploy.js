@@ -7,8 +7,8 @@
  *   deploy — upload static site files + theme zip to the web root.
  *            Overwrites matching files; NEVER deletes anything.
  *
- * Credentials come from Vercel environment variables (FTP_HOST, FTP_USER,
- * FTP_PASSWORD, FTP_PORT) — never from this repository.
+ * Credentials come from Vercel environment variables — never this repository.
+ * Tries a small matrix of usernames/ports plus SFTP to find a working login.
  */
 "use strict";
 
@@ -18,9 +18,9 @@ const path = require("path");
 
 const MODE = (process.env.FTP_MODE || "probe").trim();
 const HOST = process.env.FTP_HOST || "mirrorfa.com";
-const PORT = parseInt(process.env.FTP_PORT || "21", 10);
-const USER = process.env.FTP_USER;
+const USER_LIST = (process.env.FTP_USER || "arenaai@mirrorfa.com").split(",").map((s) => s.trim()).filter(Boolean);
 const PASS = process.env.FTP_PASSWORD;
+const PORT_LIST = (process.env.FTP_PORT || "21").split(",").map((s) => parseInt(s.trim(), 10)).filter(Boolean);
 
 const ROOT_CANDIDATES = ["public_html", "httpdocs", "htdocs", "www", "web", "webroot"];
 const STATIC_FILES = ["index.html", "favicon.ico", "favicon-32.png", "apple-touch-icon.png"];
@@ -49,31 +49,52 @@ function collectFiles() {
   return items;
 }
 
-async function connect() {
-  if (!USER || !PASS) throw new Error("FTP_USER / FTP_PASSWORD env vars missing");
-  const attempts = [
-    { label: "plain ftp", secure: false, port: PORT },
-    { label: "explicit ftps", secure: "explicit", port: PORT },
-    { label: "implicit ftps", secure: "implicit", port: 990 },
-  ];
-  let lastErr = null;
-  for (const a of attempts) {
-    const client = new ftp.Client(30000);
+/** Try plain then explicit-FTPS for one (user, port). Returns connected client or null. */
+async function tryFtp(user, port) {
+  for (const [label, secure] of [["plain", false], ["explicit-ftps", "explicit"]]) {
+    const client = new ftp.Client(20000);
     try {
-      await client.access({ host: HOST, user: USER, password: PASS, port: a.port, secure: a.secure });
-      log(`connected via ${a.label} -> ${HOST}:${a.port}`);
-      client.ftp.verbose = false;
+      await client.access({ host: HOST, user, password: PASS, port, secure });
+      log(`CONNECTED via ${label} user=${user} port=${port}`);
       return client;
     } catch (err) {
-      lastErr = err;
-      log(`attempt ${a.label} failed: ${err.message}`);
+      const msg = String(err && err.message);
+      log(`attempt ${label} user=${user} port=${port} -> ${msg}`);
       try { client.close(); } catch (_) { /* ignore */ }
+      if (/530|532|authentication|login/i.test(msg)) return null; // same creds on TLS won't help
     }
   }
-  throw lastErr || new Error("all connection modes failed");
+  return null;
 }
 
-async function detectRoot(client) {
+/** SFTP fallback on port 22 using ssh2. Returns { conn, sftp } or null. */
+async function trySftp(user) {
+  let Client;
+  try {
+    ({ Client } = require("ssh2"));
+  } catch (_) {
+    log("ssh2 not installed, skipping SFTP");
+    return null;
+  }
+  const conn = new Client();
+  try {
+    await new Promise((resolve, reject) => {
+      conn.on("ready", resolve).on("error", reject).connect({
+        host: HOST, port: 22, username: user, password: PASS,
+        readyTimeout: 15000, attempts: 1,
+      });
+    });
+    const sftp = await new Promise((resolve, reject) => conn.sftp((err, s) => (err ? reject(err) : resolve(s))));
+    log(`CONNECTED via sftp user=${user} port=22`);
+    return { conn, sftp };
+  } catch (err) {
+    log(`attempt sftp user=${user} -> ${err.message}`);
+    try { conn.end(); } catch (_) { /* ignore */ }
+    return null;
+  }
+}
+
+async function detectRootFtp(client) {
   for (const cand of ROOT_CANDIDATES) {
     try {
       await client.send("CWD", "/" + cand);
@@ -86,16 +107,14 @@ async function detectRoot(client) {
   return "/";
 }
 
-async function listAndLog(client, label) {
+async function listAndLogFtp(client, label) {
   const list = await client.list();
   log(`--- listing ${label} (${list.length} entries) ---`);
-  for (const e of list) {
-    log(`  ${e.isDirectory() ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
-  }
+  for (const e of list) log(`  ${e.isDirectory() ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
   return list;
 }
 
-async function uploadAll(client, items) {
+async function uploadAllFtp(client, items) {
   log(`=== DEPLOY: ${items.length} files ===`);
   let ok = 0;
   for (const item of items) {
@@ -110,28 +129,102 @@ async function uploadAll(client, items) {
   log(`=== DEPLOY DONE: ${ok}/${items.length} ===`);
 }
 
-async function main() {
-  log(`MODE=${MODE} HOST=${HOST}:${PORT} USER=${USER}`);
-  const client = await connect();
-  try {
-    const root = await detectRoot(client);
-    const before = await listAndLog(client, `${root} (before)`);
+// ---------------- SFTP helpers ----------------
+function sftpMkdirP(sftp, absPath) {
+  return new Promise((resolve) => {
+    const parts = absPath.split("/").filter(Boolean);
+    let i = 0;
+    const next = () => {
+      if (i >= parts.length) return resolve();
+      const cur = "/" + parts.slice(0, ++i).join("/");
+      sftp.stat(cur, (err) => {
+        if (err) sftp.mkdir(cur, () => next());
+        else next();
+      });
+    };
+    next();
+  });
+}
 
-    if (MODE === "probe") {
-      const hasIndex = before.find((e) => e.name === "index.html");
-      log(hasIndex ? `existing index.html: ${hasIndex.size} bytes` : "no index.html at root yet");
-      log("PROBE OK — no files written.");
+function sftpList(sftp, dir) {
+  return new Promise((resolve, reject) => sftp.readdir(dir, (err, list) => (err ? reject(err) : resolve(list))));
+}
+
+async function main() {
+  log(`MODE=${MODE} HOST=${HOST} users=[${USER_LIST.join(" | ")}] ports=[${PORT_LIST.join(",")}]`);
+  if (!PASS) throw new Error("FTP_PASSWORD env missing");
+
+  // ---- connect (FTP matrix first, then SFTP)
+  let client = null;
+  let sftpBundle = null;
+  let loginUser = null;
+  outer: for (const user of USER_LIST) {
+    for (const port of PORT_LIST) {
+      client = await tryFtp(user, port);
+      if (client) { loginUser = user; break outer; }
+    }
+  }
+  if (!client) {
+    for (const user of USER_LIST) {
+      sftpBundle = await trySftp(user);
+      if (sftpBundle) { loginUser = user; break; }
+    }
+  }
+  if (!client && !sftpBundle) throw new Error("all connection attempts failed (see log above)");
+
+  try {
+    if (client) {
+      const root = await detectRootFtp(client);
+      const before = await listAndLogFtp(client, `${root} (before)`);
+      if (MODE === "probe") {
+        const hasIndex = before.find((e) => e.name === "index.html");
+        log(hasIndex ? `existing index.html: ${hasIndex.size} bytes` : "no index.html at root yet");
+        log("PROBE OK — no files written.");
+        return;
+      }
+      if (MODE !== "deploy") throw new Error(`unknown FTP_MODE: ${MODE}`);
+      await uploadAllFtp(client, collectFiles());
+      await listAndLogFtp(client, `${root} (after deploy)`);
+      log("DEPLOY OK");
       return;
     }
 
+    // SFTP path
+    const { sftp } = sftpBundle;
+    let root = "/";
+    for (const cand of ROOT_CANDIDATES) {
+      try {
+        await new Promise((res, rej) => sftp.stat("/" + cand, (e) => (e ? rej(e) : res())));
+        root = "/" + cand;
+        break;
+      } catch (_) { /* next */ }
+    }
+    log(`web root: ${root}`);
+    const entries = await sftpList(sftp, root);
+    log(`--- listing ${root} (${entries.length} entries) ---`);
+    for (const e of entries) log(`  ${e.isDirectory() ? "d" : "-"} ${String(e.attrs.size).padStart(10)} ${e.filename}`);
+
+    if (MODE === "probe") {
+      log("PROBE OK — no files written.");
+      return;
+    }
     if (MODE !== "deploy") throw new Error(`unknown FTP_MODE: ${MODE}`);
 
     const items = collectFiles();
-    await uploadAll(client, items);
-    await listAndLog(client, `${root} (after deploy)`);
+    log(`=== DEPLOY: ${items.length} files ===`);
+    let ok = 0;
+    for (const item of items) {
+      const abs = root.replace(/\/$/, "") + "/" + item.remote;
+      await sftpMkdirP(sftp, path.posix.dirname(abs));
+      await new Promise((res, rej) => sftp.fastPut(item.local, abs, (e) => (e ? rej(e) : res())));
+      ok += 1;
+      log(`  uploaded ${item.remote} (${fs.statSync(item.local).size} bytes)`);
+    }
+    log(`=== DEPLOY DONE: ${ok}/${items.length} ===`);
     log("DEPLOY OK");
   } finally {
-    try { client.close(); } catch (_) { /* ignore */ }
+    try { if (client) client.close(); } catch (_) { /* ignore */ }
+    try { if (sftpBundle) { sftpBundle.sftp.end(); sftpBundle.conn.end(); } } catch (_) { /* ignore */ }
   }
 }
 
