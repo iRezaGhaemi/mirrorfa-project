@@ -1,0 +1,81 @@
+name: WP Setup (mirrorfa host)
+
+# Manual-only: installs WordPress core + the MIRRORFA theme over FTP.
+# mode=core  → uploads everything but leaves the static site serving at "/"
+#              (root index.php and .htaccess untouched); /wp-admin/ becomes
+#              the WordPress setup wizard.
+# mode=full  → also performs the switch: WP's index.php + standard WP
+#              .htaccess overwrite the two static switch files, so "/" runs
+#              WordPress.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "core = WP + theme, static site keeps serving; full = switch / to WordPress"
+        type: choice
+        options:
+          - core
+          - full
+        default: core
+        required: true
+
+concurrency:
+  group: wp-setup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  wp:
+    name: WordPress setup over FTP
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check FTP secrets
+        id: creds
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if [ -z "$FTP_HOST" ] || [ -z "$FTP_USER" ] || [ -z "$FTP_PASSWORD" ]; then
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=FTP secrets missing::Add FTP_HOST, FTP_USER, FTP_PASSWORD (optionally FTP_PORT) under Settings -> Secrets and variables -> Actions."
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: "Run WordPress setup"
+        if: steps.creds.outputs.configured == 'true'
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_PORT: ${{ secrets.FTP_PORT }}
+          WP_MODE: ${{ inputs.mode }}
+          DB_NAME: ${{ secrets.DB_NAME }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          DB_HOST: ${{ secrets.DB_HOST }}
+        run: |
+          set +e
+          output=$(node scripts/wp-setup.js 2>&1)
+          rc=$?
+          printf '%s\n' "$output"
+          encoded=$(printf '%s' "$output" | python3 -c 'import sys; s=sys.stdin.read(); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A"), end="")')
+          echo "::notice title=wp-setup (${{ inputs.mode }})::$encoded"
+          exit $rc
