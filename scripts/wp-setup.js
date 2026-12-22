@@ -171,19 +171,47 @@ function collectItems() {
 }
 
 // ---------------------------------------------------------------- upload
-async function uploadAll(client, items, root) {
-  log(`=== UPLOAD: ${items.length} files (mode=${MODE}, root=${root}) ===`);
-  let ok = 0;
+async function ensureDirs(client, items, root) {
+  const dirs = new Set();
   for (const item of items) {
-    const dir = path.posix.dirname(item.remote);
-    await client.send(`CWD ${root}`);
-    if (dir && dir !== ".") await client.ensureDir(dir);
-    const size = fs.statSync(item.local).size;
-    await client.upload(item.local, path.posix.basename(item.remote));
-    ok += 1;
-    if (ok % 50 === 0 || ok === items.length) log(`  progress ${ok}/${items.length}`);
+    const d = path.posix.dirname(item.remote);
+    if (d && d !== ".") dirs.add(d);
   }
-  log(`=== UPLOAD DONE: ${ok}/${items.length} ===`);
+  const sorted = [...dirs].sort(); // parents before children
+  for (const d of sorted) {
+    await client.send(`CWD ${root}`);
+    await client.ensureDir(d);
+  }
+  log(`prepared ${sorted.length} directories`);
+}
+
+async function uploadParallel(items, root, workers) {
+  const n = Math.max(1, Math.min(workers, items.length));
+  const buckets = Array.from({ length: n }, () => []);
+  items.forEach((item, i) => buckets[i % n].push(item));
+  log(`=== UPLOAD: ${items.length} files via ${n} parallel connections (mode=${MODE}, root=${root}) ===`);
+  let done = 0;
+  const counts = await Promise.all(
+    buckets.map(async (bucket, idx) => {
+      const client = await connect();
+      let ok = 0;
+      try {
+        await client.send(`CWD ${root}`);
+        for (const item of bucket) {
+          await client.upload(item.local, item.remote);
+          ok += 1;
+          done += 1;
+          if (done % 300 === 0) log(`  progress ${done}/${items.length}`);
+        }
+        log(`  worker ${idx + 1}: ${ok}/${bucket.length}`);
+        return ok;
+      } finally {
+        try { client.close(); } catch (_) { /* ignore */ }
+      }
+    })
+  );
+  const total = counts.reduce((a, b) => a + b, 0);
+  log(`=== UPLOAD DONE: ${total}/${items.length} ===`);
 }
 
 async function main() {
@@ -192,16 +220,24 @@ async function main() {
   const version = ensureWpCore();
   const items = collectItems();
   const client = await connect();
+  let root;
   try {
-    const root = await detectRoot(client);
-    await uploadAll(client, items, root);
-    await client.send(`CWD ${root}`);
-    const after = await client.list();
+    root = await detectRoot(client);
+    await ensureDirs(client, items, root);
+  } finally {
+    try { client.close(); } catch (_) { /* ignore */ }
+  }
+  const parallel = parseInt(process.env.WP_PARALLEL || "6", 10);
+  await uploadParallel(items, root, Number.isFinite(parallel) ? parallel : 6);
+  const verify = await connect();
+  try {
+    await verify.send(`CWD ${root}`);
+    const after = await verify.list();
     log(`--- root after upload (${after.length} entries) ---`);
     for (const e of after) log(`  ${e.isDirectory ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
     try {
-      await client.send(`CWD ${root}/${THEME_REMOTE}`);
-      const theme = await client.list();
+      await verify.send(`CWD ${root}/${THEME_REMOTE}`);
+      const theme = await verify.list();
       log(`--- ${THEME_REMOTE} (${theme.length} entries) ---`);
       for (const e of theme) log(`  ${e.isDirectory ? "d" : "-"} ${String(e.size).padStart(10)} ${e.name}`);
     } catch (err) {
@@ -214,7 +250,7 @@ async function main() {
       log("switch done — open https://mirrorfa.com/ to run the WordPress installer");
     }
   } finally {
-    try { client.close(); } catch (_) { /* ignore */ }
+    try { verify.close(); } catch (_) { /* ignore */ }
   }
 }
 
