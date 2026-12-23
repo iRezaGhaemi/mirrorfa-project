@@ -273,7 +273,7 @@ async function main() {
     fs.writeFileSync(f, php);
     await client.send(`CWD ${root}`);
     await client.ensureDir("wp-content/mu-plugins");
-    await client.uploadFile(f, "mirrorfa-activate.php");
+    await client.upload(f, "mirrorfa-activate.php");
     try { client.close(); } catch (_) { /* ignore */ }
     log("uploaded wp-content/mu-plugins/mirrorfa-activate.php — load any site page to activate");
     stage("activate-uploaded");
