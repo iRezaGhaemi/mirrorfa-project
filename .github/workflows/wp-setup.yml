@@ -18,6 +18,7 @@ on:
           - core
           - full
           - doctor
+          - activate
         default: core
         required: true
 
