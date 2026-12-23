@@ -57,6 +57,13 @@ RewriteRule . /index.php [L]
 
 const log = (...a) => console.log("[wp-setup]", ...a);
 
+// Stage markers are emitted as raw workflow commands so they show up as live
+// annotations while the job is still running (the wrapper uses tee).
+function stage(name) {
+  log(`STAGE: ${name}`);
+  console.log(`::notice title=wp-setup stage::${name}`);
+}
+
 // ---------------------------------------------------------------- connection
 async function tryFtp(user, port) {
   for (const [label, secure] of [["plain", false], ["explicit-ftps", "explicit"]]) {
@@ -104,8 +111,11 @@ function ensureWpCore() {
   fs.rmSync(WP_DL_DIR, { recursive: true, force: true });
   fs.mkdirSync(WP_DL_DIR, { recursive: true });
   log("downloading WordPress core from wordpress.org/latest.zip ...");
-  execSync(`curl -fsSL --max-time 300 -o ${WP_DL_DIR}/wp.zip https://wordpress.org/latest.zip`, { stdio: "pipe" });
-  execSync(`unzip -q ${WP_DL_DIR}/wp.zip -d ${WP_DL_DIR}`, { stdio: "pipe" });
+  stage("download-start");
+  execSync(`curl -fsSL --max-time 300 -o ${WP_DL_DIR}/wp.zip https://wordpress.org/latest.zip`, { stdio: "pipe", timeout: 310000 });
+  stage("download-done");
+  execSync(`unzip -q ${WP_DL_DIR}/wp.zip -d ${WP_DL_DIR}`, { stdio: "pipe", timeout: 120000 });
+  stage("extract-done");
   if (!fs.existsSync(`${WP_ROOT}/wp-load.php`) || !fs.existsSync(`${WP_ROOT}/wp-admin`)) {
     throw new Error("downloaded WordPress core looks invalid");
   }
@@ -218,7 +228,9 @@ async function main() {
   log(`WP_MODE=${MODE} HOST=${HOST}`);
   if (MODE !== "core" && MODE !== "full") throw new Error(`unknown WP_MODE: ${MODE}`);
   const version = ensureWpCore();
+  stage("core-ready");
   const client = await connect();
+  stage("connected");
   let root;
   let items;
   try {
@@ -229,11 +241,14 @@ async function main() {
     if (switchOnly) log("WordPress core already present — uploading switch files only");
     items = collectItems({ switchOnly });
     await ensureDirs(client, items, root);
+    stage(`collected-${items.length}-items`);
   } finally {
     try { client.close(); } catch (_) { /* ignore */ }
   }
   const parallel = parseInt(process.env.WP_PARALLEL || "6", 10);
+  stage("upload-start");
   await uploadParallel(items, root, Number.isFinite(parallel) ? parallel : 6);
+  stage("upload-done");
   const verify = await connect();
   try {
     await verify.send(`CWD ${root}`);
@@ -249,6 +264,7 @@ async function main() {
       log(`theme dir listing failed: ${err.message}`);
     }
     log(`WP_SETUP OK (WordPress ${version}, mode=${MODE})`);
+    stage("done");
     if (MODE === "core") {
       log("static site untouched at / — WordPress ready at /wp-admin/ (setup wizard)");
     } else {
