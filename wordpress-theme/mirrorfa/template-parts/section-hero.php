@@ -111,7 +111,7 @@
             ?>
           <div class="m-chip" style="padding:8px 6px;">
             <span><?php echo esc_html( $mf_stat_label ); ?></span>
-            <b class="mono <?php echo esc_attr( $mf_stat_class ); ?>"><?php echo esc_html( $mf_stat_value ); ?></b>
+            <b class="mono <?php echo esc_attr( $mf_stat_class ); ?>"<?php echo 0 === $mf_si ? ' id="hero-wr"' : ''; ?>><?php echo esc_html( $mf_stat_value ); ?></b>
           </div>
           <?php endforeach; ?>
         </div>

@@ -560,7 +560,11 @@ class Mirrorfa_Admin {
 	}
 
 	public function assets( $hook ) {
-		if ( 'toplevel_page_' . self::SLUG !== $hook && 'mirrorfa_page_' . self::SLUG !== $hook ) {
+		// Hook names differ between the top-level and submenu registrations
+		// across WP versions — key off the page param (and the hook as a
+		// fallback) so admin.css/admin.js ALWAYS load on the panel.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( self::SLUG !== $page && false === strpos( (string) $hook, self::SLUG ) ) {
 			return;
 		}
 		wp_enqueue_style( 'mirrorfa-fonts', mf_fonts_url(), array(), null );
