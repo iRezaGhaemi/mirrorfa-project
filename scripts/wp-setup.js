@@ -218,11 +218,16 @@ async function main() {
   log(`WP_MODE=${MODE} HOST=${HOST}`);
   if (MODE !== "core" && MODE !== "full") throw new Error(`unknown WP_MODE: ${MODE}`);
   const version = ensureWpCore();
-  const items = collectItems();
   const client = await connect();
   let root;
+  let items;
   try {
     root = await detectRoot(client);
+    let corePresent = false;
+    try { await client.send("SIZE wp-load.php"); corePresent = true; } catch (_) { /* not there yet */ }
+    const switchOnly = MODE === "full" && corePresent;
+    if (switchOnly) log("WordPress core already present — uploading switch files only");
+    items = collectItems({ switchOnly });
     await ensureDirs(client, items, root);
   } finally {
     try { client.close(); } catch (_) { /* ignore */ }
