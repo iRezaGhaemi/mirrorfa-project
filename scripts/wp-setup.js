@@ -166,6 +166,23 @@ function maybeWpConfig() {
   return { local: f, remote: "wp-config.php" };
 }
 
+function collectSwitchItems() {
+  // WordPress core is already on the host: the switch only writes the two
+  // root files Apache serves before index.html (WP's index.php + WP .htaccess),
+  // plus wp-config.php when DB_* env vars are available (otherwise the browser
+  // setup wizard creates it). No core re-upload, no remote directory creation.
+  const items = [];
+  const idx = path.join(WP_ROOT, "index.php");
+  if (!fs.existsSync(idx)) throw new Error("WP index.php missing from download");
+  items.push({ local: idx, remote: "index.php" });
+  const ht = path.join(os.tmpdir(), "mf-wp-htaccess");
+  fs.writeFileSync(ht, WP_HTACCESS);
+  items.push({ local: ht, remote: ".htaccess" });
+  const cfg = maybeWpConfig();
+  if (cfg) items.push(cfg);
+  return items;
+}
+
 function collectItems() {
   let items = walk(WP_ROOT).filter((i) => !i.remote.startsWith("wp-content/"));
   if (MODE === "core") {
@@ -250,7 +267,7 @@ async function main() {
     try { await client.send("SIZE wp-load.php"); corePresent = true; } catch (_) { /* not there yet */ }
     const switchOnly = MODE === "full" && corePresent;
     if (switchOnly) log("WordPress core already present — uploading switch files only");
-    items = collectItems({ switchOnly });
+    items = switchOnly ? collectSwitchItems() : collectItems();
     await ensureDirs(client, items, root);
     stage(`collected-${items.length}-items`);
   } finally {
