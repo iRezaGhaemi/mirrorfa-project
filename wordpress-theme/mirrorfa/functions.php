@@ -7,7 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MF_VER', '1.0.0' );
+define( 'MF_VER', '1.0.1' );
 define( 'MF_DIR', get_stylesheet_directory() );
 define( 'MF_URI', get_stylesheet_directory_uri() );
 
@@ -42,9 +42,11 @@ require_once MF_DIR . '/inc/admin.php';
  * Front-end assets: original CSS + JS, theme overrides.
  */
 function mf_enqueue_assets() {
-	wp_enqueue_style( 'mirrorfa-fonts', mf_fonts_url(), array(), null );
-	wp_enqueue_style( 'mirrorfa-style', get_stylesheet_uri(), array( 'mirrorfa-fonts' ), MF_VER );
-	wp_enqueue_style( 'mirrorfa-theme', mf_asset( 'css/theme.css' ), array( 'mirrorfa-style' ), MF_VER );
+	// The original design system (site.css: @font-face Shazde + full layout)
+	// MUST load — style.css only carries the theme header.
+	wp_enqueue_style( 'mirrorfa-style', get_stylesheet_uri(), array(), MF_VER );
+	wp_enqueue_style( 'mirrorfa-site', mf_asset( 'css/site.css' ), array( 'mirrorfa-style' ), MF_VER );
+	wp_enqueue_style( 'mirrorfa-theme', mf_asset( 'css/theme.css' ), array( 'mirrorfa-site' ), MF_VER );
 
 	wp_enqueue_script( 'mirrorfa-site', mf_asset( 'js/site.js' ), array(), MF_VER, true );
 }

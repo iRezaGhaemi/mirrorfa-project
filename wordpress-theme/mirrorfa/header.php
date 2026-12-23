@@ -19,10 +19,10 @@
 <header class="navbar" id="navbar">
   <div class="container nav-inner">
     <a href="#hero" class="brand" aria-label="MIRRORFA صفحه اصلی">
-      <img src="<?php esc_url( mf_get( 'logo', '', 'general' ) ); ?>" alt="نماد MIRRORFA">
+      <img src="<?php echo esc_url( mf_get( 'logo', '', 'general' ) ); ?>" alt="نماد MIRRORFA">
       <span class="brand-stack">
         <span class="wm">MIRROR<span class="fa-accent">FA</span></span>
-        <?php esc_html( mf_get( 'brand_tagline', '', 'footer' ) ); ?>
+        <?php echo esc_html( mf_get( 'brand_tagline', '', 'footer' ) ); ?>
       </span>
     </a>
 

@@ -249,7 +249,7 @@ async function uploadParallel(items, root, workers) {
 
 async function main() {
   log(`WP_MODE=${MODE} HOST=${HOST}`);
-  if (!["core", "full", "doctor", "activate"].includes(MODE)) throw new Error(`unknown WP_MODE: ${MODE}`);
+  if (!["core", "full", "doctor", "activate", "theme"].includes(MODE)) throw new Error(`unknown WP_MODE: ${MODE}`);
   if (MODE === "activate") {
     // One-time theme activation: upload a self-deleting mu-plugin that calls
     // switch_theme('mirrorfa') before the active theme's functions.php loads.
@@ -278,6 +278,27 @@ async function main() {
     log("uploaded wp-content/mu-plugins/mirrorfa-activate.php — load any site page to activate");
     stage("activate-uploaded");
     log("ACTIVATE OK");
+    return;
+  }
+  if (MODE === "theme") {
+    // Re-upload only the theme directory — fast iteration on design/panel
+    // files without touching WordPress core or the switch files.
+    const client = await connect();
+    stage("connected");
+    const root = await detectRoot(client);
+    const items = walk(THEME_SRC).map((i) => ({ local: i.local, remote: `${THEME_REMOTE}/${i.remote}` }));
+    log(`uploading ${items.length} theme files to ${THEME_REMOTE}`);
+    try {
+      await ensureDirs(client, items, root);
+    } finally {
+      try { client.close(); } catch (_) { /* ignore */ }
+    }
+    stage(`collected-${items.length}-items`);
+    stage("upload-start");
+    await uploadParallel(items, root, 6);
+    stage("upload-done");
+    log(`THEME OK — ${items.length} files uploaded`);
+    stage("theme-uploaded");
     return;
   }
   const version = ensureWpCore();

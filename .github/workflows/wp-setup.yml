@@ -19,6 +19,7 @@ on:
           - full
           - doctor
           - activate
+          - theme
         default: core
         required: true
 
