@@ -226,12 +226,25 @@ async function uploadParallel(items, root, workers) {
   let done = 0;
   const counts = await Promise.all(
     buckets.map(async (bucket, idx) => {
-      const client = await connect();
+      let client = await connect();
       let ok = 0;
       try {
         await client.send(`CWD ${root}`);
         for (const item of bucket) {
-          await client.upload(item.local, item.remote);
+          let uploaded = false;
+          for (let attempt = 1; attempt <= 3 && !uploaded; attempt++) {
+            try {
+              await client.upload(item.local, item.remote);
+              uploaded = true;
+            } catch (err) {
+              log(`  worker ${idx + 1}: ${item.remote} failed (attempt ${attempt}/3): ${err.message}`);
+              if (attempt === 3) throw err;
+              try { client.close(); } catch (_) { /* ignore */ }
+              await new Promise((r) => setTimeout(r, 2000));
+              client = await connect();
+              await client.send(`CWD ${root}`);
+            }
+          }
           ok += 1;
           done += 1;
           if (done % 300 === 0) log(`  progress ${done}/${items.length}`);
