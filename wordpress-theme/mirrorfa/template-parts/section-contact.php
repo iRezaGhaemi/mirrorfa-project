@@ -83,6 +83,11 @@
           </div>
 
           <div class="field">
+            <label for="cf-phone">شماره موبایل (اختیاری — برای دریافت پاسخ پیامکی)</label>
+            <input type="tel" id="cf-phone" dir="ltr" inputmode="numeric" placeholder="09xxxxxxxxx">
+          </div>
+
+          <div class="field">
             <label for="cf-topic">موضوع پیام</label>
             <select id="cf-topic">
               <option value="setup">راهنمایی ثبت‌نام و اتصال حساب</option>

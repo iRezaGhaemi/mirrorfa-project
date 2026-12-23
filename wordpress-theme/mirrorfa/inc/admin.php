@@ -386,6 +386,29 @@ function mf_admin_schema() {
 			),
 		),
 
+		'sms' => array(
+			'title'  => 'پیامک (SMS)',
+			'icon'   => 'sms',
+			'desc'   => 'ارسال خودکار با وب‌سرویس مانوچ (Manooch)',
+			'fields' => array(
+				'api_base'            => array( 'type' => 'url', 'label' => 'آدرس وب‌سرویس (Base URL)', 'desc' => 'پیش‌فرض: https://sms.manooch.site' ),
+				'api_token'           => array( 'type' => 'password', 'label' => 'توکن دسترسی (Bearer Token)' ),
+				'line'                => array( 'type' => 'text', 'label' => 'شماره خط (Line)' ),
+				'sign_key'            => array( 'type' => 'password', 'label' => 'کلید امضای Callback (HMAC SHA-256)' ),
+				'admin_phone'         => array( 'type' => 'text', 'label' => 'شماره موبایل مدیر (دریافت اعلان‌ها)' ),
+				'auto_enabled'        => array( 'type' => 'checkbox', 'label' => 'فعال‌سازی ارسال پیامک خودکار' ),
+				'auto_prereg_on'      => array( 'type' => 'checkbox', 'label' => 'پیش‌ثبت‌نام → پیامک به کاربر' ),
+				'auto_prereg_text'    => array( 'type' => 'textarea', 'label' => 'متن پیامک پیش‌ثبت‌نام (به کاربر)', 'rows' => 3, 'desc' => 'متغیرها: {name} {phone} {ref} {site}' ),
+				'auto_prereg_admin_on'=> array( 'type' => 'checkbox', 'label' => 'پیش‌ثبت‌نام → اعلان به مدیر' ),
+				'auto_prereg_admin_text' => array( 'type' => 'textarea', 'label' => 'متن اعلان پیش‌ثبت‌نام (به مدیر)', 'rows' => 3, 'desc' => 'متغیرها: {name} {phone} {ref}' ),
+				'auto_contact_on'     => array( 'type' => 'checkbox', 'label' => 'فرم تماس → اعلان پیامکی به مدیر' ),
+				'auto_contact_text'   => array( 'type' => 'textarea', 'label' => 'متن اعلان فرم تماس (به مدیر)', 'rows' => 4, 'desc' => 'متغیرها: {name} {contact} {phone} {topic} {message} {site}' ),
+				'auto_reply_on'       => array( 'type' => 'checkbox', 'label' => 'فرم تماس → پاسخ خودکار به کاربر (با شماره)' ),
+				'auto_reply_text'     => array( 'type' => 'textarea', 'label' => 'متن پاسخ خودکار', 'rows' => 3, 'desc' => 'متغیرها: {name} {topic} {site}' ),
+				'inbox'               => array( 'type' => 'inbox', 'label' => 'پیامک‌های دریافتی و وضعیت ارسال' ),
+			),
+		),
+
 		'footer' => array(
 			'title'  => 'فوتر (پاورقی)',
 			'icon'   => 'layout',
@@ -501,6 +524,12 @@ function mf_admin_groups() {
 			array( 'key' => 'copyright', 'title' => 'کپی‌رایت', 'fields' => array( 'copy_year', 'copyright' ) ),
 		),
 
+		'sms' => array(
+			array( 'key' => 'conn', 'title' => 'اتصال وب‌سرویس', 'fields' => array( 'api_base', 'api_token', 'line', 'sign_key', 'admin_phone' ) ),
+			array( 'key' => 'auto', 'title' => 'پیامک‌های خودکار', 'fields' => array( 'auto_enabled', 'auto_prereg_on', 'auto_prereg_text', 'auto_prereg_admin_on', 'auto_prereg_admin_text', 'auto_contact_on', 'auto_contact_text', 'auto_reply_on', 'auto_reply_text' ) ),
+			array( 'key' => 'state', 'title' => 'دریافتی و وضعیت', 'fields' => array( 'inbox' ) ),
+		),
+
 	);
 }
 
@@ -577,6 +606,8 @@ class Mirrorfa_Admin {
 			array(
 				'addRow'  => 'افزودن ردیف',
 				'delRow'  => 'حذف',
+				'restUrl' => esc_url_raw( rest_url( 'mirrorfa/v1/' ) ),
+				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'up'      => 'بالا',
 				'down'    => 'پایین',
 				'media'   => 'انتخاب تصویر',
@@ -803,6 +834,41 @@ class Mirrorfa_Admin {
 						<div class="mf-media-actions">
 							<button type="button" class="mf-btn mf-btn-small mf-media-pick">بارگذاری ویدئو</button>
 							<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
+						</div>
+					</div>
+					<?php
+					break;
+
+				case 'password':
+					printf(
+						'<input id="%1$s" name="%2$s" type="password" class="mf-input" value="%3$s" autocomplete="new-password">',
+						esc_attr( $id ),
+						esc_attr( $name ),
+						esc_attr( is_scalar( $value ) ? $value : '' )
+					);
+					break;
+
+				case 'inbox':
+					$mf_last  = get_option( 'mirrorfa_sms_last', array() );
+					$mf_inbox = get_option( 'mirrorfa_sms_inbox', array() );
+					$mf_inbox = is_array( $mf_inbox ) ? $mf_inbox : array();
+					?>
+					<div class="mf-inbox">
+						<div class="mf-inbox-row"><b>آدرس بازگشت (Callback) در پنل مانوچ:</b> <span class="mono" dir="ltr"><?php echo esc_html( mf_sms_callback_url() ); ?></span></div>
+						<div class="mf-inbox-row"><b>آخرین ارسال:</b> <?php echo esc_html( is_array( $mf_last ) && $mf_last ? ( ( isset( $mf_last['status'] ) && 'ok' === $mf_last['status'] ) ? 'موفق ✓' : 'خطا ✗' ) . ' — ' . ( isset( $mf_last['msg'] ) ? $mf_last['msg'] : '' ) . ' · ' . ( isset( $mf_last['time'] ) ? $mf_last['time'] : '' ) : '—' ); ?></div>
+						<div class="mf-inbox-row"><button type="button" class="mf-btn mf-btn-small" id="mf-sms-test">ارسال پیامک تست به شماره اعلان</button></div>
+						<div class="mf-inbox-list">
+							<?php if ( ! $mf_inbox ) : ?>
+								<div class="mf-inbox-empty">هنوز پیامک دریافتی ثبت نشده است. پس از تنظیم کلید امضا، پیام‌های ورودی از مسیر بازگشت بالا اینجا نمایش داده می‌شوند.</div>
+							<?php else : ?>
+								<?php foreach ( $mf_inbox as $mf_msg ) : ?>
+									<div class="mf-inbox-item">
+										<span class="t"><?php echo esc_html( isset( $mf_msg['time'] ) ? $mf_msg['time'] : '' ); ?></span>
+										· <b><?php echo esc_html( isset( $mf_msg['from'] ) ? $mf_msg['from'] : '' ); ?></b>
+										<div><?php echo esc_html( isset( $mf_msg['text'] ) ? $mf_msg['text'] : '' ); ?></div>
+									</div>
+								<?php endforeach; ?>
+							<?php endif; ?>
 						</div>
 					</div>
 					<?php

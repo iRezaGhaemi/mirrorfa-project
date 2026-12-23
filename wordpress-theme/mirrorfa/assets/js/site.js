@@ -692,6 +692,22 @@ document.getElementById("contact-form").addEventListener("submit", async (e) => 
     return;
   }
 
+  const phone = (document.getElementById("cf-phone")?.value || "").trim();
+  const topicSel = document.getElementById("cf-topic");
+  const topicText = topicSel.options[topicSel.selectedIndex].text;
+
+  // Theme SMS endpoint — the server decides per panel auto-settings (best effort).
+  let smsSent = false;
+  try {
+    const smsRes = await fetch("/?rest_route=/mirrorfa/v1/sms/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, contact, phone, topic: topicText, message })
+    });
+    const smsJson = await smsRes.json();
+    smsSent = !!(smsRes.ok && smsJson && smsJson.ok && !smsJson.skipped && smsJson.sent > 0);
+  } catch (_) {}
+
   if (SITE_CONFIG.formEndpoint) {
     try {
       const res = await fetch(SITE_CONFIG.formEndpoint, {
@@ -709,6 +725,13 @@ document.getElementById("contact-form").addEventListener("submit", async (e) => 
       msgEl.textContent = "ارسال به سرور انجام نشد. لطفاً مستقیماً از تلگرام یا ایمیل رسمی پیام دهید.";
       return;
     }
+  }
+
+  if (smsSent) {
+    msgEl.className = "form-msg ok";
+    msgEl.textContent = `سپاس ${name}! پیام شما ثبت شد و پیامک اعلان آن برای تیم پشتیبانی ارسال شد.`;
+    e.target.reset();
+    return;
   }
 
   msgEl.className = "form-msg ok";
@@ -844,6 +867,13 @@ if (prForm) {
       list.push(payload);
       localStorage.setItem("mirrorfa_prereg", JSON.stringify(list));
     } catch (_) {}
+
+    // Theme SMS auto-welcome (panel-controlled) — fire and forget.
+    fetch("/?rest_route=/mirrorfa/v1/sms/prereg", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: fname + " " + lname, phone, ref: refCode })
+    }).catch(() => {});
 
     const btn = document.getElementById("pr-submit-btn");
     const origText = btn.textContent;

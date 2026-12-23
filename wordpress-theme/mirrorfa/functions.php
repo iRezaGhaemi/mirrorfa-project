@@ -37,6 +37,7 @@ function mf_fonts_url() {
 require_once MF_DIR . '/inc/options.php';
 require_once MF_DIR . '/inc/defaults.php';
 require_once MF_DIR . '/inc/admin.php';
+require_once MF_DIR . '/inc/sms.php';
 
 /**
  * Front-end assets: original CSS + JS, theme overrides.
