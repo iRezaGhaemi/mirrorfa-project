@@ -40,7 +40,8 @@ const ROOT_CANDIDATES = ["public_html", "httpdocs", "htdocs", "www", "web", "web
 const THEME_SRC = "wordpress-theme/mirrorfa";
 const THEME_REMOTE = "wp-content/themes/mirrorfa";
 const WP_DL_DIR = "/tmp/mf-wp";
-const WP_ROOT = WP_DL_DIR + "/wordpress";
+const WP_VERSION = process.env.WP_VERSION || "7.2";
+let WP_ROOT = WP_DL_DIR + "/wordpress";
 
 const WP_HTACCESS = `# BEGIN WordPress
 <IfModule mod_rewrite.c>
@@ -110,12 +111,17 @@ async function detectRoot(client) {
 function ensureWpCore() {
   fs.rmSync(WP_DL_DIR, { recursive: true, force: true });
   fs.mkdirSync(WP_DL_DIR, { recursive: true });
-  log("downloading WordPress core from wordpress.org/latest.zip ...");
+  log(`downloading WordPress ${WP_VERSION} from the official GitHub mirror ...`);
   stage("download-start");
-  execSync(`curl -fsSL --max-time 300 -o ${WP_DL_DIR}/wp.zip https://wordpress.org/latest.zip`, { stdio: "pipe", timeout: 310000 });
+  const zipUrl = `https://codeload.github.com/WordPress/WordPress/zip/refs/tags/${WP_VERSION}`;
+  execSync(`curl -fsSL --max-time 240 -o ${WP_DL_DIR}/wp.zip "${zipUrl}"`, { stdio: "pipe", timeout: 250000 });
   stage("download-done");
   execSync(`unzip -q ${WP_DL_DIR}/wp.zip -d ${WP_DL_DIR}`, { stdio: "pipe", timeout: 120000 });
   stage("extract-done");
+  const rootDir = [`${WP_DL_DIR}/WordPress-${WP_VERSION}`, `${WP_DL_DIR}/wordpress`]
+    .find((p) => fs.existsSync(`${p}/wp-load.php`));
+  if (!rootDir) throw new Error("extracted WordPress core not found");
+  WP_ROOT = rootDir;
   if (!fs.existsSync(`${WP_ROOT}/wp-load.php`) || !fs.existsSync(`${WP_ROOT}/wp-admin`)) {
     throw new Error("downloaded WordPress core looks invalid");
   }
@@ -226,9 +232,14 @@ async function uploadParallel(items, root, workers) {
 
 async function main() {
   log(`WP_MODE=${MODE} HOST=${HOST}`);
-  if (MODE !== "core" && MODE !== "full") throw new Error(`unknown WP_MODE: ${MODE}`);
+  if (!["core", "full", "doctor"].includes(MODE)) throw new Error(`unknown WP_MODE: ${MODE}`);
   const version = ensureWpCore();
   stage("core-ready");
+  if (MODE === "doctor") {
+    log(`DOCTOR OK — WordPress ${version} download + extract works`);
+    stage("doctor-ok");
+    return;
+  }
   const client = await connect();
   stage("connected");
   let root;
