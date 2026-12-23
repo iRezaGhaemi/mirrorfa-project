@@ -40,7 +40,8 @@ const ROOT_CANDIDATES = ["public_html", "httpdocs", "htdocs", "www", "web", "web
 const THEME_SRC = "wordpress-theme/mirrorfa";
 const THEME_REMOTE = "wp-content/themes/mirrorfa";
 const WP_DL_DIR = "/tmp/mf-wp";
-const WP_ROOT = WP_DL_DIR + "/wordpress";
+const WP_VERSION = process.env.WP_VERSION || "7.2";
+let WP_ROOT = WP_DL_DIR + "/wordpress";
 
 const WP_HTACCESS = `# BEGIN WordPress
 <IfModule mod_rewrite.c>
@@ -56,6 +57,13 @@ RewriteRule . /index.php [L]
 `;
 
 const log = (...a) => console.log("[wp-setup]", ...a);
+
+// Stage markers are emitted as raw workflow commands so they show up as live
+// annotations while the job is still running (the wrapper uses tee).
+function stage(name) {
+  log(`STAGE: ${name}`);
+  console.log(`::notice title=wp-setup stage::${name}`);
+}
 
 // ---------------------------------------------------------------- connection
 async function tryFtp(user, port) {
@@ -103,9 +111,17 @@ async function detectRoot(client) {
 function ensureWpCore() {
   fs.rmSync(WP_DL_DIR, { recursive: true, force: true });
   fs.mkdirSync(WP_DL_DIR, { recursive: true });
-  log("downloading WordPress core from wordpress.org/latest.zip ...");
-  execSync(`curl -fsSL --max-time 300 -o ${WP_DL_DIR}/wp.zip https://wordpress.org/latest.zip`, { stdio: "pipe" });
-  execSync(`unzip -q ${WP_DL_DIR}/wp.zip -d ${WP_DL_DIR}`, { stdio: "pipe" });
+  log(`downloading WordPress ${WP_VERSION} from the official GitHub mirror ...`);
+  stage("download-start");
+  const zipUrl = `https://codeload.github.com/WordPress/WordPress/zip/refs/tags/${WP_VERSION}`;
+  execSync(`curl -fsSL --max-time 240 -o ${WP_DL_DIR}/wp.zip "${zipUrl}"`, { stdio: "pipe", timeout: 250000 });
+  stage("download-done");
+  execSync(`unzip -q ${WP_DL_DIR}/wp.zip -d ${WP_DL_DIR}`, { stdio: "pipe", timeout: 120000 });
+  stage("extract-done");
+  const rootDir = [`${WP_DL_DIR}/WordPress-${WP_VERSION}`, `${WP_DL_DIR}/wordpress`]
+    .find((p) => fs.existsSync(`${p}/wp-load.php`));
+  if (!rootDir) throw new Error("extracted WordPress core not found");
+  WP_ROOT = rootDir;
   if (!fs.existsSync(`${WP_ROOT}/wp-load.php`) || !fs.existsSync(`${WP_ROOT}/wp-admin`)) {
     throw new Error("downloaded WordPress core looks invalid");
   }
@@ -148,6 +164,23 @@ function maybeWpConfig() {
   fs.writeFileSync(f, cfg);
   log("wp-config.php prepared from DB_* env vars");
   return { local: f, remote: "wp-config.php" };
+}
+
+function collectSwitchItems() {
+  // WordPress core is already on the host: the switch only writes the two
+  // root files Apache serves before index.html (WP's index.php + WP .htaccess),
+  // plus wp-config.php when DB_* env vars are available (otherwise the browser
+  // setup wizard creates it). No core re-upload, no remote directory creation.
+  const items = [];
+  const idx = path.join(WP_ROOT, "index.php");
+  if (!fs.existsSync(idx)) throw new Error("WP index.php missing from download");
+  items.push({ local: idx, remote: "index.php" });
+  const ht = path.join(os.tmpdir(), "mf-wp-htaccess");
+  fs.writeFileSync(ht, WP_HTACCESS);
+  items.push({ local: ht, remote: ".htaccess" });
+  const cfg = maybeWpConfig();
+  if (cfg) items.push(cfg);
+  return items;
 }
 
 function collectItems() {
@@ -216,9 +249,16 @@ async function uploadParallel(items, root, workers) {
 
 async function main() {
   log(`WP_MODE=${MODE} HOST=${HOST}`);
-  if (MODE !== "core" && MODE !== "full") throw new Error(`unknown WP_MODE: ${MODE}`);
+  if (!["core", "full", "doctor"].includes(MODE)) throw new Error(`unknown WP_MODE: ${MODE}`);
   const version = ensureWpCore();
+  stage("core-ready");
+  if (MODE === "doctor") {
+    log(`DOCTOR OK — WordPress ${version} download + extract works`);
+    stage("doctor-ok");
+    return;
+  }
   const client = await connect();
+  stage("connected");
   let root;
   let items;
   try {
@@ -227,13 +267,16 @@ async function main() {
     try { await client.send("SIZE wp-load.php"); corePresent = true; } catch (_) { /* not there yet */ }
     const switchOnly = MODE === "full" && corePresent;
     if (switchOnly) log("WordPress core already present — uploading switch files only");
-    items = collectItems({ switchOnly });
+    items = switchOnly ? collectSwitchItems() : collectItems();
     await ensureDirs(client, items, root);
+    stage(`collected-${items.length}-items`);
   } finally {
     try { client.close(); } catch (_) { /* ignore */ }
   }
   const parallel = parseInt(process.env.WP_PARALLEL || "6", 10);
+  stage("upload-start");
   await uploadParallel(items, root, Number.isFinite(parallel) ? parallel : 6);
+  stage("upload-done");
   const verify = await connect();
   try {
     await verify.send(`CWD ${root}`);
@@ -249,6 +292,7 @@ async function main() {
       log(`theme dir listing failed: ${err.message}`);
     }
     log(`WP_SETUP OK (WordPress ${version}, mode=${MODE})`);
+    stage("done");
     if (MODE === "core") {
       log("static site untouched at / — WordPress ready at /wp-admin/ (setup wizard)");
     } else {

@@ -12,11 +12,12 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "core = WP + theme, static site keeps serving; full = switch / to WordPress"
+        description: "core = WP + theme, static site keeps serving; full = switch / to WordPress; doctor = download test only"
         type: choice
         options:
           - core
           - full
+          - doctor
         default: core
         required: true
 
@@ -72,10 +73,8 @@ jobs:
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
           DB_HOST: ${{ secrets.DB_HOST }}
         run: |
-          set +e
-          output=$(node scripts/wp-setup.js 2>&1)
-          rc=$?
-          printf '%s\n' "$output"
-          encoded=$(printf '%s' "$output" | python3 -c 'import sys; s=sys.stdin.read(); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A"), end="")')
-          echo "::notice title=wp-setup (${{ inputs.mode }})::$encoded"
+          timeout --signal=TERM --kill-after=60 3000 node scripts/wp-setup.js 2>&1 | tee /tmp/wp-setup-out.txt
+          rc=${PIPESTATUS[0]}
+          encoded=$(python3 -c 'import sys; s=open("/tmp/wp-setup-out.txt", errors="replace").read(); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A"), end="")')
+          echo "::notice title=wp-setup (${{ inputs.mode }}) rc=$rc::$encoded"
           exit $rc
