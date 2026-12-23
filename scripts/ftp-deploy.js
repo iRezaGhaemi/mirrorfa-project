@@ -193,7 +193,15 @@ async function main() {
         return;
       }
       if (MODE !== "deploy") throw new Error(`unknown FTP_MODE: ${MODE}`);
-      await uploadAllFtp(client, collectFiles(), root);
+      let items = collectFiles();
+      let wpOwned = false;
+      try { await client.send(`CWD ${root}`); await client.send("SIZE wp-load.php"); wpOwned = true; } catch (_) { /* static host */ }
+      if (wpOwned) {
+        // WordPress serves "/" now — never overwrite its index.php or .htaccess.
+        items = items.filter((i) => i.remote !== ".htaccess" && i.remote !== "index.php");
+        log("WordPress detected (wp-load.php) — skipping .htaccess and index.php switch files");
+      }
+      await uploadAllFtp(client, items, root);
       await client.send(`CWD ${root}`);
       await listAndLogFtp(client, `${root} (after deploy)`);
       log("DEPLOY OK");
