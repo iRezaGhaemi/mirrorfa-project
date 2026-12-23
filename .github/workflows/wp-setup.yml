@@ -20,6 +20,7 @@ on:
           - doctor
           - activate
           - theme
+          - plugins
         default: core
         required: true
 

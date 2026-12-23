@@ -100,3 +100,22 @@
 		}
 	});
 })(jQuery);
+
+/* SMS test send (panel → theme REST endpoint, admin-only) */
+document.addEventListener("click", function (e) {
+  if (!e.target || e.target.id !== "mf-sms-test") return;
+  var phoneInput = document.querySelector('input[name="mirrorfa[sms][admin_phone]"]');
+  var phone = phoneInput ? phoneInput.value.trim() : "";
+  if (!phone) { alert("ابتدا شماره موبایل مدیر را در همین صفحه وارد و ذخیره کنید."); return; }
+  var btn = e.target;
+  btn.disabled = true;
+  fetch(MirrorfaAdmin.restUrl + "sms/test", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-WP-Nonce": MirrorfaAdmin.nonce },
+    body: JSON.stringify({ phone: phone, text: "تست پیامک MIRRORFA — اتصال وب‌سرویس پیامک سالم است." })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    btn.disabled = false;
+    if (j && j.ok) alert("پیامک تست ارسال شد." + (j.cost ? "\nهزینه: " + j.cost : ""));
+    else alert("ارسال نشد: " + (j && j.error ? j.error : "خطای ناشناخته"));
+  }).catch(function () { btn.disabled = false; alert("خطا در ارتباط با سرور سایت."); });
+});
