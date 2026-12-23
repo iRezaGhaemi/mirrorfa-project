@@ -568,9 +568,9 @@ class Mirrorfa_Admin {
 			return;
 		}
 		wp_enqueue_style( 'mirrorfa-fonts', mf_fonts_url(), array(), null );
-		wp_enqueue_style( 'mirrorfa-admin', mf_asset( 'css/admin.css' ), array( 'mirrorfa-fonts' ), MF_VER );
+		wp_enqueue_style( 'mirrorfa-admin', mf_asset( 'assets/css/admin.css' ), array( 'mirrorfa-fonts' ), MF_VER );
 		wp_enqueue_media();
-		wp_enqueue_script( 'mirrorfa-admin', mf_asset( 'js/admin.js' ), array( 'jquery' ), MF_VER, true );
+		wp_enqueue_script( 'mirrorfa-admin', mf_asset( 'assets/js/admin.js' ), array( 'jquery' ), MF_VER, true );
 		wp_localize_script(
 			'mirrorfa-admin',
 			'MirrorfaAdmin',
