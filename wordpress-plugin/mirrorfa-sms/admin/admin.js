@@ -19,10 +19,10 @@ document.addEventListener("click", function (e) {
   }).catch(function () { btn.disabled = false; alert("خطا در ارتباط با سرور سایت."); });
 });
 
-/* Prereg status change */
+/* Prereg status change (table rows) */
 document.addEventListener("change", function (e) {
   if (!e.target || !e.target.classList.contains("mf-prereg-status")) return;
-  var row = e.target.closest(".mf-prereg-item");
+  var row = e.target.closest("tr[data-id]");
   if (!row) return;
   fetch(MirrorfaSms.restUrl + "prereg/status", {
     method: "POST",
