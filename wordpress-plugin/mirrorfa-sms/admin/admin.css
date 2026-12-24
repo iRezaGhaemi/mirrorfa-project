@@ -1,5 +1,6 @@
 /* MIRRORFA SMS plugin — admin pages */
 
+/* ── Settings page: inbox ─────────────────────────────────────── */
 .mf-inbox { display: flex; flex-direction: column; gap: 10px; max-width: 860px; }
 .mf-inbox-row { background: #f7f9fd; border: 1px solid #d9e2ef; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.9; word-break: break-all; }
 .mf-inbox-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow: auto; }
@@ -8,44 +9,26 @@
 .mf-inbox-empty { color: #64748b; font-size: 13px; padding: 8px 0; line-height: 1.9; }
 .mf-sms-check { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
 
-/* ── Prereg page (Tailwind-style design, custom components) ────── */
-.mf-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 14px 0 18px; }
-.mf-stat-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); transition: box-shadow 0.15s ease, transform 0.15s ease; }
-.mf-stat-card:hover { box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08); transform: translateY(-1px); }
-.mf-stat-primary { background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%); border-color: #4f46e5; color: #fff; }
-.mf-stat-primary .mf-stat-label { color: #c7d2fe; }
-.mf-stat-primary .mf-stat-value { color: #fff; }
-.mf-stat-label { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 500; color: #64748b; }
-.mf-stat-value { margin-top: 6px; font-size: 30px; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; color: #0f172a; }
-.mf-stat-dark { font-size: 26px; }
-.mf-dot { width: 8px; height: 8px; border-radius: 999px; display: inline-block; }
-.mf-dot-new { background: #3b82f6; }
-.mf-dot-contact { background: #f59e0b; }
-.mf-dot-done { background: #10b981; }
-.mf-dot-rej { background: #f43f5e; }
-.mf-table-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); }
-.mf-table-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; }
-.mf-table-title { margin: 0; font-size: 14px; font-weight: 600; color: #0f172a; }
-.mf-table-sub { font-weight: 400; color: #94a3b8; font-size: 12.5px; }
-.mf-btn-ghost { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 6px 14px; font-size: 12.5px; font-weight: 500; color: #334155; text-decoration: none; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05); transition: background 0.15s ease; }
-.mf-btn-ghost:hover { background: #f1f5f9; color: #0f172a; }
-.mf-table-scroll { overflow-x: auto; }
-.mf-table { width: 100%; border-collapse: collapse; min-width: 960px; font-size: 13px; }
-.mf-table thead tr { background: #f8fafc; }
-.mf-table thead th { position: sticky; top: 0; text-align: right; font-size: 12px; font-weight: 600; color: #64748b; padding: 11px 14px; border-bottom: 1px solid #e2e8f0; white-space: nowrap; }
-.mf-table td { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; color: #334155; line-height: 1.9; vertical-align: top; }
-.mf-table tbody tr:nth-child(even) { background: #f8fafc/60; background: rgba(248, 250, 252, 0.6); }
-.mf-table tbody tr:hover { background: #eef2ff; }
-.mf-table tbody tr:last-child td { border-bottom: 0; }
-.mf-cell-num { font-variant-numeric: tabular-nums; white-space: nowrap; color: #64748b; }
-.mf-cell-nowrap { white-space: nowrap; }
-.mf-cell-name { font-weight: 600; color: #0f172a; }
-.mf-cell-ref { font-weight: 600; color: #4f46e5; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.mf-cell-muted { color: #94a3b8; }
-.mf-cell-note { max-width: 230px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #475569; }
-.mf-table-empty { text-align: center; color: #94a3b8; padding: 40px 14px; }
-.mf-badge-ok { display: inline-block; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; border-radius: 999px; padding: 1px 10px; font-size: 11.5px; font-weight: 600; }
-.mf-badge-none { color: #cbd5e1; }
-.mf-prereg-status { font-size: 12.5px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 5px 8px; background: #fff; color: #334155; cursor: pointer; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-.mf-prereg-status:hover { border-color: #c7d2fe; }
-.mf-prereg-status:focus { outline: none; border-color: #818cf8; box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18); }
+/* ── Prereg page (approved mockup): frame, type, status pills ─── */
+#wpbody-content .wrap.mf-prereg-root { margin: 0; max-width: none; padding: 0; }
+#wpbody-content .mf-prereg-root,
+#wpbody-content .mf-prereg-root input,
+#wpbody-content .mf-prereg-root select,
+#wpbody-content .mf-prereg-root button,
+#wpbody-content .mf-prereg-root textarea { font-family: 'Vazirmatn', Tahoma, sans-serif; }
+.mf-prereg-root .num { font-variant-numeric: tabular-nums; }
+.mf-filtered { display: none !important; }
+
+/* Status pill: native select overlays the mockup-styled button */
+.mf-status-wrap { position: relative; display: inline-flex; }
+.mf-status-wrap .mf-prereg-status { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; z-index: 10; cursor: pointer; }
+.mf-status-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.4; transition: background-color 0.15s ease; pointer-events: none; }
+.mf-status-new { background: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+.mf-status-contacted { background: #fffbeb; border-color: #fde68a; color: #b45309; }
+.mf-status-done { background: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.mf-status-rejected { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+.mf-status-wrap:hover .mf-status-new { background: #dbeafe; }
+.mf-status-wrap:hover .mf-status-contacted { background: #fef3c7; }
+.mf-status-wrap:hover .mf-status-done { background: #d1fae5; }
+.mf-status-wrap:hover .mf-status-rejected { background: #ffe4e6; }
+.mf-status-wrap .mf-prereg-status:focus-visible + .mf-status-btn { outline: 2px solid #6366f1; outline-offset: 2px; }
