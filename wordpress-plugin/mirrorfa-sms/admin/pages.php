@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'admin_menu', 'mf_sms_admin_menu' );
 function mf_sms_admin_menu() {
+	// Two fully separate top-level menus: SMS settings and the prereg list.
 	add_menu_page(
 		'پیامک MIRRORFA',
 		'پیامک MIRRORFA',
@@ -18,8 +19,15 @@ function mf_sms_admin_menu() {
 		'dashicons-email-alt',
 		61
 	);
-	add_submenu_page( 'mirrorfa-sms', 'تنظیمات پیامک', 'تنظیمات پیامک', 'manage_options', 'mirrorfa-sms', 'mf_sms_settings_page' );
-	add_submenu_page( 'mirrorfa-sms', 'پیش‌ثبت‌نام‌ها', 'پیش‌ثبت‌نام‌ها', 'manage_options', 'mirrorfa-sms-prereg', 'mf_sms_prereg_page' );
+	add_menu_page(
+		'پیش‌ثبت‌نام‌ها',
+		'پیش‌ثبت‌نام‌ها',
+		'manage_options',
+		'mirrorfa-prereg',
+		'mf_sms_prereg_page',
+		'dashicons-admin-users',
+		62
+	);
 }
 
 add_action( 'admin_enqueue_scripts', 'mf_sms_admin_assets' );
@@ -187,29 +195,73 @@ function mf_sms_prereg_page() {
 	?>
 	<div class="wrap">
 		<h1>پیش‌ثبت‌نام‌ها</h1>
-		<div class="mf-inbox">
-			<div class="mf-inbox-row"><b>کل: <?php echo (int) $total; ?></b> · جدید: <?php echo (int) $stat['new']; ?> · تماس گرفته: <?php echo (int) $stat['contacted']; ?> · انجام شده: <?php echo (int) $stat['done']; ?> · رد شده: <?php echo (int) $stat['rejected']; ?> · نمایش ۳۰۰ ردیف آخر · <a href="<?php echo $export; ?>">خروجی CSV (اکسل)</a></div>
-			<?php if ( empty( $rows ) ) : ?>
-				<div class="mf-inbox-empty">هنوز پیش‌ثبت‌نامی ثبت نشده است. پس از ثبت فرم پیش‌ثبت‌نام در سایت، اینجا نمایش داده می‌شود.</div>
-			<?php else : ?>
-				<div class="mf-inbox-list">
-					<?php foreach ( $rows as $r ) : ?>
-						<div class="mf-prereg-item" data-id="<?php echo (int) $r->id; ?>">
-							<div class="t">#<?php echo (int) $r->id; ?> · <?php echo esc_html( $r->created_at ); ?> · کد: <b><?php echo esc_html( $r->ref ); ?></b><?php echo $r->sms ? ' · پیامک خوش‌آمد ارسال شد' : ''; ?></div>
-							<div><b><?php echo esc_html( $r->name ); ?></b> — <span dir="ltr"><?php echo esc_html( $r->phone ); ?></span><?php echo $r->handle ? ' · آیدی: ' . esc_html( $r->handle ) : ''; ?><?php echo $r->budget ? ' · بودجه: ' . esc_html( $r->budget ) : ''; ?><?php echo $r->exp ? ' · سوابق: ' . esc_html( $r->exp ) : ''; ?></div>
-							<?php if ( $r->note ) : ?>
-								<div class="note">یادداشت: <?php echo esc_html( $r->note ); ?></div>
-							<?php endif; ?>
-							<div class="st"><select class="mf-prereg-status" aria-label="وضعیت">
-								<?php foreach ( $labels as $v => $l ) : ?>
-									<option value="<?php echo esc_attr( $v ); ?>"<?php selected( $r->status, $v ); ?>><?php echo esc_html( $l ); ?></option>
-								<?php endforeach; ?>
-							</select></div>
-						</div>
-					<?php endforeach; ?>
-				</div>
-			<?php endif; ?>
+
+		<div class="mf-prereg-bar">
+			<span class="mf-chip"><b>کل: <?php echo (int) $total; ?></b></span>
+			<span class="mf-chip mf-chip-new">جدید: <?php echo (int) $stat['new']; ?></span>
+			<span class="mf-chip mf-chip-contact">تماس گرفته: <?php echo (int) $stat['contacted']; ?></span>
+			<span class="mf-chip mf-chip-done">انجام شده: <?php echo (int) $stat['done']; ?></span>
+			<span class="mf-chip mf-chip-rej">رد شده: <?php echo (int) $stat['rejected']; ?></span>
+			<a class="button button-secondary mf-export" href="<?php echo $export; ?>">خروجی CSV (اکسل)</a>
 		</div>
+
+		<div class="mf-prereg-scroll">
+			<table class="mf-prereg-table">
+				<thead>
+					<tr>
+						<th>#</th>
+						<th>تاریخ</th>
+						<th>نام</th>
+						<th>شماره</th>
+						<th>کد پیگیری</th>
+						<th>جزئیات</th>
+						<th>یادداشت</th>
+						<th>پیامک</th>
+						<th>وضعیت</th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php if ( empty( $rows ) ) : ?>
+						<tr><td colspan="9" class="mf-empty">هنوز پیش‌ثبت‌نامی ثبت نشده است. پس از ثبت فرم پیش‌ثبت‌نام در سایت، اینجا نمایش داده می‌شود.</td></tr>
+					<?php else : ?>
+						<?php foreach ( $rows as $r ) : ?>
+							<tr data-id="<?php echo (int) $r->id; ?>">
+								<td class="num"><?php echo (int) $r->id; ?></td>
+								<td class="nowrap"><?php echo esc_html( $r->created_at ); ?></td>
+								<td><b><?php echo esc_html( $r->name ); ?></b></td>
+								<td class="num" dir="ltr"><?php echo esc_html( $r->phone ); ?></td>
+								<td class="num ref"><b><?php echo esc_html( $r->ref ); ?></b></td>
+								<td class="muted">
+									<?php
+									$bits = array();
+									if ( $r->handle ) {
+										$bits[] = 'آیدی: ' . $r->handle;
+									}
+									if ( $r->budget ) {
+										$bits[] = 'بودجه: ' . $r->budget;
+									}
+									if ( $r->exp ) {
+										$bits[] = 'سوابق: ' . $r->exp;
+									}
+									echo $bits ? esc_html( implode( ' · ', $bits ) ) : '—';
+									?>
+								</td>
+								<td class="note-cell" title="<?php echo esc_attr( $r->note ); ?>"><?php echo $r->note ? esc_html( $r->note ) : '—'; ?></td>
+								<td><?php echo $r->sms ? '<span class="mf-yes">ارسال شد</span>' : '<span class="mf-no">—</span>'; ?></td>
+								<td>
+									<select class="mf-prereg-status" aria-label="وضعیت">
+										<?php foreach ( $labels as $v => $l ) : ?>
+											<option value="<?php echo esc_attr( $v ); ?>"<?php selected( $r->status, $v ); ?>><?php echo esc_html( $l ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					<?php endif; ?>
+				</tbody>
+			</table>
+		</div>
+		<p class="description">نمایش ۳۰۰ ردیف آخر · با تغییر منوی «وضعیت»، وضعیت هر ردیف بی‌درنگ ذخیره می‌شود.</p>
 	</div>
 	<?php
 }
