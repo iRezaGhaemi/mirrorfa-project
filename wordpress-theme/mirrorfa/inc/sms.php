@@ -8,6 +8,7 @@
  *   POST /sms/prereg   — pre-registration auto messages (public, throttled)
  *   POST /sms/contact  — contact-form alert + optional auto-reply (public, throttled)
  *   POST /sms/test     — panel test send (admins only)
+ *   POST /prereg/status, GET /prereg/export — panel prereg list (admins only)
  *   POST /sms/callback — inbound webhook, HMAC-SHA256 via X-Manooch-Signature
  *
  * All credentials (token, line, signing key) live only in wp_options via the
@@ -172,8 +173,109 @@ function mf_sms_register_routes() {
 		'callback'            => 'mf_sms_cb_test',
 		'permission_callback' => 'mf_sms_cb_test_auth',
 	) );
+	register_rest_route( 'mirrorfa/v1', '/prereg/status', array(
+		'methods'             => 'POST',
+		'callback'            => 'mf_sms_cb_prereg_status',
+		'permission_callback' => 'mf_sms_cb_test_auth',
+	) );
+	register_rest_route( 'mirrorfa/v1', '/prereg/export', array(
+		'methods'             => 'GET',
+		'callback'            => 'mf_sms_cb_prereg_export',
+		'permission_callback' => 'mf_sms_cb_test_auth',
+	) );
 }
 add_action( 'rest_api_init', 'mf_sms_register_routes' );
+
+/* ------------------------------------------------- prereg list (panel) */
+
+/** Create the preregistrations table once (dbDelta, version-guarded). */
+add_action( 'init', 'mf_prereg_ensure_table', 1 );
+function mf_prereg_ensure_table() {
+	if ( '1.0' === get_option( 'mirrorfa_prereg_dbver' ) ) {
+		return;
+	}
+	global $wpdb;
+	require_once ABSPATH . 'wp-admin/includes/upgrade.php';
+	$t = $wpdb->prefix . 'mirrorfa_prereg';
+	dbDelta(
+		"CREATE TABLE {$t} (
+		id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+		created_at DATETIME NULL DEFAULT NULL,
+		ref VARCHAR(16) NOT NULL DEFAULT '',
+		name VARCHAR(120) NOT NULL DEFAULT '',
+		phone VARCHAR(24) NOT NULL DEFAULT '',
+		handle VARCHAR(64) NOT NULL DEFAULT '',
+		budget VARCHAR(48) NOT NULL DEFAULT '',
+		exp VARCHAR(48) NOT NULL DEFAULT '',
+		note TEXT NULL,
+		status VARCHAR(24) NOT NULL DEFAULT 'new',
+		sms TINYINT(1) NOT NULL DEFAULT 0,
+		ip VARCHAR(45) NOT NULL DEFAULT '',
+		PRIMARY KEY  (id),
+		KEY created_at (created_at),
+		KEY ref (ref),
+		KEY status (status)
+	) {$wpdb->get_charset_collate()};"
+	);
+	update_option( 'mirrorfa_prereg_dbver', '1.0' );
+}
+
+/** Panel: change a registration's status (new / contacted / done / rejected). */
+function mf_sms_cb_prereg_status( WP_REST_Request $request ) {
+	$id     = (int) $request['id'];
+	$status = (string) $request['status'];
+	$allowed = array( 'new', 'contacted', 'done', 'rejected' );
+	if ( $id < 1 || ! in_array( $status, $allowed, true ) ) {
+		return new WP_Error( 'mf_bad_request', 'invalid id or status', array( 'status' => 400 ) );
+	}
+	global $wpdb;
+	$wpdb->update(
+		$wpdb->prefix . 'mirrorfa_prereg',
+		array( 'status' => $status ),
+		array( 'id' => $id ),
+		array( '%s' ),
+		array( '%d' )
+	);
+	return rest_ensure_response( array( 'ok' => true ) );
+}
+
+/** Panel: CSV export of all registrations (UTF-8 BOM for Excel). */
+function mf_sms_cb_prereg_export() {
+	global $wpdb;
+	$pf    = $wpdb->prefix . 'mirrorfa_prereg';
+	$rows  = $wpdb->get_results( "SELECT * FROM {$pf} ORDER BY id DESC LIMIT 5000", ARRAY_A );
+	$status_fa = array(
+		'new'       => 'جدید',
+		'contacted' => 'تماس گرفته شد',
+		'done'      => 'انجام شد',
+		'rejected'  => 'رد شده',
+	);
+	header( 'Content-Type: text/csv; charset=utf-8' );
+	header( 'Content-Disposition: attachment; filename="mirrorfa-prereg-' . date( 'Y-m-d' ) . '.csv"' );
+	echo "\xEF\xBB\xBF";
+	$out = fopen( 'php://output', 'w' );
+	fputcsv( $out, array( 'ردیف', 'تاریخ', 'نام', 'شماره', 'کد پیگیری', 'آیدی', 'بودجه', 'سوابقات', 'یادداشت', 'وضعیت', 'پیامک خوش‌آمد' ) );
+	foreach ( $rows as $r ) {
+		fputcsv(
+			$out,
+			array(
+				$r['id'],
+				$r['created_at'],
+				$r['name'],
+				$r['phone'],
+				$r['ref'],
+				$r['handle'],
+				$r['budget'],
+				$r['exp'],
+				$r['note'],
+				isset( $status_fa[ $r['status'] ] ) ? $status_fa[ $r['status'] ] : $r['status'],
+				$r['sms'] ? 'ارسال شد' : '',
+			)
+		);
+	}
+	fclose( $out );
+	exit;
+}
 
 function mf_sms_cb_status() {
 	return rest_ensure_response(
@@ -195,16 +297,43 @@ function mf_sms_cb_prereg( WP_REST_Request $request ) {
 	if ( ! mf_sms_throttle( 'prereg' ) ) {
 		return rest_ensure_response( array( 'ok' => false, 'error' => 'rate-limited', 'sent' => 0 ) );
 	}
-	if ( '1' !== mf_sms_get( 'auto_enabled' ) || '1' !== mf_sms_get( 'auto_prereg_on' ) ) {
-		return rest_ensure_response( array( 'ok' => true, 'skipped' => true, 'sent' => 0 ) );
-	}
 
 	$data  = $request->get_json_params();
 	$name  = isset( $data['name'] ) ? sanitize_text_field( $data['name'] ) : '';
 	$ref   = isset( $data['ref'] ) ? sanitize_text_field( $data['ref'] ) : '';
 	$phone = mf_sms_phone( isset( $data['phone'] ) ? $data['phone'] : '' );
+
+	// Persist for the panel's «پیش‌ثبت‌نام‌ها» list — ALWAYS, before any
+	// auto-SMS check: SMS settings must not decide whether a registration
+	// is recorded. (Skips empty payloads so random POSTs leave no junk rows.)
+	global $wpdb;
+	$pf     = $wpdb->prefix . 'mirrorfa_prereg';
+	$new_id = 0;
+	if ( '' !== $name || '' !== $phone ) {
+	$wpdb->insert(
+		$pf,
+		array(
+			'created_at' => current_time( 'mysql' ),
+			'ref'        => mb_substr( $ref, 0, 16 ),
+			'name'       => mb_substr( $name, 0, 120 ),
+			'phone'      => $phone,
+			'handle'     => isset( $data['handle'] ) ? mb_substr( sanitize_text_field( $data['handle'] ), 0, 64 ) : '',
+			'budget'     => isset( $data['budget'] ) ? mb_substr( sanitize_text_field( $data['budget'] ), 0, 48 ) : '',
+			'exp'        => isset( $data['exp'] ) ? mb_substr( sanitize_text_field( $data['exp'] ), 0, 48 ) : '',
+			'note'       => isset( $data['note'] ) ? mb_substr( sanitize_textarea_field( $data['note'] ), 0, 1900 ) : '',
+			'status'     => 'new',
+			'sms'        => 0,
+			'ip'         => mb_substr( isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '', 0, 45 ),
+		)
+	);
+	$new_id = (int) $wpdb->insert_id;
+	}
+
+	if ( '1' !== mf_sms_get( 'auto_enabled' ) || '1' !== mf_sms_get( 'auto_prereg_on' ) ) {
+		return rest_ensure_response( array( 'ok' => true, 'skipped' => true, 'sent' => 0, 'stored' => $new_id > 0 ) );
+	}
 	if ( '' === $phone ) {
-		return rest_ensure_response( array( 'ok' => false, 'error' => 'bad-phone', 'sent' => 0 ) );
+		return rest_ensure_response( array( 'ok' => true, 'skipped' => true, 'sent' => 0, 'error' => 'bad-phone', 'stored' => $new_id > 0 ) );
 	}
 
 	$vars = array(
@@ -223,6 +352,9 @@ function mf_sms_cb_prereg( WP_REST_Request $request ) {
 			$errs[] = $r->get_error_message();
 		} else {
 			++$sent;
+			if ( $new_id ) {
+				$wpdb->update( $pf, array( 'sms' => 1 ), array( 'id' => $new_id ) );
+			}
 		}
 	}
 
@@ -241,9 +373,10 @@ function mf_sms_cb_prereg( WP_REST_Request $request ) {
 
 	return rest_ensure_response(
 		array(
-			'ok'    => $sent > 0,
-			'sent'  => $sent,
-			'error' => $errs ? implode( ' | ', $errs ) : '',
+			'ok'     => $sent > 0,
+			'sent'   => $sent,
+			'error'  => $errs ? implode( ' | ', $errs ) : '',
+			'stored' => $new_id > 0,
 		)
 	);
 }

@@ -872,7 +872,15 @@ if (prForm) {
     fetch("/?rest_route=/mirrorfa/v1/sms/prereg", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name: fname + " " + lname, phone, ref: refCode })
+      body: JSON.stringify({
+        name: fname + " " + lname,
+        phone,
+        ref: refCode,
+        handle: (document.getElementById("pr-handle")?.value || "").trim(),
+        budget: (document.getElementById("pr-budget")?.value || "").trim(),
+        exp: (document.getElementById("pr-exp")?.value || "").trim(),
+        note: (document.getElementById("pr-note")?.value || "").trim()
+      })
     }).catch(() => {});
 
     const btn = document.getElementById("pr-submit-btn");

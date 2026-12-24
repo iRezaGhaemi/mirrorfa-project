@@ -409,6 +409,15 @@ function mf_admin_schema() {
 			),
 		),
 
+		'prereg' => array(
+			'title'  => 'پیش‌ثبت‌نام‌ها',
+			'icon'   => 'prereg',
+			'desc'   => 'لیست ثبت‌نام‌های فرم پیش‌ثبت‌نام سایت',
+			'fields' => array(
+				'prereg_list' => array( 'type' => 'prereg_list', 'label' => 'پیش‌ثبت‌نام‌ها' ),
+			),
+		),
+
 		'footer' => array(
 			'title'  => 'فوتر (پاورقی)',
 			'icon'   => 'layout',
@@ -528,6 +537,10 @@ function mf_admin_groups() {
 			array( 'key' => 'conn', 'title' => 'اتصال وب‌سرویس', 'fields' => array( 'api_base', 'api_token', 'line', 'sign_key', 'admin_phone' ) ),
 			array( 'key' => 'auto', 'title' => 'پیامک‌های خودکار', 'fields' => array( 'auto_enabled', 'auto_prereg_on', 'auto_prereg_text', 'auto_prereg_admin_on', 'auto_prereg_admin_text', 'auto_contact_on', 'auto_contact_text', 'auto_reply_on', 'auto_reply_text' ) ),
 			array( 'key' => 'state', 'title' => 'دریافتی و وضعیت', 'fields' => array( 'inbox' ) ),
+		),
+
+		'prereg' => array(
+			array( 'key' => 'list', 'title' => 'پیش‌ثبت‌نام‌ها', 'fields' => array( 'prereg_list' ) ),
 		),
 
 	);
@@ -870,6 +883,47 @@ class Mirrorfa_Admin {
 								<?php endforeach; ?>
 							<?php endif; ?>
 						</div>
+					</div>
+					<?php
+					break;
+
+				case 'prereg_list':
+					global $wpdb;
+					$mf_pf     = $wpdb->prefix . 'mirrorfa_prereg';
+					$mf_labels = array( 'new' => 'جدید', 'contacted' => 'تماس گرفته شد', 'done' => 'انجام شد', 'rejected' => 'رد شده' );
+					$mf_stat   = array_fill_keys( array_keys( $mf_labels ), 0 );
+					$mf_g      = $wpdb->get_results( "SELECT status, COUNT(*) c FROM {$mf_pf} GROUP BY status", OBJECT_K );
+					foreach ( (array) $mf_g as $mf_sk => $mf_so ) {
+						if ( isset( $mf_stat[ $mf_sk ] ) ) {
+							$mf_stat[ $mf_sk ] = (int) $mf_so->c;
+						}
+					}
+					$mf_total  = array_sum( $mf_stat );
+					$mf_rows   = $wpdb->get_results( "SELECT * FROM {$mf_pf} ORDER BY id DESC LIMIT 300" );
+					$mf_export = esc_url( rest_url( 'mirrorfa/v1/prereg/export' ) . '?_wpnonce=' . wp_create_nonce( 'wp_rest' ) );
+					?>
+					<div class="mf-inbox">
+						<div class="mf-inbox-row"><b>کل: <?php echo (int) $mf_total; ?></b> · جدید: <?php echo (int) $mf_stat['new']; ?> · تماس گرفته: <?php echo (int) $mf_stat['contacted']; ?> · انجام شده: <?php echo (int) $mf_stat['done']; ?> · رد شده: <?php echo (int) $mf_stat['rejected']; ?> · نمایش ۳۰۰ ردیف آخر · <a href="<?php echo $mf_export; ?>">خروجی CSV (اکسل)</a></div>
+						<?php if ( empty( $mf_rows ) ) : ?>
+							<div class="mf-inbox-empty">هنوز پیش‌ثبت‌نامی ثبت نشده است. پس از ثبت فرم پیش‌ثبت‌نام در سایت، اینجا نمایش داده می‌شود.</div>
+						<?php else : ?>
+							<div class="mf-inbox-list">
+								<?php foreach ( $mf_rows as $mf_r ) : ?>
+									<div class="mf-prereg-item" data-id="<?php echo (int) $mf_r->id; ?>">
+										<div class="t">#<?php echo (int) $mf_r->id; ?> · <?php echo esc_html( $mf_r->created_at ); ?> · کد: <b><?php echo esc_html( $mf_r->ref ); ?></b><?php echo $mf_r->sms ? ' · پیامک خوش‌آمد ارسال شد' : ''; ?></div>
+										<div><b><?php echo esc_html( $mf_r->name ); ?></b> — <span dir="ltr"><?php echo esc_html( $mf_r->phone ); ?></span><?php echo $mf_r->handle ? ' · آیدی: ' . esc_html( $mf_r->handle ) : ''; ?><?php echo $mf_r->budget ? ' · بودجه: ' . esc_html( $mf_r->budget ) : ''; ?><?php echo $mf_r->exp ? ' · سوابق: ' . esc_html( $mf_r->exp ) : ''; ?></div>
+										<?php if ( $mf_r->note ) : ?>
+											<div class="note">یادداشت: <?php echo esc_html( $mf_r->note ); ?></div>
+										<?php endif; ?>
+										<div class="st"><select class="mf-prereg-status" aria-label="وضعیت">
+											<?php foreach ( $mf_labels as $mf_v => $mf_l ) : ?>
+												<option value="<?php echo esc_attr( $mf_v ); ?>"<?php selected( $mf_r->status, $mf_v ); ?>><?php echo esc_html( $mf_l ); ?></option>
+											<?php endforeach; ?>
+										</select></div>
+									</div>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
 					</div>
 					<?php
 					break;
