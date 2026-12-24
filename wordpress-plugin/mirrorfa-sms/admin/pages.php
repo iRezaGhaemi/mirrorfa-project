@@ -39,14 +39,8 @@ function mf_sms_admin_assets( $hook ) {
 	}
 	if ( $is_prereg ) {
 		// Compiled Tailwind (local file, no CDN) — powers the prereg page design.
+		// Font: Shazde (the website's face) is self-hosted via admin.css @font-face.
 		wp_enqueue_style( 'mirrorfa-sms-tailwind', MF_SMS_URL . 'admin/tailwind.css', array(), MF_SMS_VER );
-		// Vazirmatn — the mockup's typeface (approved design spec).
-		wp_enqueue_style(
-			'mirrorfa-vazirmatn',
-			'https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap',
-			array(),
-			null
-		);
 	}
 	wp_enqueue_style( 'mirrorfa-sms-admin', MF_SMS_URL . 'admin/admin.css', array(), MF_SMS_VER );
 	wp_enqueue_script( 'mirrorfa-sms-admin', MF_SMS_URL . 'admin/admin.js', array(), MF_SMS_VER, true );

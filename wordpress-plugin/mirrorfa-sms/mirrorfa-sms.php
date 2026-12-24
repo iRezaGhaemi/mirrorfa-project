@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MIRRORFA — پیامک و پیش‌ثبت‌نام
  * Description: وب‌سرویس پیامک مانوچ (Manooch) + لیست پیش‌ثبت‌نام‌ها؛ مستقل از قالب، با منوی اختصاصی در وردپرس.
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: MIRRORFA
  * Text Domain: mirrorfa-sms
  */
@@ -11,7 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MF_SMS_VER', '1.0.1' );
+define( 'MF_SMS_VER', '1.0.2' );
 define( 'MF_SMS_DIR', __DIR__ );
 define( 'MF_SMS_URL', plugin_dir_url( __FILE__ ) );
 

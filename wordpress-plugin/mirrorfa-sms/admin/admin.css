@@ -1,5 +1,21 @@
 /* MIRRORFA SMS plugin — admin pages */
 
+/* ── Shazde — the website's typeface, self-hosted (same woff2 as the site) ── */
+@font-face { font-family: 'Shazde'; src: url("fonts/shazde-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shazde'; src: url("fonts/shazde-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shazde'; src: url("fonts/shazde-500.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shazde'; src: url("fonts/shazde-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shazde'; src: url("fonts/shazde-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shazde'; src: url("fonts/shazde-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shazde'; src: url("fonts/shazde-900.woff2") format("woff2"); font-weight: 900; font-style: normal; font-display: swap; }
+
+/* Panel font = site font (both plugin admin pages). */
+#wpbody-content { font-family: 'Shazde', system-ui, -apple-system, sans-serif; }
+#wpbody-content button,
+#wpbody-content input,
+#wpbody-content select,
+#wpbody-content textarea { font-family: inherit; }
+
 /* ── Settings page: inbox ─────────────────────────────────────── */
 .mf-inbox { display: flex; flex-direction: column; gap: 10px; max-width: 860px; }
 .mf-inbox-row { background: #f7f9fd; border: 1px solid #d9e2ef; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.9; word-break: break-all; }
@@ -15,7 +31,7 @@
 #wpbody-content .mf-prereg-root input,
 #wpbody-content .mf-prereg-root select,
 #wpbody-content .mf-prereg-root button,
-#wpbody-content .mf-prereg-root textarea { font-family: 'Vazirmatn', Tahoma, sans-serif; }
+#wpbody-content .mf-prereg-root textarea { font-family: 'Shazde', system-ui, sans-serif; }
 .mf-prereg-root .num { font-variant-numeric: tabular-nums; }
 .mf-filtered { display: none !important; }
 
