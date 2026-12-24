@@ -32,10 +32,12 @@ function mf_sms_admin_menu() {
 
 add_action( 'admin_enqueue_scripts', 'mf_sms_admin_assets' );
 function mf_sms_admin_assets( $hook ) {
-	if ( false === strpos( $hook, 'mirrorfa-sms' ) ) {
+	$is_sms    = ( false !== strpos( $hook, 'mirrorfa-sms' ) );
+	$is_prereg = ( false !== strpos( $hook, 'mirrorfa-prereg' ) );
+	if ( ! $is_sms && ! $is_prereg ) {
 		return;
 	}
-	if ( false !== strpos( $hook, 'mirrorfa-prereg' ) ) {
+	if ( $is_prereg ) {
 		// Compiled Tailwind (local file, no CDN) — powers the prereg page design.
 		wp_enqueue_style( 'mirrorfa-sms-tailwind', MF_SMS_URL . 'admin/tailwind.css', array(), MF_SMS_VER );
 		// Vazirmatn — the mockup's typeface (approved design spec).
