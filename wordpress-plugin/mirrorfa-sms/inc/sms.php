@@ -1,6 +1,6 @@
 <?php
 /**
- * MIRRORFA SMS — Manooch web-service integration.
+ * MIRRORFA SMS — Manooch web-service integration (standalone plugin part).
  *
  * REST routes (namespace mirrorfa/v1, reached via /?rest_route=... so plain
  * permalinks work too):
@@ -19,11 +19,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-function mf_sms_get( $key ) {
-	return (string) mf_get( $key, '', 'sms' );
-}
+/* mf_sms_get() lives in inc/settings.php — plugin-owned settings storage
+ * (option mirrorfa_sms_settings), migrated once from the theme panel. */
 
-/** Persian/Arabic digits → Latin. */
 function mf_sms_digits( $value ) {
 	$value = (string) $value;
 	$fa    = array( '۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹', '٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩' );
