@@ -1,0 +1,14 @@
+/* MIRRORFA SMS plugin — admin pages */
+
+.mf-inbox { display: flex; flex-direction: column; gap: 10px; max-width: 860px; }
+.mf-inbox-row { background: #f7f9fd; border: 1px solid #d9e2ef; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.9; word-break: break-all; }
+.mf-inbox-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow: auto; }
+.mf-inbox-item { background: #fff; border: 1px solid #d9e2ef; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.9; }
+.mf-inbox-item .t { color: #64748b; font-size: 11.5px; }
+.mf-inbox-empty { color: #64748b; font-size: 13px; padding: 8px 0; line-height: 1.9; }
+.mf-sms-check { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
+.mf-prereg-item { background: #fff; border: 1px solid #d9e2ef; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.9; display: flex; flex-direction: column; gap: 4px; }
+.mf-prereg-item .t { color: #64748b; font-size: 11.5px; }
+.mf-prereg-item .t b { color: #2563eb; }
+.mf-prereg-item .note { color: #64748b; background: #f7f9fd; border-radius: 8px; padding: 4px 10px; }
+.mf-prereg-item .st select { font-size: 12.5px; border: 1px solid #d9e2ef; border-radius: 8px; padding: 3px 8px; background: #fff; cursor: pointer; }

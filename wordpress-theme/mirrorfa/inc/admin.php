@@ -386,38 +386,6 @@ function mf_admin_schema() {
 			),
 		),
 
-		'sms' => array(
-			'title'  => 'پیامک (SMS)',
-			'icon'   => 'sms',
-			'desc'   => 'ارسال خودکار با وب‌سرویس مانوچ (Manooch)',
-			'fields' => array(
-				'api_base'            => array( 'type' => 'url', 'label' => 'آدرس وب‌سرویس (Base URL)', 'desc' => 'پیش‌فرض: https://sms.manooch.site' ),
-				'api_token'           => array( 'type' => 'password', 'label' => 'توکن دسترسی (Bearer Token)' ),
-				'line'                => array( 'type' => 'text', 'label' => 'شماره خط (Line)' ),
-				'sign_key'            => array( 'type' => 'password', 'label' => 'کلید امضای Callback (HMAC SHA-256)' ),
-				'admin_phone'         => array( 'type' => 'text', 'label' => 'شماره موبایل مدیر (دریافت اعلان‌ها)' ),
-				'auto_enabled'        => array( 'type' => 'checkbox', 'label' => 'فعال‌سازی ارسال پیامک خودکار' ),
-				'auto_prereg_on'      => array( 'type' => 'checkbox', 'label' => 'پیش‌ثبت‌نام → پیامک به کاربر' ),
-				'auto_prereg_text'    => array( 'type' => 'textarea', 'label' => 'متن پیامک پیش‌ثبت‌نام (به کاربر)', 'rows' => 3, 'desc' => 'متغیرها: {name} {phone} {ref} {site}' ),
-				'auto_prereg_admin_on'=> array( 'type' => 'checkbox', 'label' => 'پیش‌ثبت‌نام → اعلان به مدیر' ),
-				'auto_prereg_admin_text' => array( 'type' => 'textarea', 'label' => 'متن اعلان پیش‌ثبت‌نام (به مدیر)', 'rows' => 3, 'desc' => 'متغیرها: {name} {phone} {ref}' ),
-				'auto_contact_on'     => array( 'type' => 'checkbox', 'label' => 'فرم تماس → اعلان پیامکی به مدیر' ),
-				'auto_contact_text'   => array( 'type' => 'textarea', 'label' => 'متن اعلان فرم تماس (به مدیر)', 'rows' => 4, 'desc' => 'متغیرها: {name} {contact} {phone} {topic} {message} {site}' ),
-				'auto_reply_on'       => array( 'type' => 'checkbox', 'label' => 'فرم تماس → پاسخ خودکار به کاربر (با شماره)' ),
-				'auto_reply_text'     => array( 'type' => 'textarea', 'label' => 'متن پاسخ خودکار', 'rows' => 3, 'desc' => 'متغیرها: {name} {topic} {site}' ),
-				'inbox'               => array( 'type' => 'inbox', 'label' => 'پیامک‌های دریافتی و وضعیت ارسال' ),
-			),
-		),
-
-		'prereg' => array(
-			'title'  => 'پیش‌ثبت‌نام‌ها',
-			'icon'   => 'prereg',
-			'desc'   => 'لیست ثبت‌نام‌های فرم پیش‌ثبت‌نام سایت',
-			'fields' => array(
-				'prereg_list' => array( 'type' => 'prereg_list', 'label' => 'پیش‌ثبت‌نام‌ها' ),
-			),
-		),
-
 		'footer' => array(
 			'title'  => 'فوتر (پاورقی)',
 			'icon'   => 'layout',
@@ -533,16 +501,6 @@ function mf_admin_groups() {
 			array( 'key' => 'copyright', 'title' => 'کپی‌رایت', 'fields' => array( 'copy_year', 'copyright' ) ),
 		),
 
-		'sms' => array(
-			array( 'key' => 'conn', 'title' => 'اتصال وب‌سرویس', 'fields' => array( 'api_base', 'api_token', 'line', 'sign_key', 'admin_phone' ) ),
-			array( 'key' => 'auto', 'title' => 'پیامک‌های خودکار', 'fields' => array( 'auto_enabled', 'auto_prereg_on', 'auto_prereg_text', 'auto_prereg_admin_on', 'auto_prereg_admin_text', 'auto_contact_on', 'auto_contact_text', 'auto_reply_on', 'auto_reply_text' ) ),
-			array( 'key' => 'state', 'title' => 'دریافتی و وضعیت', 'fields' => array( 'inbox' ) ),
-		),
-
-		'prereg' => array(
-			array( 'key' => 'list', 'title' => 'پیش‌ثبت‌نام‌ها', 'fields' => array( 'prereg_list' ) ),
-		),
-
 	);
 }
 
@@ -619,8 +577,6 @@ class Mirrorfa_Admin {
 			array(
 				'addRow'  => 'افزودن ردیف',
 				'delRow'  => 'حذف',
-				'restUrl' => esc_url_raw( rest_url( 'mirrorfa/v1/' ) ),
-				'nonce'   => wp_create_nonce( 'wp_rest' ),
 				'up'      => 'بالا',
 				'down'    => 'پایین',
 				'media'   => 'انتخاب تصویر',
@@ -848,82 +804,6 @@ class Mirrorfa_Admin {
 							<button type="button" class="mf-btn mf-btn-small mf-media-pick">بارگذاری ویدئو</button>
 							<button type="button" class="mf-btn mf-btn-small mf-btn-ghost mf-media-clear">حذف</button>
 						</div>
-					</div>
-					<?php
-					break;
-
-				case 'password':
-					printf(
-						'<input id="%1$s" name="%2$s" type="password" class="mf-input" value="%3$s" autocomplete="new-password">',
-						esc_attr( $id ),
-						esc_attr( $name ),
-						esc_attr( is_scalar( $value ) ? $value : '' )
-					);
-					break;
-
-				case 'inbox':
-					$mf_last  = get_option( 'mirrorfa_sms_last', array() );
-					$mf_inbox = get_option( 'mirrorfa_sms_inbox', array() );
-					$mf_inbox = is_array( $mf_inbox ) ? $mf_inbox : array();
-					?>
-					<div class="mf-inbox">
-						<div class="mf-inbox-row"><b>آدرس بازگشت (Callback) در پنل مانوچ:</b> <span class="mono" dir="ltr"><?php echo esc_html( mf_sms_callback_url() ); ?></span></div>
-						<div class="mf-inbox-row"><b>آخرین ارسال:</b> <?php echo esc_html( is_array( $mf_last ) && $mf_last ? ( ( isset( $mf_last['status'] ) && 'ok' === $mf_last['status'] ) ? 'موفق ✓' : 'خطا ✗' ) . ' — ' . ( isset( $mf_last['msg'] ) ? $mf_last['msg'] : '' ) . ' · ' . ( isset( $mf_last['time'] ) ? $mf_last['time'] : '' ) : '—' ); ?></div>
-						<div class="mf-inbox-row"><button type="button" class="mf-btn mf-btn-small" id="mf-sms-test">ارسال پیامک تست به شماره اعلان</button></div>
-						<div class="mf-inbox-list">
-							<?php if ( ! $mf_inbox ) : ?>
-								<div class="mf-inbox-empty">هنوز پیامک دریافتی ثبت نشده است. پس از تنظیم کلید امضا، پیام‌های ورودی از مسیر بازگشت بالا اینجا نمایش داده می‌شوند.</div>
-							<?php else : ?>
-								<?php foreach ( $mf_inbox as $mf_msg ) : ?>
-									<div class="mf-inbox-item">
-										<span class="t"><?php echo esc_html( isset( $mf_msg['time'] ) ? $mf_msg['time'] : '' ); ?></span>
-										· <b><?php echo esc_html( isset( $mf_msg['from'] ) ? $mf_msg['from'] : '' ); ?></b>
-										<div><?php echo esc_html( isset( $mf_msg['text'] ) ? $mf_msg['text'] : '' ); ?></div>
-									</div>
-								<?php endforeach; ?>
-							<?php endif; ?>
-						</div>
-					</div>
-					<?php
-					break;
-
-				case 'prereg_list':
-					global $wpdb;
-					$mf_pf     = $wpdb->prefix . 'mirrorfa_prereg';
-					$mf_labels = array( 'new' => 'جدید', 'contacted' => 'تماس گرفته شد', 'done' => 'انجام شد', 'rejected' => 'رد شده' );
-					$mf_stat   = array_fill_keys( array_keys( $mf_labels ), 0 );
-					$mf_g      = $wpdb->get_results( "SELECT status, COUNT(*) c FROM {$mf_pf} GROUP BY status", OBJECT_K );
-					foreach ( (array) $mf_g as $mf_sk => $mf_so ) {
-						if ( isset( $mf_stat[ $mf_sk ] ) ) {
-							$mf_stat[ $mf_sk ] = (int) $mf_so->c;
-						}
-					}
-					$mf_total  = array_sum( $mf_stat );
-					$mf_rows   = $wpdb->get_results( "SELECT * FROM {$mf_pf} ORDER BY id DESC LIMIT 300" );
-					$mf_export = esc_url( rest_url( 'mirrorfa/v1/prereg/export' ) . '?_wpnonce=' . wp_create_nonce( 'wp_rest' ) );
-					?>
-					<div class="mf-inbox">
-						<div class="mf-inbox-row"><b>کل: <?php echo (int) $mf_total; ?></b> · جدید: <?php echo (int) $mf_stat['new']; ?> · تماس گرفته: <?php echo (int) $mf_stat['contacted']; ?> · انجام شده: <?php echo (int) $mf_stat['done']; ?> · رد شده: <?php echo (int) $mf_stat['rejected']; ?> · نمایش ۳۰۰ ردیف آخر · <a href="<?php echo $mf_export; ?>">خروجی CSV (اکسل)</a></div>
-						<?php if ( empty( $mf_rows ) ) : ?>
-							<div class="mf-inbox-empty">هنوز پیش‌ثبت‌نامی ثبت نشده است. پس از ثبت فرم پیش‌ثبت‌نام در سایت، اینجا نمایش داده می‌شود.</div>
-						<?php else : ?>
-							<div class="mf-inbox-list">
-								<?php foreach ( $mf_rows as $mf_r ) : ?>
-									<div class="mf-prereg-item" data-id="<?php echo (int) $mf_r->id; ?>">
-										<div class="t">#<?php echo (int) $mf_r->id; ?> · <?php echo esc_html( $mf_r->created_at ); ?> · کد: <b><?php echo esc_html( $mf_r->ref ); ?></b><?php echo $mf_r->sms ? ' · پیامک خوش‌آمد ارسال شد' : ''; ?></div>
-										<div><b><?php echo esc_html( $mf_r->name ); ?></b> — <span dir="ltr"><?php echo esc_html( $mf_r->phone ); ?></span><?php echo $mf_r->handle ? ' · آیدی: ' . esc_html( $mf_r->handle ) : ''; ?><?php echo $mf_r->budget ? ' · بودجه: ' . esc_html( $mf_r->budget ) : ''; ?><?php echo $mf_r->exp ? ' · سوابق: ' . esc_html( $mf_r->exp ) : ''; ?></div>
-										<?php if ( $mf_r->note ) : ?>
-											<div class="note">یادداشت: <?php echo esc_html( $mf_r->note ); ?></div>
-										<?php endif; ?>
-										<div class="st"><select class="mf-prereg-status" aria-label="وضعیت">
-											<?php foreach ( $mf_labels as $mf_v => $mf_l ) : ?>
-												<option value="<?php echo esc_attr( $mf_v ); ?>"<?php selected( $mf_r->status, $mf_v ); ?>><?php echo esc_html( $mf_l ); ?></option>
-											<?php endforeach; ?>
-										</select></div>
-									</div>
-								<?php endforeach; ?>
-							</div>
-						<?php endif; ?>
 					</div>
 					<?php
 					break;

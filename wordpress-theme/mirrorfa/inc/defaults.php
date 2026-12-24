@@ -497,26 +497,5 @@ function mf_defaults() {
 			'seo_less_label'=> 'بستن',
 		),
 
-		'sms' => array(
-			'api_base'              => 'https://sms.manooch.site',
-			'api_token'             => '',
-			'line'                  => '50002014251274',
-			'sign_key'              => '',
-			'admin_phone'           => '',
-			'auto_enabled'          => '',
-			'auto_prereg_on'        => '1',
-			'auto_prereg_text'      => "ثبت‌نام شما در MIRRORFA ثبت شد، {name} عزیز.\nکد پیگیری: {ref}\nکارشناسان ما به‌زودی با شما تماس می‌گیرند.",
-			'auto_prereg_admin_on'  => '',
-			'auto_prereg_admin_text'=> "پیش‌ثبت‌نام جدید MIRRORFA\nنام: {name}\nشماره: {phone}\nکد: {ref}",
-			'auto_contact_on'       => '1',
-			'auto_contact_text'     => "پیام جدید از سایت MIRRORFA\nنام: {name}\nراه ارتباطی: {contact}\nشماره: {phone}\nموضوع: {topic}\nپیام: {message}",
-			'auto_reply_on'         => '',
-			'auto_reply_text'       => "سلام {name}؛ پیام شما با موضوع «{topic}» دریافت شد.\nبه‌زودی پشتیبانی MIRRORFA پاسخ می‌دهد.",
-		),
-
-		'prereg' => array(
-			'prereg_list' => '',
-		),
-
 	);
 }
