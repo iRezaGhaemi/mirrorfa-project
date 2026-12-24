@@ -514,5 +514,9 @@ function mf_defaults() {
 			'auto_reply_text'       => "سلام {name}؛ پیام شما با موضوع «{topic}» دریافت شد.\nبه‌زودی پشتیبانی MIRRORFA پاسخ می‌دهد.",
 		),
 
+		'prereg' => array(
+			'prereg_list' => '',
+		),
+
 	);
 }

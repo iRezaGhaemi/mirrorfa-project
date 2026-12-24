@@ -119,3 +119,17 @@ document.addEventListener("click", function (e) {
     else alert("ارسال نشد: " + (j && j.error ? j.error : "خطای ناشناخته"));
   }).catch(function () { btn.disabled = false; alert("خطا در ارتباط با سرور سایت."); });
 });
+
+/* Prereg list: change status (fire to theme REST endpoint) */
+document.addEventListener("change", function (e) {
+  if (!e.target || !e.target.classList.contains("mf-prereg-status")) return;
+  var row = e.target.closest(".mf-prereg-item");
+  if (!row) return;
+  fetch(MirrorfaAdmin.restUrl + "prereg/status", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-WP-Nonce": MirrorfaAdmin.nonce },
+    body: JSON.stringify({ id: parseInt(row.dataset.id, 10), status: e.target.value })
+  }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.ok) alert("ذخیره وضعیت ناموفق بود؛ دوباره تلاش کنید.");
+  }).catch(function () { alert("خطا در ارتباط با سرور سایت."); });
+});
