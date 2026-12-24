@@ -1,12 +1,12 @@
 /* MIRRORFA SMS plugin — admin interactions */
 
-/* Test send */
+/* Test send (header ghost button + inbox gradient button share .mf-sms-test) */
 document.addEventListener("click", function (e) {
-  if (!e.target || e.target.id !== "mf-sms-test") return;
+  var btn = e.target && e.target.closest ? e.target.closest(".mf-sms-test") : null;
+  if (!btn) return;
   var phoneInput = document.querySelector('input[name="mirrorfa_sms[admin_phone]"]');
   var phone = phoneInput ? phoneInput.value.trim() : "";
   if (!phone) { alert("ابتدا شماره موبایل مدیر را در بالای صفحه وارد و ذخیره کنید."); return; }
-  var btn = e.target;
   btn.disabled = true;
   fetch(MirrorfaSms.restUrl + "sms/test", {
     method: "POST",
@@ -17,6 +17,48 @@ document.addEventListener("click", function (e) {
     if (j && j.ok) alert("پیامک تست ارسال شد." + (j.cost ? "\nهزینه: " + j.cost : ""));
     else alert("ارسال نشد: " + (j && j.error ? j.error : "خطای ناشناخته"));
   }).catch(function () { btn.disabled = false; alert("خطا در ارتباط با سرور سایت."); });
+});
+
+/* Password fields: show / hide */
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target.closest(".mf-pw-toggle") : null;
+  if (!t) return;
+  var wrap = t.closest(".mf-pw-wrap");
+  var inp = wrap ? wrap.querySelector("input") : null;
+  if (!inp) return;
+  var show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  t.textContent = show ? "پنهان" : "نمایش";
+});
+
+/* Callback URL copy */
+document.addEventListener("click", function (e) {
+  var t = e.target && e.target.closest ? e.target.closest(".mf-copy-cb") : null;
+  if (!t) return;
+  var el = document.getElementById("mf-cb-url");
+  if (!el) return;
+  var txt = el.textContent;
+  function done() {
+    var old = t.textContent;
+    t.textContent = "کپی شد";
+    setTimeout(function () { t.textContent = old; }, 1500);
+  }
+  function fallback() {
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(ta);
+    done();
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  } else {
+    fallback();
+  }
 });
 
 /* Prereg status change (table rows) */
@@ -210,8 +252,12 @@ document.addEventListener("click", function (e) {
   if (t && t.closest && t.closest("#mf-prereg-refresh")) location.reload();
 });
 
+function mfInitPage() {
+  mfFillDates();   // Jalali dates on both plugin pages (no-op when absent)
+  mfPreregInit();  // search/filter/pagination (no-op outside the prereg page)
+}
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", mfPreregInit);
+  document.addEventListener("DOMContentLoaded", mfInitPage);
 } else {
-  mfPreregInit();
+  mfInitPage();
 }

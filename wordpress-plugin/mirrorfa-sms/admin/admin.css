@@ -1,4 +1,4 @@
-/* MIRRORFA SMS plugin — admin pages */
+/* MIRRORFA SMS plugin — admin pages (approved mockups: design/prereg-ui.html + design/sms-ui.html) */
 
 /* ── Shazde — the website's typeface, self-hosted (same woff2 as the site) ── */
 @font-face { font-family: 'Shazde'; src: url("fonts/shazde-300.woff2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
@@ -16,26 +16,56 @@
 #wpbody-content select,
 #wpbody-content textarea { font-family: inherit; }
 
-/* ── Settings page: inbox ─────────────────────────────────────── */
-.mf-inbox { display: flex; flex-direction: column; gap: 10px; max-width: 860px; }
-.mf-inbox-row { background: #f7f9fd; border: 1px solid #d9e2ef; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.9; word-break: break-all; }
-.mf-inbox-list { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow: auto; }
-.mf-inbox-item { background: #fff; border: 1px solid #d9e2ef; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.9; }
-.mf-inbox-item .t { color: #64748b; font-size: 11.5px; }
-.mf-inbox-empty { color: #64748b; font-size: 13px; padding: 8px 0; line-height: 1.9; }
-.mf-sms-check { display: inline-flex; align-items: center; gap: 6px; margin-right: 14px; }
-
-/* ── Prereg page (approved mockup): frame, type, status pills ─── */
-#wpbody-content .wrap.mf-prereg-root { margin: 0; max-width: none; padding: 0; }
-#wpbody-content .mf-prereg-root,
-#wpbody-content .mf-prereg-root input,
-#wpbody-content .mf-prereg-root select,
-#wpbody-content .mf-prereg-root button,
-#wpbody-content .mf-prereg-root textarea { font-family: 'Shazde', system-ui, sans-serif; }
-.mf-prereg-root .num { font-variant-numeric: tabular-nums; }
+/* ── Page frames (mockup: full-bleed inside #wpbody-content) ─── */
+#wpbody-content .wrap.mf-prereg-root,
+#wpbody-content .wrap.mf-sms-root { margin: 0; max-width: none; padding: 0; }
+#wpbody-content .mf-prereg-root .num,
+#wpbody-content .mf-sms-root .num { font-variant-numeric: tabular-nums; }
 .mf-filtered { display: none !important; }
 
-/* Status pill: native select overlays the mockup-styled button */
+/* Mockup typography — beat WP admin h1/h2 defaults. */
+#wpbody-content .mf-prereg-root h1,
+#wpbody-content .mf-sms-root h1 { font-size: 26px; font-weight: 800; line-height: 1.3; margin: 0; letter-spacing: -0.025em; color: #0f172a; }
+#wpbody-content .mf-prereg-root h2,
+#wpbody-content .mf-sms-root h2 { font-size: 15px; font-weight: 700; margin: 0; color: #1e293b; }
+
+/* Form controls — beat WP input[type] defaults (1px #8c8f94, radius 3px) with the mockup look. */
+#wpbody-content .mf-prereg-root input[type="text"],
+#wpbody-content .mf-prereg-root input[type="password"],
+#wpbody-content .mf-prereg-root select,
+#wpbody-content .mf-prereg-root textarea,
+#wpbody-content .mf-sms-root input[type="text"],
+#wpbody-content .mf-sms-root input[type="password"],
+#wpbody-content .mf-sms-root select,
+#wpbody-content .mf-sms-root textarea {
+	border: 1px solid #e2e8f0;
+	border-radius: 0.5rem;
+	box-shadow: none;
+	background: #fff;
+	color: #334155;
+	font-size: 13px;
+	padding: 8px 12px;
+	line-height: 1.5;
+	font-family: inherit;
+}
+#wpbody-content .mf-prereg-root textarea,
+#wpbody-content .mf-sms-root textarea { padding: 12px; line-height: 1.75; }
+/* Search input reserves space for the icon (mockup pr-9). */
+#wpbody-content .mf-prereg-root #mf-prereg-search { padding-right: 28px; }
+/* Password fields reserve space for the «نمایش» button (mockup pl-16). */
+#wpbody-content .mf-sms-root .mf-pw-wrap input { padding-left: 64px; }
+#wpbody-content .mf-prereg-root input:focus,
+#wpbody-content .mf-prereg-root select:focus,
+#wpbody-content .mf-prereg-root textarea:focus,
+#wpbody-content .mf-sms-root input:focus,
+#wpbody-content .mf-sms-root select:focus,
+#wpbody-content .mf-sms-root textarea:focus {
+	border-color: #818cf8;
+	box-shadow: 0 0 0 2px #e0e7ff;
+	outline: none;
+}
+
+/* Prereg page: status pill (native select overlays the mockup-styled button) */
 .mf-status-wrap { position: relative; display: inline-flex; }
 .mf-status-wrap .mf-prereg-status { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; z-index: 10; cursor: pointer; }
 .mf-status-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid transparent; border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-weight: 600; line-height: 1.4; transition: background-color 0.15s ease; pointer-events: none; }
